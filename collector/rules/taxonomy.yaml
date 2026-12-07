@@ -1,0 +1,36 @@
+version: 0
+
+# Discovery seeds. Ids are recorded per repo in discovered_by, so never reuse an id for a different query.
+seeds:
+  t-juce: "topic:juce"
+  t-vst: "topic:vst"
+  t-vst3: "topic:vst3"
+  t-vst-plugin: "topic:vst-plugin"
+  t-audio-plugin: "topic:audio-plugin"
+  t-audio-plugins: "topic:audio-plugins"
+  t-clap: "topic:clap"
+  t-clap-plugin: "topic:clap-plugin"
+  t-lv2: "topic:lv2"
+  t-lv2-plugin: "topic:lv2-plugin"
+  t-audio-unit: "topic:audio-unit"
+  t-audiounit: "topic:audiounit"
+  t-daw: "topic:daw"
+  t-iplug2: "topic:iplug2"
+  t-nih-plug: "topic:nih-plug"
+  t-dsp-audio: "topic:dsp topic:audio"
+  k-juce: "juce in:name,description,readme"
+  k-iplug2: "iplug2 in:name,description,readme"
+  k-nih-plug: "nih_plug in:name,description,readme"
+  k-dpf: "DISTRHO in:name,description,readme"
+  k-vst3: "vst3 in:name,description,readme"
+  k-lv2: "lv2 in:name,description,readme"
+  k-audio-plugin: '"audio plugin" in:name,description,readme'
+  k-vst-plugin: '"vst plugin" in:name,description,readme'
+  k-compressor: "compressor plugin in:name,description,readme"
+  k-eq: "equalizer plugin in:name,description,readme"
+  k-distortion: "distortion plugin in:name,description,readme"
+  k-reverb: "reverb plugin in:name,description,readme"
+  k-delay: "delay audio plugin in:name,description,readme"
+  k-synth: "synthesizer plugin in:name,description,readme"
+  k-daw: '"digital audio workstation" in:name,description,readme'
+  k-audio-editor: '"audio editor" in:name,description,readme'
