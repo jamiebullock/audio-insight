@@ -1,6 +1,6 @@
 # audio-insight
 
-A static site that measures open-source audio and music software on GitHub: how many new projects appear each month in each category (DAWs, audio editors, compressors, EQs, …), how much traction they get, and how long they stay active.
+A static site that measures open-source audio and music software on GitHub: how many new projects appear each month in each category (DAWs, audio editors, compressors, EQs and others), how much traction they get, and how long they stay active.
 
 Work in progress. The site will be published at https://jamiebullock.github.io/audio-insight/.
 
@@ -27,4 +27,4 @@ Running the collector needs a GitHub token in `GH_TOKEN`, e.g. `GH_TOKEN="$(gh a
 
 ## Licence
 
-zlib; see `LICENSE`.
+zlib. See `LICENSE`.

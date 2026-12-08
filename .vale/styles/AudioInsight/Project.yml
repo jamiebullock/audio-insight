@@ -1,0 +1,6 @@
+extends: existence
+message: "The header's first line is 'Part of audio-insight'."
+level: error
+scope: raw
+raw:
+  - '\A(?:#![^\n]*\n)?(?:/\*|#) Part of (?!audio-insight\n)'
