@@ -1,0 +1,23 @@
+name: Check collector token
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rate limits and star history with GH_COLLECTOR_TOKEN
+        env:
+          GH_TOKEN: ${{ secrets.GH_COLLECTOR_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN" || { echo "GH_COLLECTOR_TOKEN is not set"; exit 1; }
+          gh api rate_limit --jq '.resources | {core: .core.limit, search: .search.limit, graphql: .graphql.limit}'
+          gh api -i -H "X-GitHub-Api-Version: 2026-03-10" "repos/surge-synthesizer/surge/stargazers/history?per_page=30" \
+            | grep -iE '^(HTTP/|link:|x-ratelimit-resource:|x-ratelimit-limit:)'
+          gh api -H "X-GitHub-Api-Version: 2026-03-10" "repos/surge-synthesizer/surge/stargazers/history?per_page=30" \
+            --jq '"weeks on page 1: \(length); fields: \(.[0] | keys)"'
