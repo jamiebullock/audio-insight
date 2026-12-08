@@ -52,3 +52,25 @@ class FakeGitHub:
             clock=lambda: self.now,
             wall_clock=lambda: 1_000_000.0 + self.now,
         )
+
+
+class Replay:
+    """Serve recorded exchanges by exact request; fail on any request that was not recorded."""
+
+    def __init__(self, exchanges: list[dict]):
+        self.exchanges = {self.key(e["method"], e["path"], e["params"], e["query"]): e for e in exchanges}
+        self.served: list[str] = []
+
+    @staticmethod
+    def key(method: str, path: str, params: dict, query: str | None) -> str:
+        return json.dumps([method, path, sorted(params.items()), query and " ".join(query.split())])
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        query = json.loads(request.content)["query"] if request.method == "POST" else None
+        k = self.key(request.method, request.url.path, dict(request.url.params), query)
+        if k not in self.exchanges:
+            raise AssertionError(f"unrecorded request: {request.method} {request.url}\n{query}")
+        e = self.exchanges[k]
+        self.served.append(k)
+        headers = {"link": e["link"]} if e["link"] else {}
+        return httpx.Response(e["status"], headers=headers, json=e["body"])

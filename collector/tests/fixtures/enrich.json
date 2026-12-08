@@ -1,0 +1,4184 @@
+{
+ "now": "2026-12-08T12:00:00+00:00",
+ "initial": [
+  {
+   "id": "MDEwOlJlcG9zaXRvcnkxODk5NzA2Mjg=",
+   "database_id": 189970628,
+   "full_name": "EMC23/Music001",
+   "html_url": "https://github.com/EMC23/Music001",
+   "created_at": "2019-06-03T09:00:20Z",
+   "pushed_at": "2019-06-03T09:00:26Z",
+   "archived": false,
+   "archived_at": null,
+   "is_fork": false,
+   "is_template": false,
+   "template_source": null,
+   "stars_now": 0,
+   "forks_now": 0,
+   "forks_at_90d": null,
+   "forks_at_365d": null,
+   "active_at_6m": null,
+   "active_at_12m": null,
+   "commits_by_90d": null,
+   "stars_at_90d": null,
+   "stars_at_365d": null,
+   "commit_count": null,
+   "first_commit_at": null,
+   "last_commit_at": null,
+   "lifespan_days": null,
+   "lifespan_clamped": null,
+   "language": "C++",
+   "topics": [],
+   "description": "Getting Pipeline between Github,Visual Studio and JUCE on a windows machine",
+   "readme_path": null,
+   "readme_bytes": null,
+   "build_files": [],
+   "labels": [],
+   "tier": null,
+   "audio_evidence": [],
+   "substantive": null,
+   "discovered_by": [
+    "fixture"
+   ],
+   "rules_version": null,
+   "inputs_hash": null,
+   "first_seen_at": "2026-12-08T11:00:00Z",
+   "last_checked_at": null,
+   "gone_at": null,
+   "heavy_at": null,
+   "blobs_at": null
+  },
+  {
+   "id": "R_kgDOAAAAAA",
+   "database_id": 1,
+   "full_name": "missing/repo",
+   "html_url": "https://github.com/EMC23/Music001",
+   "created_at": "2019-06-03T09:00:20Z",
+   "pushed_at": "2019-06-03T09:00:26Z",
+   "archived": false,
+   "archived_at": null,
+   "is_fork": false,
+   "is_template": false,
+   "template_source": null,
+   "stars_now": 0,
+   "forks_now": 0,
+   "forks_at_90d": null,
+   "forks_at_365d": null,
+   "active_at_6m": null,
+   "active_at_12m": null,
+   "commits_by_90d": null,
+   "stars_at_90d": null,
+   "stars_at_365d": null,
+   "commit_count": null,
+   "first_commit_at": null,
+   "last_commit_at": null,
+   "lifespan_days": null,
+   "lifespan_clamped": null,
+   "language": "C++",
+   "topics": [],
+   "description": "Getting Pipeline between Github,Visual Studio and JUCE on a windows machine",
+   "readme_path": null,
+   "readme_bytes": null,
+   "build_files": [],
+   "labels": [],
+   "tier": null,
+   "audio_evidence": [],
+   "substantive": null,
+   "discovered_by": [
+    "fixture"
+   ],
+   "rules_version": null,
+   "inputs_hash": null,
+   "first_seen_at": "2026-12-08T11:00:00Z",
+   "last_checked_at": null,
+   "gone_at": null,
+   "heavy_at": null,
+   "blobs_at": null
+  },
+  {
+   "id": "MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=",
+   "database_id": 190380053,
+   "full_name": "ardera/flutter-pi",
+   "html_url": "https://github.com/ardera/flutter-pi",
+   "created_at": "2019-06-05T11:10:56Z",
+   "pushed_at": "2026-12-01T09:36:31Z",
+   "archived": false,
+   "archived_at": null,
+   "is_fork": false,
+   "is_template": false,
+   "template_source": null,
+   "stars_now": 2014,
+   "forks_now": 212,
+   "forks_at_90d": null,
+   "forks_at_365d": null,
+   "active_at_6m": null,
+   "active_at_12m": null,
+   "commits_by_90d": null,
+   "stars_at_90d": null,
+   "stars_at_365d": null,
+   "commit_count": null,
+   "first_commit_at": null,
+   "last_commit_at": null,
+   "lifespan_days": null,
+   "lifespan_clamped": null,
+   "language": "C",
+   "topics": [
+    "digital-signage",
+    "embedded",
+    "flutter",
+    "flutter-pi",
+    "raspberry-pi"
+   ],
+   "description": "A light-weight Flutter Engine Embedder for Linux Embedded that runs without X11 or Wayland.",
+   "readme_path": null,
+   "readme_bytes": null,
+   "build_files": [],
+   "labels": [],
+   "tier": null,
+   "audio_evidence": [],
+   "substantive": null,
+   "discovered_by": [
+    "fixture"
+   ],
+   "rules_version": null,
+   "inputs_hash": null,
+   "first_seen_at": "2026-12-08T11:00:00Z",
+   "last_checked_at": null,
+   "gone_at": null,
+   "heavy_at": null,
+   "blobs_at": null
+  },
+  {
+   "id": "MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=",
+   "database_id": 190674147,
+   "full_name": "csteinmetz1/flowEQ",
+   "html_url": "https://github.com/csteinmetz1/flowEQ",
+   "created_at": "2019-06-07T01:46:44Z",
+   "pushed_at": "2022-12-11T02:15:47Z",
+   "archived": false,
+   "archived_at": null,
+   "is_fork": false,
+   "is_template": false,
+   "template_source": null,
+   "stars_now": 73,
+   "forks_now": 16,
+   "forks_at_90d": null,
+   "forks_at_365d": null,
+   "active_at_6m": null,
+   "active_at_12m": null,
+   "commits_by_90d": null,
+   "stars_at_90d": null,
+   "stars_at_365d": null,
+   "commit_count": null,
+   "first_commit_at": null,
+   "last_commit_at": null,
+   "lifespan_days": null,
+   "lifespan_clamped": null,
+   "language": "MATLAB",
+   "topics": [],
+   "description": "\u03b2-VAE for intelligent control of a five band parametric EQ",
+   "readme_path": null,
+   "readme_bytes": null,
+   "build_files": [],
+   "labels": [],
+   "tier": null,
+   "audio_evidence": [],
+   "substantive": null,
+   "discovered_by": [
+    "fixture"
+   ],
+   "rules_version": null,
+   "inputs_hash": null,
+   "first_seen_at": "2026-12-08T11:00:00Z",
+   "last_checked_at": null,
+   "gone_at": null,
+   "heavy_at": null,
+   "blobs_at": null
+  },
+  {
+   "id": "R_kgDOS1cfdw",
+   "database_id": 1264000887,
+   "full_name": "aarya150108/Simple-Gain-Plugin-",
+   "html_url": "https://github.com/aarya150108/Simple-Gain-Plugin-",
+   "created_at": "2026-06-09T13:17:27Z",
+   "pushed_at": "2026-06-09T13:17:27Z",
+   "archived": false,
+   "archived_at": null,
+   "is_fork": false,
+   "is_template": false,
+   "template_source": null,
+   "stars_now": 0,
+   "forks_now": 0,
+   "forks_at_90d": null,
+   "forks_at_365d": null,
+   "active_at_6m": null,
+   "active_at_12m": null,
+   "commits_by_90d": null,
+   "stars_at_90d": null,
+   "stars_at_365d": null,
+   "commit_count": null,
+   "first_commit_at": null,
+   "last_commit_at": null,
+   "lifespan_days": null,
+   "lifespan_clamped": null,
+   "language": null,
+   "topics": [],
+   "description": "My first audio software project: a simple gain plugin built with JUCE and C++. Created to learn real-time audio processing and plugin architecture.",
+   "readme_path": null,
+   "readme_bytes": null,
+   "build_files": [],
+   "labels": [],
+   "tier": null,
+   "audio_evidence": [],
+   "substantive": null,
+   "discovered_by": [
+    "fixture"
+   ],
+   "rules_version": null,
+   "inputs_hash": null,
+   "first_seen_at": "2026-12-08T11:00:00Z",
+   "last_checked_at": null,
+   "gone_at": null,
+   "heavy_at": null,
+   "blobs_at": null
+  },
+  {
+   "id": "R_kgDOTJpUqw",
+   "database_id": 1285182635,
+   "full_name": "ABowlOfEleven/Formant",
+   "html_url": "https://github.com/ABowlOfEleven/Formant",
+   "created_at": "2026-06-30T14:56:52Z",
+   "pushed_at": "2026-12-07T03:44:07Z",
+   "archived": false,
+   "archived_at": null,
+   "is_fork": false,
+   "is_template": false,
+   "template_source": null,
+   "stars_now": 5,
+   "forks_now": 0,
+   "forks_at_90d": null,
+   "forks_at_365d": null,
+   "active_at_6m": null,
+   "active_at_12m": null,
+   "commits_by_90d": null,
+   "stars_at_90d": null,
+   "stars_at_365d": null,
+   "commit_count": null,
+   "first_commit_at": null,
+   "last_commit_at": null,
+   "lifespan_days": null,
+   "lifespan_clamped": null,
+   "language": "Rust",
+   "topics": [
+    "audio",
+    "dsp",
+    "rust",
+    "voice",
+    "voicemod-alternative",
+    "vst3",
+    "wasapi",
+    "windows"
+   ],
+   "description": "Creator-grade, Rust-native vocal processor for Windows and Linux. CPU-only, node-based, hosts your VST3 plugins. A lightweight Voicemod alternative.",
+   "readme_path": null,
+   "readme_bytes": null,
+   "build_files": [],
+   "labels": [],
+   "tier": null,
+   "audio_evidence": [],
+   "substantive": null,
+   "discovered_by": [
+    "fixture"
+   ],
+   "rules_version": null,
+   "inputs_hash": null,
+   "first_seen_at": "2026-12-08T11:00:00Z",
+   "last_checked_at": null,
+   "gone_at": null,
+   "heavy_at": null,
+   "blobs_at": null
+  }
+ ],
+ "exchanges": [
+  {
+   "method": "POST",
+   "path": "/graphql",
+   "params": {},
+   "query": "query {\nr0: node(id: \"MDEwOlJlcG9zaXRvcnkxODk5NzA2Mjg=\") { ... on Repository { id databaseId nameWithOwner url createdAt pushedAt isArchived archivedAt isFork isTemplate\n  templateRepository { nameWithOwner } stargazerCount forkCount description primaryLanguage { name }\n  repositoryTopics(first: 20) { nodes { topic { name } } }\n  root: object(expression: \"HEAD:\") { ... on Tree { entries { name type } } }\n  defaultBranchRef { target { ... on Commit { history(first: 20) { totalCount pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } c90: history(until: \"2019-09-01T09:00:20Z\") { totalCount } a6: history(since: \"2019-12-02T09:00:20Z\", until: \"2020-05-30T09:00:20Z\", first: 10) { pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } a12: history(since: \"2020-06-02T09:00:20Z\", until: \"2020-11-29T09:00:20Z\", first: 10) { pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } } } } } }\nr1: node(id: \"R_kgDOAAAAAA\") { ... on Repository { id databaseId nameWithOwner url createdAt pushedAt isArchived archivedAt isFork isTemplate\n  templateRepository { nameWithOwner } stargazerCount forkCount description primaryLanguage { name }\n  repositoryTopics(first: 20) { nodes { topic { name } } }\n  root: object(expression: \"HEAD:\") { ... on Tree { entries { name type } } }\n  defaultBranchRef { target { ... on Commit { history(first: 20) { totalCount pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } c90: history(until: \"2019-09-01T09:00:20Z\") { totalCount } a6: history(since: \"2019-12-02T09:00:20Z\", until: \"2020-05-30T09:00:20Z\", first: 10) { pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } a12: history(since: \"2020-06-02T09:00:20Z\", until: \"2020-11-29T09:00:20Z\", first: 10) { pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } } } } } }\nr2: node(id: \"MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=\") { ... on Repository { id databaseId nameWithOwner url createdAt pushedAt isArchived archivedAt isFork isTemplate\n  templateRepository { nameWithOwner } stargazerCount forkCount description primaryLanguage { name }\n  repositoryTopics(first: 20) { nodes { topic { name } } }\n  root: object(expression: \"HEAD:\") { ... on Tree { entries { name type } } }\n  defaultBranchRef { target { ... on Commit { history(first: 20) { totalCount pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } c90: history(until: \"2019-09-03T11:10:56Z\") { totalCount } a6: history(since: \"2019-12-04T11:10:56Z\", until: \"2020-06-01T11:10:56Z\", first: 10) { pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } a12: history(since: \"2020-06-04T11:10:56Z\", until: \"2020-12-01T11:10:56Z\", first: 10) { pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } } } } } }\nr3: node(id: \"MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=\") { ... on Repository { id databaseId nameWithOwner url createdAt pushedAt isArchived archivedAt isFork isTemplate\n  templateRepository { nameWithOwner } stargazerCount forkCount description primaryLanguage { name }\n  repositoryTopics(first: 20) { nodes { topic { name } } }\n  root: object(expression: \"HEAD:\") { ... on Tree { entries { name type } } }\n  defaultBranchRef { target { ... on Commit { history(first: 20) { totalCount pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } c90: history(until: \"2019-09-05T01:46:44Z\") { totalCount } a6: history(since: \"2019-12-06T01:46:44Z\", until: \"2020-06-03T01:46:44Z\", first: 10) { pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } a12: history(since: \"2020-06-06T01:46:44Z\", until: \"2020-12-03T01:46:44Z\", first: 10) { pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } } } } } }\nr4: node(id: \"R_kgDOS1cfdw\") { ... on Repository { id databaseId nameWithOwner url createdAt pushedAt isArchived archivedAt isFork isTemplate\n  templateRepository { nameWithOwner } stargazerCount forkCount description primaryLanguage { name }\n  repositoryTopics(first: 20) { nodes { topic { name } } }\n  root: object(expression: \"HEAD:\") { ... on Tree { entries { name type } } }\n  defaultBranchRef { target { ... on Commit { history(first: 20) { totalCount pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } c90: history(until: \"2026-09-07T13:17:27Z\") { totalCount } } } } } }\nr5: node(id: \"R_kgDOTJpUqw\") { ... on Repository { id databaseId nameWithOwner url createdAt pushedAt isArchived archivedAt isFork isTemplate\n  templateRepository { nameWithOwner } stargazerCount forkCount description primaryLanguage { name }\n  repositoryTopics(first: 20) { nodes { topic { name } } }\n  root: object(expression: \"HEAD:\") { ... on Tree { entries { name type } } }\n  defaultBranchRef { target { ... on Commit { history(first: 20) { totalCount pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } } } c90: history(until: \"2026-09-28T14:56:52Z\") { totalCount } } } } } }\n}",
+   "status": 200,
+   "link": null,
+   "body": {
+    "data": {
+     "r0": {
+      "id": "MDEwOlJlcG9zaXRvcnkxODk5NzA2Mjg=",
+      "databaseId": 189970628,
+      "nameWithOwner": "EMC23/Music001",
+      "url": "https://github.com/EMC23/Music001",
+      "createdAt": "2019-06-03T09:00:20Z",
+      "pushedAt": "2019-06-03T09:00:26Z",
+      "isArchived": false,
+      "archivedAt": null,
+      "isFork": false,
+      "isTemplate": false,
+      "templateRepository": null,
+      "stargazerCount": 0,
+      "forkCount": 0,
+      "description": "Getting Pipeline between Github,Visual Studio and JUCE on a windows machine",
+      "primaryLanguage": {
+       "name": "C++"
+      },
+      "repositoryTopics": {
+       "nodes": []
+      },
+      "root": {
+       "entries": [
+        {
+         "name": ".gitattributes",
+         "type": "blob"
+        },
+        {
+         "name": ".gitignore",
+         "type": "blob"
+        },
+        {
+         "name": "Music001.sln",
+         "type": "blob"
+        },
+        {
+         "name": "Music001",
+         "type": "tree"
+        }
+       ]
+      },
+      "defaultBranchRef": {
+       "target": {
+        "history": {
+         "totalCount": 2,
+         "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "68b36c3f6f83392b8878266d83061c8dd8e42f20 1"
+         },
+         "nodes": [
+          {
+           "committedDate": "2019-06-03T08:56:16Z",
+           "author": {
+            "name": "Rob Stocker",
+            "user": {
+             "login": "Techbot"
+            }
+           }
+          },
+          {
+           "committedDate": "2019-06-03T08:56:12Z",
+           "author": {
+            "name": "Rob Stocker",
+            "user": {
+             "login": "Techbot"
+            }
+           }
+          }
+         ]
+        },
+        "c90": {
+         "totalCount": 2
+        },
+        "a6": {
+         "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+         },
+         "nodes": []
+        },
+        "a12": {
+         "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+         },
+         "nodes": []
+        }
+       }
+      }
+     },
+     "r1": null,
+     "r2": {
+      "id": "MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=",
+      "databaseId": 190380053,
+      "nameWithOwner": "ardera/flutter-pi",
+      "url": "https://github.com/ardera/flutter-pi",
+      "createdAt": "2019-06-05T11:10:56Z",
+      "pushedAt": "2026-12-01T09:36:31Z",
+      "isArchived": false,
+      "archivedAt": null,
+      "isFork": false,
+      "isTemplate": false,
+      "templateRepository": null,
+      "stargazerCount": 2014,
+      "forkCount": 212,
+      "description": "A light-weight Flutter Engine Embedder for Linux Embedded that runs without X11 or Wayland.",
+      "primaryLanguage": {
+       "name": "C"
+      },
+      "repositoryTopics": {
+       "nodes": [
+        {
+         "topic": {
+          "name": "flutter-pi"
+         }
+        },
+        {
+         "topic": {
+          "name": "raspberry-pi"
+         }
+        },
+        {
+         "topic": {
+          "name": "flutter"
+         }
+        },
+        {
+         "topic": {
+          "name": "embedded"
+         }
+        },
+        {
+         "topic": {
+          "name": "digital-signage"
+         }
+        }
+       ]
+      },
+      "root": {
+       "entries": [
+        {
+         "name": ".clang-format",
+         "type": "blob"
+        },
+        {
+         "name": ".devcontainer",
+         "type": "tree"
+        },
+        {
+         "name": ".github",
+         "type": "tree"
+        },
+        {
+         "name": ".gitignore",
+         "type": "blob"
+        },
+        {
+         "name": ".gitmodules",
+         "type": "blob"
+        },
+        {
+         "name": ".pre-commit-config.yaml",
+         "type": "blob"
+        },
+        {
+         "name": "CMakeLists.txt",
+         "type": "blob"
+        },
+        {
+         "name": "CMakePresets.json",
+         "type": "blob"
+        },
+        {
+         "name": "GETTING_STARTED.md",
+         "type": "blob"
+        },
+        {
+         "name": "LICENSE",
+         "type": "blob"
+        },
+        {
+         "name": "README.md",
+         "type": "blob"
+        },
+        {
+         "name": "config.h.in",
+         "type": "blob"
+        },
+        {
+         "name": "src",
+         "type": "tree"
+        },
+        {
+         "name": "test",
+         "type": "tree"
+        },
+        {
+         "name": "third_party",
+         "type": "tree"
+        }
+       ]
+      },
+      "defaultBranchRef": {
+       "target": {
+        "history": {
+         "totalCount": 778,
+         "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "edda7f9a216a2fd60586ef350aac84ebaa847bb0 19"
+         },
+         "nodes": [
+          {
+           "committedDate": "2026-11-08T22:27:40Z",
+           "author": {
+            "name": "dependabot[bot]",
+            "user": {
+             "login": "dependabot[bot]"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-11-08T22:21:11Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-11-08T14:19:49Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-11-08T13:47:19Z",
+           "author": {
+            "name": "Juergen Werner",
+            "user": {
+             "login": "pogojotz"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-11-08T13:43:48Z",
+           "author": {
+            "name": "leragequit",
+            "user": {
+             "login": "leragequit"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-09-17T14:22:25Z",
+           "author": {
+            "name": "odemak",
+            "user": {
+             "login": "odemak"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-01-31T14:58:02Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-11-15T19:08:02Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-11-15T19:08:02Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-11-15T19:08:02Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-11-15T19:08:02Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-11-15T16:03:04Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-11-15T16:03:04Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-11-15T16:03:04Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-11-02T12:30:52Z",
+           "author": {
+            "name": "Renaud",
+            "user": {
+             "login": "Renaud-Barrau"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-05-13T17:07:41Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-05-13T15:23:59Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-05-13T15:23:59Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-05-13T15:23:59Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2025-05-13T15:23:59Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          }
+         ]
+        },
+        "c90": {
+         "totalCount": 9
+        },
+        "a6": {
+         "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "edda7f9a216a2fd60586ef350aac84ebaa847bb0 9"
+         },
+         "nodes": [
+          {
+           "committedDate": "2020-05-15T17:20:01Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-05-15T15:47:03Z",
+           "author": {
+            "name": "Joel Winarske",
+            "user": {
+             "login": "jwinarske"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-05-15T14:30:51Z",
+           "author": {
+            "name": "Joel Winarske",
+            "user": {
+             "login": "jwinarske"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-05-15T14:19:42Z",
+           "author": {
+            "name": "Joel Winarske",
+            "user": {
+             "login": "jwinarske"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-05-14T16:40:24Z",
+           "author": {
+            "name": "Joel Winarske",
+            "user": {
+             "login": "jwinarske"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-05-14T16:31:24Z",
+           "author": {
+            "name": "Joel Winarske",
+            "user": {
+             "login": "jwinarske"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-05-13T16:27:46Z",
+           "author": {
+            "name": "Joel Winarske",
+            "user": {
+             "login": "jwinarske"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-05-02T20:43:46Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-05-01T14:58:39Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-05-01T13:41:54Z",
+           "author": {
+            "name": "Giovanni Tataranni",
+            "user": {
+             "login": "gtataranni"
+            }
+           }
+          }
+         ]
+        },
+        "a12": {
+         "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "edda7f9a216a2fd60586ef350aac84ebaa847bb0 9"
+         },
+         "nodes": [
+          {
+           "committedDate": "2020-11-30T18:22:34Z",
+           "author": {
+            "name": "Ian Hickson",
+            "user": {
+             "login": "Hixie"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-11-27T05:08:07Z",
+           "author": {
+            "name": "Ian Hickson",
+            "user": {
+             "login": "Hixie"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-11-27T04:59:55Z",
+           "author": {
+            "name": "Ian Hickson",
+            "user": {
+             "login": "Hixie"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-11-27T04:29:46Z",
+           "author": {
+            "name": "Ian Hickson",
+            "user": {
+             "login": "Hixie"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-11-27T04:27:08Z",
+           "author": {
+            "name": "Ian Hickson",
+            "user": {
+             "login": "Hixie"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-11-27T04:25:38Z",
+           "author": {
+            "name": "Ian Hickson",
+            "user": {
+             "login": "Hixie"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-11-26T21:58:06Z",
+           "author": {
+            "name": "Ian Hickson",
+            "user": {
+             "login": "Hixie"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-11-26T15:23:55Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-11-26T00:32:30Z",
+           "author": {
+            "name": "Ian Hickson",
+            "user": {
+             "login": "Hixie"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-11-08T18:44:43Z",
+           "author": {
+            "name": "Hannes Winkler",
+            "user": {
+             "login": "ardera"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "r3": {
+      "id": "MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=",
+      "databaseId": 190674147,
+      "nameWithOwner": "csteinmetz1/flowEQ",
+      "url": "https://github.com/csteinmetz1/flowEQ",
+      "createdAt": "2019-06-07T01:46:44Z",
+      "pushedAt": "2022-12-11T02:15:47Z",
+      "isArchived": false,
+      "archivedAt": null,
+      "isFork": false,
+      "isTemplate": false,
+      "templateRepository": null,
+      "stargazerCount": 73,
+      "forkCount": 16,
+      "description": "\u03b2-VAE for intelligent control of a five band parametric EQ",
+      "primaryLanguage": {
+       "name": "MATLAB"
+      },
+      "repositoryTopics": {
+       "nodes": []
+      },
+      "root": {
+       "entries": [
+        {
+         "name": ".gitignore",
+         "type": "blob"
+        },
+        {
+         "name": "LICENSE",
+         "type": "blob"
+        },
+        {
+         "name": "README.md",
+         "type": "blob"
+        },
+        {
+         "name": "docs",
+         "type": "tree"
+        },
+        {
+         "name": "plugin",
+         "type": "tree"
+        },
+        {
+         "name": "train",
+         "type": "tree"
+        }
+       ]
+      },
+      "defaultBranchRef": {
+       "target": {
+        "history": {
+         "totalCount": 204,
+         "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "bbdfa281ba29c825c59222be486d40c6b19575c1 19"
+         },
+         "nodes": [
+          {
+           "committedDate": "2021-10-17T18:26:38Z",
+           "author": {
+            "name": "Christian J. Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2021-10-03T18:40:02Z",
+           "author": {
+            "name": "Christian J. Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2021-04-08T00:11:57Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2021-03-31T01:08:46Z",
+           "author": {
+            "name": "dependabot[bot]",
+            "user": {
+             "login": "dependabot[bot]"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-16T19:58:44Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-16T19:58:29Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-16T19:57:56Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-16T19:50:00Z",
+           "author": {
+            "name": "dependabot[bot]",
+            "user": {
+             "login": "dependabot[bot]"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-12T21:51:50Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-12T21:51:23Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-11T21:33:32Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-11T21:31:52Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-03-31T05:41:57Z",
+           "author": {
+            "name": "dependabot[bot]",
+            "user": {
+             "login": "dependabot[bot]"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-03-12T18:08:45Z",
+           "author": {
+            "name": "dependabot[bot]",
+            "user": {
+             "login": "dependabot[bot]"
+            }
+           }
+          },
+          {
+           "committedDate": "2019-10-14T20:12:29Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2019-10-08T15:41:03Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2019-10-07T20:56:31Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2019-10-07T20:56:14Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2019-10-06T21:16:24Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2019-10-05T17:04:42Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          }
+         ]
+        },
+        "c90": {
+         "totalCount": 163
+        },
+        "a6": {
+         "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "bbdfa281ba29c825c59222be486d40c6b19575c1 9"
+         },
+         "nodes": [
+          {
+           "committedDate": "2020-04-16T19:58:44Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-16T19:58:29Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-16T19:57:56Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-16T19:50:00Z",
+           "author": {
+            "name": "dependabot[bot]",
+            "user": {
+             "login": "dependabot[bot]"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-12T21:51:50Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-12T21:51:23Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-11T21:33:32Z",
+           "author": {
+            "name": "Christian Steinmetz",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-04-11T21:31:52Z",
+           "author": {
+            "name": "csteinmetz1",
+            "user": {
+             "login": "csteinmetz1"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-03-31T05:41:57Z",
+           "author": {
+            "name": "dependabot[bot]",
+            "user": {
+             "login": "dependabot[bot]"
+            }
+           }
+          },
+          {
+           "committedDate": "2020-03-12T18:08:45Z",
+           "author": {
+            "name": "dependabot[bot]",
+            "user": {
+             "login": "dependabot[bot]"
+            }
+           }
+          }
+         ]
+        },
+        "a12": {
+         "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+         },
+         "nodes": []
+        }
+       }
+      }
+     },
+     "r4": {
+      "id": "R_kgDOS1cfdw",
+      "databaseId": 1264000887,
+      "nameWithOwner": "aarya150108/Simple-Gain-Plugin-",
+      "url": "https://github.com/aarya150108/Simple-Gain-Plugin-",
+      "createdAt": "2026-06-09T13:17:27Z",
+      "pushedAt": "2026-06-09T13:17:27Z",
+      "isArchived": false,
+      "archivedAt": null,
+      "isFork": false,
+      "isTemplate": false,
+      "templateRepository": null,
+      "stargazerCount": 0,
+      "forkCount": 0,
+      "description": "My first audio software project: a simple gain plugin built with JUCE and C++. Created to learn real-time audio processing and plugin architecture.",
+      "primaryLanguage": null,
+      "repositoryTopics": {
+       "nodes": []
+      },
+      "root": null,
+      "defaultBranchRef": null
+     },
+     "r5": {
+      "id": "R_kgDOTJpUqw",
+      "databaseId": 1285182635,
+      "nameWithOwner": "ABowlOfEleven/Formant",
+      "url": "https://github.com/ABowlOfEleven/Formant",
+      "createdAt": "2026-06-30T14:56:52Z",
+      "pushedAt": "2026-12-07T03:44:07Z",
+      "isArchived": false,
+      "archivedAt": null,
+      "isFork": false,
+      "isTemplate": false,
+      "templateRepository": null,
+      "stargazerCount": 5,
+      "forkCount": 0,
+      "description": "Creator-grade, Rust-native vocal processor for Windows and Linux. CPU-only, node-based, hosts your VST3 plugins. A lightweight Voicemod alternative.",
+      "primaryLanguage": {
+       "name": "Rust"
+      },
+      "repositoryTopics": {
+       "nodes": [
+        {
+         "topic": {
+          "name": "audio"
+         }
+        },
+        {
+         "topic": {
+          "name": "dsp"
+         }
+        },
+        {
+         "topic": {
+          "name": "rust"
+         }
+        },
+        {
+         "topic": {
+          "name": "voice"
+         }
+        },
+        {
+         "topic": {
+          "name": "vst3"
+         }
+        },
+        {
+         "topic": {
+          "name": "wasapi"
+         }
+        },
+        {
+         "topic": {
+          "name": "windows"
+         }
+        },
+        {
+         "topic": {
+          "name": "voicemod-alternative"
+         }
+        }
+       ]
+      },
+      "root": {
+       "entries": [
+        {
+         "name": ".gitattributes",
+         "type": "blob"
+        },
+        {
+         "name": ".github",
+         "type": "tree"
+        },
+        {
+         "name": ".gitignore",
+         "type": "blob"
+        },
+        {
+         "name": "CHANGELOG.md",
+         "type": "blob"
+        },
+        {
+         "name": "CONTRIBUTING.md",
+         "type": "blob"
+        },
+        {
+         "name": "Cargo.lock",
+         "type": "blob"
+        },
+        {
+         "name": "Cargo.toml",
+         "type": "blob"
+        },
+        {
+         "name": "LICENSE",
+         "type": "blob"
+        },
+        {
+         "name": "README.md",
+         "type": "blob"
+        },
+        {
+         "name": "SECURITY.md",
+         "type": "blob"
+        },
+        {
+         "name": "SPEC.md",
+         "type": "blob"
+        },
+        {
+         "name": "THIRD-PARTY-NOTICES.md",
+         "type": "blob"
+        },
+        {
+         "name": "crates",
+         "type": "tree"
+        },
+        {
+         "name": "docs",
+         "type": "tree"
+        },
+        {
+         "name": "packaging",
+         "type": "tree"
+        }
+       ]
+      },
+      "defaultBranchRef": {
+       "target": {
+        "history": {
+         "totalCount": 67,
+         "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "db6bbc50d392428f76e05cd4b06410af66ee8c14 19"
+         },
+         "nodes": [
+          {
+           "committedDate": "2026-12-07T03:43:54Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-07T03:13:51Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-06T21:29:34Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-06T20:49:29Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-06T20:48:29Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-06T05:56:27Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-06T05:45:53Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-06T05:45:53Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-06T05:45:53Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-06T05:45:53Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-12-06T05:45:52Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-10-12T16:38:03Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-10-12T16:28:49Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-10-12T16:18:13Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-10-12T16:14:02Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-10-12T16:11:12Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-10-12T16:08:41Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-10-12T15:47:39Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-10-12T15:38:39Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          },
+          {
+           "committedDate": "2026-10-12T15:22:58Z",
+           "author": {
+            "name": "ABowlOfEleven",
+            "user": {
+             "login": "ABowlOfEleven"
+            }
+           }
+          }
+         ]
+        },
+        "c90": {
+         "totalCount": 25
+        }
+       }
+      }
+     }
+    },
+    "errors": [
+     {
+      "type": "NOT_FOUND",
+      "path": [
+       "r1"
+      ],
+      "locations": [
+       {
+        "line": 7,
+        "column": 1
+       }
+      ],
+      "message": "Could not resolve to a node with the global id of 'R_kgDOAAAAAA'."
+     }
+    ],
+    "extensions": {
+     "warnings": [
+      {
+       "type": "DEPRECATION",
+       "message": "The id MDEwOlJlcG9zaXRvcnkxODk5NzA2Mjg= is deprecated. Update your cache to use the next_global_id from the data payload.",
+       "data": {
+        "legacy_global_id": "MDEwOlJlcG9zaXRvcnkxODk5NzA2Mjg=",
+        "next_global_id": "R_kgDOC1K4xA"
+       },
+       "link": "https://docs.github.com"
+      },
+      {
+       "type": "DEPRECATION",
+       "message": "The id MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM= is deprecated. Update your cache to use the next_global_id from the data payload.",
+       "data": {
+        "legacy_global_id": "MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=",
+        "next_global_id": "R_kgDOC1j4FQ"
+       },
+       "link": "https://docs.github.com"
+      },
+      {
+       "type": "DEPRECATION",
+       "message": "The id MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc= is deprecated. Update your cache to use the next_global_id from the data payload.",
+       "data": {
+        "legacy_global_id": "MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=",
+        "next_global_id": "R_kgDOC1104w"
+       },
+       "link": "https://docs.github.com"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/graphql",
+   "params": {},
+   "query": "query {\nr0: node(id: \"MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=\") { ... on Repository { id f0: object(expression: \"HEAD:README.md\") { ... on Blob { byteSize isBinary text } } f1: object(expression: \"HEAD:CMakeLists.txt\") { ... on Blob { byteSize isBinary text } } } }\nr1: node(id: \"MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=\") { ... on Repository { id f0: object(expression: \"HEAD:README.md\") { ... on Blob { byteSize isBinary text } } } }\nr2: node(id: \"R_kgDOTJpUqw\") { ... on Repository { id f0: object(expression: \"HEAD:README.md\") { ... on Blob { byteSize isBinary text } } f1: object(expression: \"HEAD:Cargo.toml\") { ... on Blob { byteSize isBinary text } } } }\n}",
+   "status": 200,
+   "link": null,
+   "body": {
+    "data": {
+     "r0": {
+      "id": "MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=",
+      "f0": {
+       "byteSize": 26140,
+       "isBinary": false,
+       "text": "## \ud83d\udcf0 NEWS\n- Added a (not complete) sentry plugin, see: https://github.com/ardera/flutter-pi/wiki/Sentry-Support\n- There's now flutterpi tool to make building the app easier: https://pub.dev/packages/flutterpi_tool\n\n# flutter-pi\nA light-weight Flutter Engine Embedder for Raspberry Pi. Inspired by https://github.com/chinmaygarde/flutter_from_scratch.\nFlutter-pi also runs without X11, so you don't need to boot into Raspbian Desktop & have X11 and LXDE load up; just boot into the command-line.\n\nYou can now **theoretically** run every flutter app you want using flutter-pi, including apps using packages & plugins, just that you'd have to build the platform side of the plugins you'd like to use yourself.\n\n_The difference between packages and plugins is that packages don't include any native code, they are just pure Dart. Plugins (like the [shared_preferences plugin](https://github.com/flutter/plugins/tree/main/packages/shared_preferences)) include platform-specific code._\n\n## \ud83d\udda5\ufe0f Supported Platforms\nAlthough flutter-pi is only tested on a Rasberry Pi 4 2GB, it should work fine on other linux platforms, with the following conditions:\n\n- support for hardware 3D acceleration. more precisely support for kernel-modesetting (KMS) and the direct rendering infrastructure (DRI) \n- CPU architecture is one of ARMv7, ARMv8, x86 or x86 64bit.\n\nThis means flutter-pi won't work on a Pi Zero (only the first one) or Pi 1.\n\nKnown working boards:\n\n- Pi 2, 3 and 4 (even the 512MB models)\n- Pi Zero 2 (W)"
+      },
+      "f1": {
+       "byteSize": 22771,
+       "isBinary": false,
+       "text": "#\n# MIT License\n#\n# Original work Copyright (c) 2020 Joel Winarske\n# Modified work Copyright     2021 Hannes Winkler\n#\n# Permission is hereby granted, free of charge, to any person obtaining a copy\n# of this software and associated documentation files (the \"Software\"), to deal\n# in the Software without restriction, including without limitation the rights\n# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n# copies of the Software, and to permit persons to whom the Software is\n# furnished to do so, subject to the following conditions:\n#\n# The above copyright notice and this permission notice shall be included in all\n# copies or substantial portions of the Software.\n#\n# THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n# SOFTWARE.\n#\n\ncmake_minimum_required(VERSION 3.10.0)\n\n# configure options\noption(BUILD_TEXT_INPUT_PLUGIN \"Include the text input plugin in the finished binary. Enables text input (to flutter text fields, for example) via attached keyboards.\" ON)\noption(BUILD_RAW_KEYBOARD_PLUGIN \"Include the raw keyboard plugin in the finished binary. E"
+      }
+     },
+     "r1": {
+      "id": "MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=",
+      "f0": {
+       "byteSize": 17612,
+       "isBinary": false,
+       "text": "# <img alt=\"flowEQ\" src=\"docs/img/marca.svg\" height=\"60\">\n\nflowEQ presents a new way to navigate equalization in the music production process.\n\n![flowEQ demo](docs/img/demo.gif)\n\n## Overview\n\n**flowEQ** uses a disentangled variational autoencoder (\u03b2-VAE) in order to provide a new modality for modifying the timbre of recordings via a parametric equalizer. \nBy using the trained decoder network, the user can more quickly search through the configurations of a five band parametric equalizer.\nThis methodology promotes using one's ears to determine the proper EQ settings instead of looking at transfer functions or specific frequency controls.\nTwo main modes of operation are provided (**Traverse** and **Semantic**), which allow users to sample from the latent space of the 12 train models.\n\nDownload the VST/AU plugin from [https://csteinmetz1.github.io/flowEQ/](https://csteinmetz1.github.io/flowEQ/)\n\n### Applications\n\n- Quick and easy timbral adjustments\n- Automated timbral shifts over time for creative effects\n- Powerful 'tone controls' for users in a playback/listening setting\n\n![Full plugin](docs/img/full_plugin.png)\n> VST plugin with custom GUI shown running in REAPER\n\n## Table of contents\n\n- [Overview](#overview)\n- [Setup](#setup)\n    - [MATLAB](#matlab)\n    - [Training](#training)\n- [Controls](#controls)\n    - [Traverse](#traverse)\n    - [Semantic](#semantic)\n    - [Manual](#manual)\n    - [Additional](#additional-controls)\n- [Visualizer](#visualizer)\n- [Resources](#resources)\n-"
+      }
+     },
+     "r2": {
+      "id": "R_kgDOTJpUqw",
+      "f0": {
+       "byteSize": 12323,
+       "isBinary": false,
+       "text": "# Formant\n\nFormant processes your voice in real time on Windows and Linux. It uses the CPU\nonly. It\nsends nothing to the network and it runs no background service. Formant cleans\nyour microphone signal, shapes your voice, and sends the result to Discord, OBS,\nor a game as a second microphone.\n\n[![CI](https://github.com/ABowlOfEleven/Formant/actions/workflows/ci.yml/badge.svg)](https://github.com/ABowlOfEleven/Formant/actions/workflows/ci.yml)\n[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)\n![Platform: Windows and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-0a7bbb)\n![Built with Rust](https://img.shields.io/badge/built%20with-Rust-orange)\n\n[![Watch the 40-second introduction to Formant on YouTube](docs/intro-video.jpg)](https://youtu.be/oGoLjrb1zTA)\n\n*Watch the 40-second introduction on YouTube. The voice in the video was recorded\nthrough Formant.*\n\n![The Formant node editor, showing the Parallel Vibe preset](docs/nodes.png)\n\n*The node editor with the Parallel Vibe preset. The clean voice splits into a dry\npath, a compressed path, and a saturated path. A Mix node combines the three\npaths again.*\n\n## Why it exists\n\nMost people use Voicemod for two functions. They want a clean voice chain and\nnoise reduction. Voicemod charges VRAM for those two functions. It also keeps a\nconnection to a remote API, and it asks you to buy paid features.\n\nFormant keeps only the part that matters. It runs a small RNNoise model and a set\nof tu"
+      },
+      "f1": {
+       "byteSize": 941,
+       "isBinary": false,
+       "text": "[workspace]\nresolver = \"2\"\nmembers = [\"crates/core\", \"crates/audio\", \"crates/app\", \"crates/vst3\"]\n\n[workspace.package]\nversion = \"1.1.0\"\nedition = \"2021\"\n# GPLv3: Formant hosts VST3 plugins via Steinberg's interface definitions,\n# which are licensed GPL-3.0-or-later (or a Steinberg commercial license).\nlicense = \"GPL-3.0-or-later\"\nauthors = [\"Ethan Belanger <belangerethan@gmail.com>\"]\n\n[workspace.dependencies]\nanyhow = \"1\"\nserde = { version = \"1\", features = [\"derive\"] }\nron = \"0.12\"\nrtrb = \"0.4\"\nnnnoiseless = { version = \"0.5\", default-features = false }\nctrlc = \"3\"\neframe = { version = \"0.36\", default-features = false, features = [\"glow\", \"default_fonts\", \"accesskit\"] }\n\nformant-core = { path = \"crates/core\" }\nformant-audio = { path = \"crates/audio\" }\nformant-vst3 = { path = \"crates/vst3\" }\njson5 = \"1\"\n\n[profile.release]\n# Audio DSP wants aggressive optimization; we tune the RT path here later.\nlto = \"thin\"\ncodegen-units = 1\n"
+      }
+     }
+    },
+    "extensions": {
+     "warnings": [
+      {
+       "type": "DEPRECATION",
+       "message": "The id MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM= is deprecated. Update your cache to use the next_global_id from the data payload.",
+       "data": {
+        "legacy_global_id": "MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=",
+        "next_global_id": "R_kgDOC1j4FQ"
+       },
+       "link": "https://docs.github.com"
+      },
+      {
+       "type": "DEPRECATION",
+       "message": "The id MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc= is deprecated. Update your cache to use the next_global_id from the data payload.",
+       "data": {
+        "legacy_global_id": "MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=",
+        "next_global_id": "R_kgDOC1104w"
+       },
+       "link": "https://docs.github.com"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/graphql",
+   "params": {},
+   "query": "query {\nr0: node(id: \"MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=\") { ... on Repository { id forks(first: 100, orderBy: {field: CREATED_AT, direction: ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { createdAt } } } }\n}",
+   "status": 200,
+   "link": null,
+   "body": {
+    "data": {
+     "r0": {
+      "id": "MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=",
+      "forks": {
+       "totalCount": 16,
+       "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "Y3Vyc29yOnYyOpHOVydg6g=="
+       },
+       "nodes": [
+        {
+         "createdAt": "2019-09-07T03:27:39Z"
+        },
+        {
+         "createdAt": "2020-01-13T07:14:56Z"
+        },
+        {
+         "createdAt": "2020-03-18T03:23:55Z"
+        },
+        {
+         "createdAt": "2020-04-21T06:16:11Z"
+        },
+        {
+         "createdAt": "2020-06-08T16:42:38Z"
+        },
+        {
+         "createdAt": "2021-02-26T15:55:11Z"
+        },
+        {
+         "createdAt": "2021-03-04T12:53:16Z"
+        },
+        {
+         "createdAt": "2021-06-09T10:01:11Z"
+        },
+        {
+         "createdAt": "2021-11-04T15:04:56Z"
+        },
+        {
+         "createdAt": "2022-04-26T04:31:31Z"
+        },
+        {
+         "createdAt": "2022-10-15T20:15:28Z"
+        },
+        {
+         "createdAt": "2023-12-10T23:39:21Z"
+        },
+        {
+         "createdAt": "2025-06-04T09:00:25Z"
+        },
+        {
+         "createdAt": "2026-07-07T04:56:17Z"
+        },
+        {
+         "createdAt": "2026-10-17T09:01:18Z"
+        },
+        {
+         "createdAt": "2026-11-18T02:00:30Z"
+        }
+       ]
+      }
+     }
+    },
+    "extensions": {
+     "warnings": [
+      {
+       "type": "DEPRECATION",
+       "message": "The id MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc= is deprecated. Update your cache to use the next_global_id from the data payload.",
+       "data": {
+        "legacy_global_id": "MDEwOlJlcG9zaXRvcnkxOTA2NzQxNDc=",
+        "next_global_id": "R_kgDOC1104w"
+       },
+       "link": "https://docs.github.com"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/graphql",
+   "params": {},
+   "query": "query {\nr0: node(id: \"MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=\") { ... on Repository { id forks(first: 100, orderBy: {field: CREATED_AT, direction: ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { createdAt } } } }\n}",
+   "status": 200,
+   "link": null,
+   "body": {
+    "data": {
+     "r0": {
+      "id": "MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=",
+      "forks": {
+       "totalCount": 209,
+       "pageInfo": {
+        "hasNextPage": true,
+        "endCursor": "Y3Vyc29yOnYyOpHOH5X2NQ=="
+       },
+       "nodes": [
+        {
+         "createdAt": "2019-10-23T05:16:18Z"
+        },
+        {
+         "createdAt": "2020-01-12T19:18:04Z"
+        },
+        {
+         "createdAt": "2020-01-17T00:18:52Z"
+        },
+        {
+         "createdAt": "2020-01-23T02:08:15Z"
+        },
+        {
+         "createdAt": "2020-01-29T04:49:14Z"
+        },
+        {
+         "createdAt": "2020-02-06T01:48:42Z"
+        },
+        {
+         "createdAt": "2020-03-06T10:01:17Z"
+        },
+        {
+         "createdAt": "2020-03-19T17:47:23Z"
+        },
+        {
+         "createdAt": "2020-03-24T15:35:06Z"
+        },
+        {
+         "createdAt": "2020-04-17T20:10:01Z"
+        },
+        {
+         "createdAt": "2020-05-11T16:27:24Z"
+        },
+        {
+         "createdAt": "2020-05-13T16:11:21Z"
+        },
+        {
+         "createdAt": "2020-05-21T14:33:09Z"
+        },
+        {
+         "createdAt": "2020-05-28T17:53:05Z"
+        },
+        {
+         "createdAt": "2020-06-05T00:09:06Z"
+        },
+        {
+         "createdAt": "2020-06-11T18:41:30Z"
+        },
+        {
+         "createdAt": "2020-06-23T15:27:06Z"
+        },
+        {
+         "createdAt": "2020-07-09T21:39:02Z"
+        },
+        {
+         "createdAt": "2020-07-12T20:28:26Z"
+        },
+        {
+         "createdAt": "2020-07-24T06:03:01Z"
+        },
+        {
+         "createdAt": "2020-07-29T02:54:16Z"
+        },
+        {
+         "createdAt": "2020-07-30T16:33:05Z"
+        },
+        {
+         "createdAt": "2020-07-31T05:25:55Z"
+        },
+        {
+         "createdAt": "2020-08-01T10:00:26Z"
+        },
+        {
+         "createdAt": "2020-08-08T00:16:05Z"
+        },
+        {
+         "createdAt": "2020-08-12T13:02:35Z"
+        },
+        {
+         "createdAt": "2020-08-14T23:13:33Z"
+        },
+        {
+         "createdAt": "2020-09-07T08:40:47Z"
+        },
+        {
+         "createdAt": "2020-09-10T17:51:08Z"
+        },
+        {
+         "createdAt": "2020-09-18T09:08:12Z"
+        },
+        {
+         "createdAt": "2020-10-04T05:25:19Z"
+        },
+        {
+         "createdAt": "2020-10-17T15:39:56Z"
+        },
+        {
+         "createdAt": "2020-10-22T06:28:58Z"
+        },
+        {
+         "createdAt": "2020-10-27T12:44:41Z"
+        },
+        {
+         "createdAt": "2020-11-02T08:13:13Z"
+        },
+        {
+         "createdAt": "2020-11-03T00:23:35Z"
+        },
+        {
+         "createdAt": "2020-11-10T12:35:49Z"
+        },
+        {
+         "createdAt": "2020-11-11T14:03:38Z"
+        },
+        {
+         "createdAt": "2020-11-25T15:31:13Z"
+        },
+        {
+         "createdAt": "2020-11-26T00:23:05Z"
+        },
+        {
+         "createdAt": "2020-11-29T05:57:24Z"
+        },
+        {
+         "createdAt": "2020-12-01T03:41:08Z"
+        },
+        {
+         "createdAt": "2020-12-01T20:45:15Z"
+        },
+        {
+         "createdAt": "2020-12-15T09:45:08Z"
+        },
+        {
+         "createdAt": "2020-12-19T23:57:34Z"
+        },
+        {
+         "createdAt": "2020-12-24T13:54:03Z"
+        },
+        {
+         "createdAt": "2021-01-04T06:42:18Z"
+        },
+        {
+         "createdAt": "2021-01-04T15:50:44Z"
+        },
+        {
+         "createdAt": "2021-01-28T22:48:43Z"
+        },
+        {
+         "createdAt": "2021-02-04T12:56:44Z"
+        },
+        {
+         "createdAt": "2021-02-27T17:14:09Z"
+        },
+        {
+         "createdAt": "2021-03-04T05:14:13Z"
+        },
+        {
+         "createdAt": "2021-03-21T14:51:27Z"
+        },
+        {
+         "createdAt": "2021-03-23T05:00:24Z"
+        },
+        {
+         "createdAt": "2021-03-23T16:10:00Z"
+        },
+        {
+         "createdAt": "2021-04-05T10:51:09Z"
+        },
+        {
+         "createdAt": "2021-04-17T02:21:13Z"
+        },
+        {
+         "createdAt": "2021-04-28T12:43:44Z"
+        },
+        {
+         "createdAt": "2021-05-20T20:43:21Z"
+        },
+        {
+         "createdAt": "2021-05-23T05:27:57Z"
+        },
+        {
+         "createdAt": "2021-06-08T14:03:45Z"
+        },
+        {
+         "createdAt": "2021-06-08T15:40:50Z"
+        },
+        {
+         "createdAt": "2021-06-11T09:25:33Z"
+        },
+        {
+         "createdAt": "2021-06-19T10:36:09Z"
+        },
+        {
+         "createdAt": "2021-06-20T19:31:50Z"
+        },
+        {
+         "createdAt": "2021-06-23T07:46:04Z"
+        },
+        {
+         "createdAt": "2021-06-23T12:15:02Z"
+        },
+        {
+         "createdAt": "2021-07-13T02:37:38Z"
+        },
+        {
+         "createdAt": "2021-07-13T07:24:05Z"
+        },
+        {
+         "createdAt": "2021-07-14T12:34:10Z"
+        },
+        {
+         "createdAt": "2021-07-17T05:10:18Z"
+        },
+        {
+         "createdAt": "2021-07-22T05:46:48Z"
+        },
+        {
+         "createdAt": "2021-08-21T19:30:41Z"
+        },
+        {
+         "createdAt": "2021-10-20T18:10:32Z"
+        },
+        {
+         "createdAt": "2021-10-22T22:08:54Z"
+        },
+        {
+         "createdAt": "2021-10-26T15:22:20Z"
+        },
+        {
+         "createdAt": "2021-12-18T02:24:04Z"
+        },
+        {
+         "createdAt": "2021-12-30T01:35:42Z"
+        },
+        {
+         "createdAt": "2021-12-31T08:59:01Z"
+        },
+        {
+         "createdAt": "2022-01-18T09:41:46Z"
+        },
+        {
+         "createdAt": "2022-01-25T13:28:51Z"
+        },
+        {
+         "createdAt": "2022-01-26T14:51:54Z"
+        },
+        {
+         "createdAt": "2022-02-14T09:25:18Z"
+        },
+        {
+         "createdAt": "2022-02-16T09:12:42Z"
+        },
+        {
+         "createdAt": "2022-02-17T09:19:22Z"
+        },
+        {
+         "createdAt": "2022-02-17T13:48:21Z"
+        },
+        {
+         "createdAt": "2022-03-23T16:29:34Z"
+        },
+        {
+         "createdAt": "2022-04-07T09:42:36Z"
+        },
+        {
+         "createdAt": "2022-04-25T02:13:31Z"
+        },
+        {
+         "createdAt": "2022-04-27T21:55:29Z"
+        },
+        {
+         "createdAt": "2022-05-22T16:10:40Z"
+        },
+        {
+         "createdAt": "2022-06-06T12:15:30Z"
+        },
+        {
+         "createdAt": "2022-06-16T02:43:36Z"
+        },
+        {
+         "createdAt": "2022-06-17T11:54:11Z"
+        },
+        {
+         "createdAt": "2022-06-24T02:06:54Z"
+        },
+        {
+         "createdAt": "2022-06-28T09:20:46Z"
+        },
+        {
+         "createdAt": "2022-06-28T09:47:36Z"
+        },
+        {
+         "createdAt": "2022-07-25T15:43:55Z"
+        },
+        {
+         "createdAt": "2022-08-18T09:39:09Z"
+        },
+        {
+         "createdAt": "2022-08-28T16:46:35Z"
+        }
+       ]
+      }
+     }
+    },
+    "extensions": {
+     "warnings": [
+      {
+       "type": "DEPRECATION",
+       "message": "The id MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM= is deprecated. Update your cache to use the next_global_id from the data payload.",
+       "data": {
+        "legacy_global_id": "MDEwOlJlcG9zaXRvcnkxOTAzODAwNTM=",
+        "next_global_id": "R_kgDOC1j4FQ"
+       },
+       "link": "https://docs.github.com"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/repos/ardera/flutter-pi/stargazers/history",
+   "params": {
+    "per_page": "30",
+    "page": "14"
+   },
+   "query": null,
+   "status": 200,
+   "link": "<https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=13>; rel=\"prev\", <https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=1>; rel=\"first\"",
+   "body": [
+    {
+     "week": 1560643200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1560038400,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1559433600,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/repos/ardera/flutter-pi/stargazers/history",
+   "params": {
+    "per_page": "30",
+    "page": "13"
+   },
+   "query": null,
+   "status": 200,
+   "link": "<https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=12>; rel=\"prev\", <https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=14>; rel=\"next\", <https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=14>; rel=\"last\", <https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=1>; rel=\"first\"",
+   "body": [
+    {
+     "week": 1578787200,
+     "total": 11,
+     "days": [
+      2,
+      0,
+      3,
+      2,
+      0,
+      2,
+      2
+     ]
+    },
+    {
+     "week": 1578182400,
+     "total": 4,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      0
+     ]
+    },
+    {
+     "week": 1577577600,
+     "total": 4,
+     "days": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "week": 1576972800,
+     "total": 3,
+     "days": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1576368000,
+     "total": 5,
+     "days": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1575763200,
+     "total": 7,
+     "days": [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "week": 1575158400,
+     "total": 5,
+     "days": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      3,
+      0
+     ]
+    },
+    {
+     "week": 1574553600,
+     "total": 2,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1573948800,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1573344000,
+     "total": 3,
+     "days": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1572739200,
+     "total": 6,
+     "days": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      2,
+      2
+     ]
+    },
+    {
+     "week": 1572134400,
+     "total": 2,
+     "days": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1571529600,
+     "total": 2,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1570924800,
+     "total": 4,
+     "days": [
+      0,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1570320000,
+     "total": 3,
+     "days": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1569715200,
+     "total": 2,
+     "days": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1569110400,
+     "total": 7,
+     "days": [
+      0,
+      2,
+      1,
+      0,
+      2,
+      2,
+      0
+     ]
+    },
+    {
+     "week": 1568505600,
+     "total": 1,
+     "days": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1567900800,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1567296000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1566691200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1566086400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1565481600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1564876800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1564272000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1563667200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1563062400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1562457600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1561852800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1561248000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/repos/ardera/flutter-pi/stargazers/history",
+   "params": {
+    "per_page": "30",
+    "page": "12"
+   },
+   "query": null,
+   "status": 200,
+   "link": "<https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=11>; rel=\"prev\", <https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=13>; rel=\"next\", <https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=14>; rel=\"last\", <https://api.github.com/repositories/190380053/stargazers/history?per_page=30&page=1>; rel=\"first\"",
+   "body": [
+    {
+     "week": 1596931200,
+     "total": 6,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      4,
+      0
+     ]
+    },
+    {
+     "week": 1596326400,
+     "total": 8,
+     "days": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2
+     ]
+    },
+    {
+     "week": 1595721600,
+     "total": 7,
+     "days": [
+      0,
+      2,
+      0,
+      3,
+      0,
+      1,
+      1
+     ]
+    },
+    {
+     "week": 1595116800,
+     "total": 3,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1594512000,
+     "total": 8,
+     "days": [
+      2,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1
+     ]
+    },
+    {
+     "week": 1593907200,
+     "total": 11,
+     "days": [
+      0,
+      2,
+      0,
+      3,
+      5,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1593302400,
+     "total": 4,
+     "days": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "week": 1592697600,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1592092800,
+     "total": 2,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1591488000,
+     "total": 8,
+     "days": [
+      0,
+      0,
+      1,
+      2,
+      4,
+      0,
+      1
+     ]
+    },
+    {
+     "week": 1590883200,
+     "total": 5,
+     "days": [
+      0,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1590278400,
+     "total": 3,
+     "days": [
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1589673600,
+     "total": 7,
+     "days": [
+      1,
+      0,
+      2,
+      1,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "week": 1589068800,
+     "total": 11,
+     "days": [
+      2,
+      2,
+      3,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "week": 1588464000,
+     "total": 12,
+     "days": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      5,
+      2
+     ]
+    },
+    {
+     "week": 1587859200,
+     "total": 7,
+     "days": [
+      1,
+      0,
+      3,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "week": 1587254400,
+     "total": 5,
+     "days": [
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1586649600,
+     "total": 9,
+     "days": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "week": 1586044800,
+     "total": 4,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "week": 1585440000,
+     "total": 5,
+     "days": [
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1584835200,
+     "total": 6,
+     "days": [
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1584230400,
+     "total": 4,
+     "days": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1583625600,
+     "total": 4,
+     "days": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "week": 1583020800,
+     "total": 4,
+     "days": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1582416000,
+     "total": 3,
+     "days": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1581811200,
+     "total": 3,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "week": 1581206400,
+     "total": 7,
+     "days": [
+      1,
+      2,
+      0,
+      1,
+      0,
+      2,
+      1
+     ]
+    },
+    {
+     "week": 1580601600,
+     "total": 3,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1
+     ]
+    },
+    {
+     "week": 1579996800,
+     "total": 6,
+     "days": [
+      0,
+      0,
+      1,
+      3,
+      0,
+      1,
+      1
+     ]
+    },
+    {
+     "week": 1579392000,
+     "total": 8,
+     "days": [
+      0,
+      1,
+      3,
+      0,
+      0,
+      4,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/repos/csteinmetz1/flowEQ/stargazers/history",
+   "params": {
+    "per_page": "30",
+    "page": "14"
+   },
+   "query": null,
+   "status": 200,
+   "link": "<https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=13>; rel=\"prev\", <https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=1>; rel=\"first\"",
+   "body": [
+    {
+     "week": 1560643200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1560038400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1559433600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/repos/csteinmetz1/flowEQ/stargazers/history",
+   "params": {
+    "per_page": "30",
+    "page": "13"
+   },
+   "query": null,
+   "status": 200,
+   "link": "<https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=12>; rel=\"prev\", <https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=14>; rel=\"next\", <https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=14>; rel=\"last\", <https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=1>; rel=\"first\"",
+   "body": [
+    {
+     "week": 1578787200,
+     "total": 1,
+     "days": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1578182400,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1577577600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1576972800,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1576368000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1575763200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1575158400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1574553600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1573948800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1573344000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1572739200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1572134400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1571529600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1570924800,
+     "total": 2,
+     "days": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1570320000,
+     "total": 2,
+     "days": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1569715200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1569110400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1568505600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1567900800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1567296000,
+     "total": 1,
+     "days": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1566691200,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1566086400,
+     "total": 2,
+     "days": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1565481600,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1564876800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1564272000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1563667200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1563062400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1562457600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1561852800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1561248000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/repos/csteinmetz1/flowEQ/stargazers/history",
+   "params": {
+    "per_page": "30",
+    "page": "12"
+   },
+   "query": null,
+   "status": 200,
+   "link": "<https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=11>; rel=\"prev\", <https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=13>; rel=\"next\", <https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=14>; rel=\"last\", <https://api.github.com/repositories/190674147/stargazers/history?per_page=30&page=1>; rel=\"first\"",
+   "body": [
+    {
+     "week": 1596931200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1596326400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1595721600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1595116800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1594512000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1593907200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1593302400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1592697600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1592092800,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1591488000,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1590883200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1590278400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1589673600,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1589068800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1588464000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1587859200,
+     "total": 2,
+     "days": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1587254400,
+     "total": 1,
+     "days": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1586649600,
+     "total": 6,
+     "days": [
+      0,
+      0,
+      4,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "week": 1586044800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1585440000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1584835200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1584230400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1583625600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1583020800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1582416000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1581811200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1581206400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1580601600,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "week": 1579996800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1579392000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/repos/ABowlOfEleven/Formant/stargazers/history",
+   "params": {
+    "per_page": "30",
+    "page": "1"
+   },
+   "query": null,
+   "status": 200,
+   "link": null,
+   "body": [
+    {
+     "week": 1796515200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1795910400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1795305600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1794700800,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1794096000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1793491200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1792886400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1792281600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1791676800,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "week": 1791072000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1790467200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1789862400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1789257600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1788652800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1788048000,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1787443200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1786838400,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1786233600,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1785628800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1785024000,
+     "total": 1,
+     "days": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1784419200,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1783814400,
+     "total": 1,
+     "days": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1783209600,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "week": 1782604800,
+     "total": 0,
+     "days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -7,21 +7,33 @@ import argparse
 import datetime as dt
 import os
 import sys
+import time
 from pathlib import Path
 
-from . import daylog
+from . import daylog, enrich
+from .discover import discover
 from .github import GitHub
 from .rules import DEFAULT_RULES, load_rules
+from .store import Store, rebuild
+
+STAGES = {"heavy": enrich.heavy, "blobs": enrich.blobs, "forks": enrich.forks, "stars": enrich.stars}
+
+
+def _github() -> GitHub:
+    token = os.environ.get("GH_TOKEN")
+    if not token:
+        sys.exit("GH_TOKEN is not set")
+    return GitHub(token)
+
+
+def _now() -> dt.datetime:
+    return dt.datetime.now(dt.UTC).replace(microsecond=0)
 
 
 def cmd_daylog(args: argparse.Namespace) -> int:
-    token = os.environ.get("GH_TOKEN")
-    if not token:
-        print("GH_TOKEN is not set", file=sys.stderr)
-        return 2
-    now = dt.datetime.now(dt.UTC)
+    now = _now()
     day = args.date or now.date()
-    path = daylog.run(GitHub(token), load_rules(args.rules), args.out, day, now)
+    path = daylog.run(_github(), load_rules(args.rules), args.out, day, now)
     if path is None:
         print(f"{daylog.log_path(args.out, day)} already exists; nothing to do")
     else:
@@ -29,15 +41,113 @@ def cmd_daylog(args: argparse.Namespace) -> int:
     return 0
 
 
+def _report(name: str, gh: GitHub, started: float, detail: str = "") -> None:
+    calls = ", ".join(f"{k} {v}" for k, v in sorted(gh.calls.items())) or "none"
+    print(f"{name}: {detail}{'; ' if detail else ''}requests {calls}; {time.monotonic() - started:.0f} s", flush=True)
+
+
+def _discover(args: argparse.Namespace, store: Store, gh: GitHub) -> None:
+    started = time.monotonic()
+    discover(store, gh, load_rules(args.rules)["seeds"], args.first, args.last, _now())
+    _report("discover", gh, started)
+
+
+def _enrich(args: argparse.Namespace, store: Store, gh: GitHub) -> None:
+    for name in args.stages:
+        before = gh.calls.copy()
+        started = time.monotonic()
+        stats = STAGES[name](store, gh, _now())
+        used = gh.calls - before
+        print(f"{name}: processed {stats.processed}, gone {stats.gone}, splits {stats.splits}, "
+              f"failed {len(stats.failed)}, errors {len(stats.errors)}; requests {used.total()}; "
+              f"{time.monotonic() - started:.0f} s", flush=True)
+        for line in stats.errors[:20]:
+            print(f"  {line}")
+
+
+def cmd_discover(args: argparse.Namespace) -> int:
+    _discover(args, Store(args.db), _github())
+    return 0
+
+
+def cmd_enrich(args: argparse.Namespace) -> int:
+    _enrich(args, Store(args.db), _github())
+    return 0
+
+
+def cmd_backfill(args: argparse.Namespace) -> int:
+    store, gh = Store(args.db), _github()
+    _discover(args, store, gh)
+    _enrich(args, store, gh)
+    return 0
+
+
+def cmd_import_daylog(args: argparse.Namespace) -> int:
+    files, added = daylog.import_logs(Store(args.db), args.dir)
+    print(f"imported {files} files; {added} new repos")
+    return 0
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    print(f"exported {Store(args.db).export(args.out)} repos to {args.out}")
+    return 0
+
+
+def cmd_rebuild_db(args: argparse.Namespace) -> int:
+    print(f"rebuilt {args.db} with {rebuild(args.export, args.db)} repos")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="collector")
     sub = parser.add_subparsers(dest="command", required=True)
+
     p = sub.add_parser("daylog", help="log repos created in the previous two UTC days")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--date", type=dt.date.fromisoformat, help="run date (UTC); default today")
     p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     p.set_defaults(func=cmd_daylog)
+
+    def months(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--from", dest="first", required=True, help="first creation month, YYYY-MM")
+        p.add_argument("--to", dest="last", required=True, help="last creation month, YYYY-MM")
+        p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
+
+    def stages(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--stage", dest="stages", action="append", choices=list(STAGES),
+                       help="run only this stage (repeatable); default all, in order heavy, blobs, forks, stars")
+
+    for name, func, help_text in (
+        ("discover", cmd_discover, "search every seed over a range of creation months"),
+        ("enrich", cmd_enrich, "fetch metadata, files, forks and star history for discovered repos"),
+        ("backfill", cmd_backfill, "discover then enrich a range of creation months"),
+    ):
+        p = sub.add_parser(name, help=help_text)
+        p.add_argument("--db", type=Path, required=True)
+        if name != "enrich":
+            months(p)
+        if name != "discover":
+            stages(p)
+        p.set_defaults(func=func)
+
+    p = sub.add_parser("import-daylog", help="read a discovery-log checkout into the database")
+    p.add_argument("--db", type=Path, required=True)
+    p.add_argument("--dir", type=Path, required=True)
+    p.set_defaults(func=cmd_import_daylog)
+
+    p = sub.add_parser("export", help="write every repo as gzipped JSON lines")
+    p.add_argument("--db", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.set_defaults(func=cmd_export)
+
+    p = sub.add_parser("rebuild-db", help="create a database from an export")
+    p.add_argument("--export", type=Path, required=True)
+    p.add_argument("--db", type=Path, required=True)
+    p.set_defaults(func=cmd_rebuild_db)
+
     args = parser.parse_args(argv)
+    if getattr(args, "stages", "unset") is None:
+        args.stages = list(STAGES)
     return args.func(args)
 
 

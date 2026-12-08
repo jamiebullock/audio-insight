@@ -6,7 +6,7 @@
 import httpx
 import pytest
 
-from audio_insight.github import SEARCH_INTERVAL, GitHubError
+from audio_insight.github import SEARCH_INTERVAL, STAR_HISTORY_VERSION, GitHubError, GraphQLTimeout
 from conftest import FakeGitHub, page
 
 
@@ -48,3 +48,61 @@ def test_plain_forbidden_is_not_retried():
     with pytest.raises(httpx.HTTPStatusError):
         fake.gh.search_repositories("a")
     assert len(fake.calls) == 1
+
+
+def test_graphql_timeout_is_raised_for_caller_to_split():
+    fake = FakeGitHub(lambda req: httpx.Response(502, text="<html>timeout</html>"))
+    with pytest.raises(GraphQLTimeout):
+        fake.gh.graphql("query { viewer { login } }")
+    assert len(fake.calls) == 1
+
+
+def test_graphql_returns_partial_data_with_not_found():
+    body = {"data": {"r0": {"id": "R_1"}, "r1": None},
+            "errors": [{"type": "NOT_FOUND", "path": ["r1"], "message": "Could not resolve"}]}
+    fake = FakeGitHub(lambda req: httpx.Response(200, json=body))
+    assert fake.gh.graphql("query { x }") == body
+    assert fake.gh.calls == {"graphql": 1}
+
+
+def test_graphql_rate_limited_error_waits_and_retries():
+    responses = iter([
+        httpx.Response(200, headers={"x-ratelimit-remaining": "0", "x-ratelimit-reset": "1000100"},
+                       json={"data": None, "errors": [{"type": "RATE_LIMITED", "message": "API rate limit exceeded"}]}),
+        httpx.Response(200, json={"data": {"ok": True}}),
+    ])
+    fake = FakeGitHub(lambda req: next(responses))
+    assert fake.gh.graphql("query { x }")["data"] == {"ok": True}
+    assert fake.sleeps == [pytest.approx(101)]
+
+
+def test_graphql_without_data_fails():
+    fake = FakeGitHub(lambda req: httpx.Response(200, json={"errors": [{"message": "Parse error"}]}))
+    with pytest.raises(GitHubError):
+        fake.gh.graphql("query {")
+
+
+def test_star_history_sends_version_and_reads_last_page():
+    link = ('<https://api.github.com/repositories/1/stargazers/history?per_page=30&page=2>; rel="next", '
+            '<https://api.github.com/repositories/1/stargazers/history?per_page=30&page=14>; rel="last"')
+    week = {"week": 1, "total": 0, "days": [0] * 7}
+    fake = FakeGitHub(lambda req: httpx.Response(200, headers={"link": link}, json=[week]))
+    weeks, last = fake.gh.star_history_page("a/b", 1)
+    assert last == 14 and len(weeks) == 1
+    req = fake.calls[0]
+    assert req.headers["x-github-api-version"] == STAR_HISTORY_VERSION
+    assert req.url.path == "/repos/a/b/stargazers/history"
+    assert fake.gh.calls == {"core": 1}
+
+
+def test_star_history_on_last_page_has_no_last_link():
+    link = '<https://api.github.com/repositories/1/stargazers/history?per_page=30&page=13>; rel="prev"'
+    fake = FakeGitHub(lambda req: httpx.Response(200, headers={"link": link}, json=[]))
+    assert fake.gh.star_history_page("a/b", 14) == ([], None)
+
+
+def test_rest_502_is_retried():
+    responses = iter([httpx.Response(502), httpx.Response(200, json=[])])
+    fake = FakeGitHub(lambda req: next(responses))
+    assert fake.gh.star_history_page("a/b", 1) == ([], None)
+    assert fake.gh.calls == {"core": 2}

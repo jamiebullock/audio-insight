@@ -9,7 +9,9 @@ import json
 
 import httpx
 
-from audio_insight import daylog
+from audio_insight import daylog, discover
+from audio_insight.discover import record_candidate
+from audio_insight.store import Store
 from conftest import FakeGitHub, item, page
 
 DAY = dt.date(2026, 12, 7)
@@ -88,7 +90,7 @@ def test_incomplete_results_retried_then_recorded(search_page):
     fake = FakeGitHub(lambda req: httpx.Response(200, json=page(search_page["items"], incomplete=True)))
     rows, meta = daylog.sweep(fake.gh, {"s-a": "a"}, *daylog.window(DAY), "x")
     assert len(rows) == 3
-    assert len(fake.calls) == daylog.INCOMPLETE_RETRIES + 1
+    assert len(fake.calls) == discover.INCOMPLETE_RETRIES + 1
     assert meta.incomplete == ["a created:2026-12-05..2026-12-06 page 1"]
 
 
@@ -107,3 +109,21 @@ def test_run_writes_log_and_meta_once(tmp_path, search_page):
     assert daylog.run(fake.gh, rules, tmp_path, DAY, NOW) is None
     assert path.read_bytes() == before
     assert len(fake.calls) == 1
+
+
+def test_import_adds_candidates_and_sightings_once(tmp_path, search_page):
+    fake = FakeGitHub(lambda req: httpx.Response(200, json=search_page))
+    rules = {"version": 0, "seeds": {"s-a": "a"}}
+    daylog.run(fake.gh, rules, tmp_path, DAY, NOW)
+    daylog.run(fake.gh, rules, tmp_path, DAY + dt.timedelta(days=1), NOW + dt.timedelta(days=1))
+    store = Store(":memory:")
+    known = search_page["items"][0]
+    record_candidate(store, known, "k-juce", "2026-12-01T00:00:00Z")
+
+    assert daylog.import_logs(store, tmp_path) == (2, 2)
+    assert daylog.import_logs(store, tmp_path) == (2, 0)
+    assert store.db.execute("SELECT count(*) FROM daylog_sightings").fetchone()[0] == 6
+    repo = store.get(known["node_id"])
+    assert repo.discovered_by == ["k-juce", "s-a"] and repo.first_seen_at == "2026-12-01T00:00:00Z"
+    new = store.get(search_page["items"][1]["node_id"])
+    assert new.first_seen_at == "2026-12-07T04:23:05Z" and new.html_url == f"https://github.com/{new.full_name}"

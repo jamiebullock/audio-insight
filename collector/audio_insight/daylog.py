@@ -11,12 +11,9 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from .discover import SweepMeta, search_slice
 from .github import GitHub
-
-RESULT_CAP = 1000
-PAGE_SIZE = 100
-INCOMPLETE_RETRIES = 2
-INCOMPLETE_WAIT = 30.0
+from .store import Repo, Store
 
 
 class LogRow(BaseModel):
@@ -33,11 +30,6 @@ class LogRow(BaseModel):
     seen_at: str
 
 
-class SweepMeta(BaseModel):
-    incomplete: list[str] = []
-    truncated: list[str] = []
-
-
 def log_path(out_dir: Path, day: dt.date) -> Path:
     return out_dir / f"{day:%Y}" / f"{day:%m}" / f"{day.isoformat()}.jsonl.gz"
 
@@ -46,39 +38,9 @@ def window(day: dt.date) -> tuple[dt.date, dt.date]:
     return day - dt.timedelta(days=2), day - dt.timedelta(days=1)
 
 
-def _page(gh: GitHub, query: str, page: int, meta: SweepMeta) -> dict:
-    for _ in range(INCOMPLETE_RETRIES):
-        d = gh.search_repositories(query, page=page, per_page=PAGE_SIZE)
-        if not d["incomplete_results"]:
-            return d
-        gh.pause(INCOMPLETE_WAIT)
-    d = gh.search_repositories(query, page=page, per_page=PAGE_SIZE)
-    if d["incomplete_results"]:
-        meta.incomplete.append(f"{query} page {page}")
-    return d
-
-
-def search_slice(gh: GitHub, q: str, start: dt.date, end: dt.date, meta: SweepMeta) -> list[dict]:
-    query = f"{q} created:{start.isoformat()}..{end.isoformat()}"
-    first = _page(gh, query, 1, meta)
-    total = first["total_count"]
-    if total > RESULT_CAP:
-        if start < end:
-            mid = start + dt.timedelta(days=(end - start).days // 2)
-            return search_slice(gh, q, start, mid, meta) + search_slice(gh, q, mid + dt.timedelta(days=1), end, meta)
-        meta.truncated.append(query)
-    items = list(first["items"])
-    page = 1
-    while len(items) < min(total, RESULT_CAP) and page < RESULT_CAP // PAGE_SIZE:
-        page += 1
-        d = _page(gh, query, page, meta)
-        if not d["items"]:
-            break
-        items += d["items"]
-    return items
-
-
-def sweep(gh: GitHub, seeds: dict[str, str], start: dt.date, end: dt.date, seen_at: str) -> tuple[list[LogRow], SweepMeta]:
+def sweep(
+    gh: GitHub, seeds: dict[str, str], start: dt.date, end: dt.date, seen_at: str
+) -> tuple[list[LogRow], SweepMeta]:
     meta = SweepMeta()
     found: dict[str, LogRow] = {}
     for seed_id, q in seeds.items():
@@ -140,3 +102,40 @@ def run(gh: GitHub, rules: dict, out_dir: Path, day: dt.date, now: dt.datetime) 
 def read(path: Path) -> list[LogRow]:
     with gzip.open(path, "rt") as f:
         return [LogRow.model_validate_json(line) for line in f if line.strip()]
+
+
+def import_logs(store: Store, log_dir: Path) -> tuple[int, int]:
+    """Record every sighting in the log directory and add unseen repos as candidates; returns (files, new repos)."""
+    files = sorted(log_dir.glob("*/*/*.jsonl.gz"))
+    added = 0
+    for path in files:
+        log_date = path.name.removesuffix(".jsonl.gz")
+        with store.transaction():
+            for row in read(path):
+                store.db.execute(
+                    "INSERT OR IGNORE INTO daylog_sightings VALUES (?, ?, ?, ?, ?, ?)",
+                    (row.node_id, log_date, row.seen_at, row.full_name, row.description, json.dumps(row.seeds)),
+                )
+                repo = store.get(row.node_id)
+                if repo is None:
+                    store.put(Repo(
+                        id=row.node_id,
+                        database_id=row.id,
+                        full_name=row.full_name,
+                        html_url=f"https://github.com/{row.full_name}",
+                        created_at=row.created_at,
+                        description=row.description,
+                        topics=row.topics,
+                        language=row.language,
+                        stars_now=row.stars,
+                        discovered_by=sorted(row.seeds),
+                        first_seen_at=row.seen_at,
+                    ))
+                    added += 1
+                else:
+                    store.update(
+                        repo.id,
+                        discovered_by=sorted(set(repo.discovered_by) | set(row.seeds)),
+                        first_seen_at=min(repo.first_seen_at, row.seen_at),
+                    )
+    return len(files), added
