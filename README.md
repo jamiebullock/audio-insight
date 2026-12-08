@@ -24,3 +24,7 @@ npm run build
 ```
 
 Running the collector needs a GitHub token in `GH_TOKEN`, e.g. `GH_TOKEN="$(gh auth token)" uv run collector daylog --out /tmp/log`.
+
+## Licence
+
+zlib; see `LICENSE`.
