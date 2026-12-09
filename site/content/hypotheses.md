@@ -1,6 +1,6 @@
 # Hypotheses
 
-These expectations were committed before any count of repositories spanning more than one month had been computed. The commit that first added this file is the registration, and its date is shown with this section. They are broad expectations, not formal tests. For each one the site shows the chart it refers to and says whether the data broadly agree, broadly disagree, or cannot tell.
+These expectations were committed before any count of repositories spanning more than one month had been computed. The commit that first added this file is the registration, and its date is shown with this section. Later changes are dated and listed under Amendments, with the registered wording. They are broad expectations, not formal tests. For each one the site shows the chart it refers to and says whether the data broadly agree, broadly disagree, or cannot tell.
 
 ## The hypothesis
 
@@ -11,7 +11,7 @@ The data can show when changes happened and how the mix of projects changed. The
 ## Expectations
 
 1. **Growth.** Over the last 18 complete months that are no longer provisional, the monthly count of new plugin projects rises faster than a straight line. On the log axis the series is roughly straight or curves upward.
-2. **Growth relative to other software.** Over the same months, new plugin projects grow faster than new projects in the control niche, with both indexed to their 2018 to 2019 mean.
+2. **Growth relative to other software.** Over the same months, the monthly count of new plugin projects grows faster than the monthly count of all new public repositories on GitHub, with both indexed to their 2018 to 2019 mean. *Amended 2026-12-09, see Amendments.*
 3. **Simpler projects.** New projects are grouped into three tiers by their labels:
    - *basic*: the plugin classes `compressor`, `eq`, `distortion`, `reverb`, `delay`, `modulation` and `utility`
    - *medium*: the plugin classes `synth`, `sampler`, `sequencer`, `looper` and `pitch-time`
@@ -46,5 +46,13 @@ An expectation *broadly agrees* when the predicted direction holds and the diffe
 - Recall is not measured. A repository without audio topics or keywords is not found.
 - Deleted repositories are missing, and older cohorts have had longer to lose them. Deleted projects are likely to have had little traction, so older cohorts can look stronger than they were, which favours expectation 4. The methodology page gives an estimate of the deleted fraction for cohorts up to 2025-09.
 - Stars from accounts since deleted, withdrawn stars and deleted forks are not counted. Older cohorts have had longer to lose them, which works against expectation 4.
-- The number of new repositories across GitHub is inflated by bot- and AI-generated repositories, which is why expectation 2 compares against a control niche.
-- LLMs are likely to affect software in the control niche as well, so expectation 2 can fail even if LLMs changed audio software.
+- The number of new repositories across GitHub is inflated by bot- and AI-generated repositories. If that inflation grew over the period, the count of all new repositories grows faster, which works against expectation 2. *Amended 2026-12-09.*
+- LLMs are likely to affect software of every kind, so expectation 2 can fail even if LLMs changed audio software. *Amended 2026-12-09.*
+
+## Amendments
+
+**2026-12-09.** Expectation 2 compared plugin projects with a control niche: a group of non-audio software projects found and classified in the same way. The control niche is deferred, and expectation 2 now compares with all new public repositories on GitHub. The change was made before either series had been collected. The registered wording was:
+
+- Expectation 2: "Over the same months, new plugin projects grow faster than new projects in the control niche, with both indexed to their 2018 to 2019 mean."
+- Known biases: "The number of new repositories across GitHub is inflated by bot- and AI-generated repositories, which is why expectation 2 compares against a control niche."
+- Known biases: "LLMs are likely to affect software in the control niche as well, so expectation 2 can fail even if LLMs changed audio software."
