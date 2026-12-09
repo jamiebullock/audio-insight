@@ -27,6 +27,13 @@ def test_build_files_keeps_known_names_and_three_jucer_files():
     assert build_files(names) == ["CMakeLists.txt", "a.jucer", "b.jucer", "c.jucer", "cargo.toml", "package.json"]
 
 
+def test_build_files_keeps_make_meson_and_autotools_files():
+    names = ["Makefile", "GNUmakefile", "meson.build", "meson_options.txt", "configure.ac", "configure.in",
+             "configure", "Makefile.am", "Makefile.in", "main.c"]
+    assert build_files(names) == ["Makefile", "Makefile.am", "Makefile.in", "configure.ac", "configure.in",
+                                  "meson.build"]
+
+
 @pytest.mark.parametrize("author, bot", [
     ({"name": "dependabot[bot]", "user": {"login": "dependabot[bot]"}}, True),
     ({"name": "GitHub Action", "user": {"login": "github-actions"}}, True),

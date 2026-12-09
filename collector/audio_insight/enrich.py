@@ -36,7 +36,10 @@ WINDOW_ALIASES = {"active_at_6m": "a6", "active_at_12m": "a12"}
 
 BOT_LOGINS = {"dependabot", "dependabot-preview", "github-actions", "renovate", "renovate-bot"}
 BOT_NAME = re.compile(r"\[bot\]$|^(dependabot|renovate|github-actions)\b|[-_ ]bot$", re.IGNORECASE)
-BUILD_FILES = {"cmakelists.txt", "cargo.toml", "package.json"}
+BUILD_FILES = {
+    "cmakelists.txt", "cargo.toml", "package.json", "makefile", "meson.build",
+    "configure.ac", "configure.in", "makefile.am", "makefile.in",
+}
 README_FALLBACKS = ("readme.rst", "readme.txt", "readme")
 TRANSLATED_README = re.compile(r"^readme[._-][a-z]{2}([_-][a-z]{2,4})?\.", re.IGNORECASE)
 
