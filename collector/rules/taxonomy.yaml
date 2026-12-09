@@ -1,4 +1,4 @@
-version: 1
+version: 2
 
 # Discovery seeds. Ids are recorded per repo in discovered_by, so never reuse an id for a different query.
 seeds:
@@ -48,12 +48,18 @@ reject:
   - id: x-spam-crack
     fields: [name, description]
     pattern: '\b(crack(ed|s)?|keygen|serial|activat(ion|or|ed)|license key|free download|setup download|download latest|latest version|descargar|gratis|full version|torrent)\b'
+  - id: x-spam-topic
+    fields: [topics]
+    pattern: '(^|\| )([a-z0-9]+-)*(download|crack|keygen)( \||$)'
+  - id: x-spam-installer
+    fields: [description]
+    pattern: '\bwindows 10 (and|&) 11\b|\b(install(ation)?|setup) guide\b|\bpre-?configured (environment|production build)\b|\bautomated deployment pipeline\b|\b(best|top)\b.{0,80}\b20[12]\d\b|\b(full|complete|ultimate|premium|free) (edition|suite|access|version|release)\b.{0,40}\b20[12]\d\b|\b20[12]\d\b.{0,40}\b(edition|guide|alternatives?|toolkit)\b|\b(alternatives?|edition|guide|suite|toolkit|bundle|pack|library|emulation|profiles)\b.{0,12}\b20[12]\d\b'
   - id: x-spam-owner
     fields: [full_name]
     pattern: '^[^/]*-fl-studio(-plugin)?/'
   - id: x-spam-readme
     fields: [readme_head]
-    pattern: '\b(keygen|serial (key|number)|license key|activation (key|code)|pre-?activated|cracked|crack version|free download|descargar gratis|unlock (the )?full (version|potential)|without spending)\b'
+    pattern: '\b(keygen|serial (key|number)|license key|activation (key|code)|pre-?activated|cracked|crack version|free download|descargar gratis|unlock (the )?full (version|potential)|without spending|download\W+click here)\b'
   - id: x-profile
     fields: [full_name]
     pattern: '^([^/]+)/(\1|\.github)$'

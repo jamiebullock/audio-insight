@@ -98,10 +98,39 @@ def test_rust_partial_eq_is_not_the_eq_class():
      "# Maximus for FL Studio\nUnlock the full version of Maximus.", "x-spam-owner"),
     ("someone/WaveStudio", "Professional audio editor for producers",
      "# WaveStudio\nFree download for Windows 2025. Pre-activated, no license key needed.", "x-spam-readme"),
+    ("someone/XLN-Audio-XO-2026", "Download the XLN Audio XO installer for Windows 10 and 11 to organize your drum "
+     "samples with an integrated creative sequencer.", "# XLN Audio XO\nA plugin inside your DAW.", "x-spam-installer"),
+    ("someone/cubase", "Cubase 13.5 pre-configured environment for professional audio production",
+     "# Cubase\nDigital audio workstation.", "x-spam-installer"),
+    ("someone/soundpad", "Soundpad 2026 automated deployment pipeline for professional digital audio",
+     "# Soundpad\nAudio plugin.", "x-spam-installer"),
+    ("someone/darkverb", "Mors Darkverb 2026 Premium Edition Latest Tool & Performance Tweak",
+     "# Darkverb\nReverb VST plugin.", "x-spam-installer"),
+    ("someone/reverb-clone", "Best Telefunken Echomixer Spring Reverb VST Plugin 2026",
+     "# Echomixer\nSpring reverb VST plugin.", "x-spam-installer"),
+    ("someone/Pro-Tools-2026-Studio", None,
+     "# Pro-Tools-2026-Studio\nA DAW toolkit.\n## Download\n1. **[DOWNLOAD — Click Here](https://example.com)**",
+     "x-spam-readme"),
 ])
 def test_cracked_software_spam_is_rejected(full_name, description, readme, rule):
     result = classify(inputs(full_name, description, readme=readme), TAX)
     assert result.labels == [] and rule in result.audio_evidence
+
+
+@pytest.mark.parametrize("topics", [["vst", "download"], ["vst", "softube-download", "softube-collection"]])
+def test_download_topics_are_spam(topics):
+    result = classify(juce_plugin("Analog console emulation plugin", topics=topics), TAX)
+    assert result.labels == [] and "x-spam-topic" in result.audio_evidence
+
+
+@pytest.mark.parametrize("description, topics", [
+    ("Spring reverb plugin, presets download from the release page", ["vst", "downloader-free"]),
+    ("Sample browser plugin; the 2024 rewrite of our drum library", ["soundcloud-downloader"]),
+    ("Code for the JUCE hands-on meet-up in June 2024", []),
+])
+def test_downloads_and_years_alone_are_not_spam(description, topics):
+    result = classify(juce_plugin(description, topics=topics), TAX)
+    assert result.labels and not any(e.startswith("x-") for e in result.audio_evidence)
 
 
 def test_crack_as_a_sound_is_not_spam():
