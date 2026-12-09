@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 from . import daylog, enrich
+from .classify import classify_store, load_taxonomy
 from .discover import discover
 from .github import GitHub
 from .rules import DEFAULT_RULES, load_rules
@@ -82,6 +83,13 @@ def cmd_backfill(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_classify(args: argparse.Namespace) -> int:
+    tax = load_taxonomy(load_rules(args.rules))
+    done, skipped = classify_store(Store(args.db), tax)
+    print(f"classified {done} repos with rules version {tax.version}; {skipped} unchanged")
+    return 0
+
+
 def cmd_import_daylog(args: argparse.Namespace) -> int:
     files, added = daylog.import_logs(Store(args.db), args.dir)
     print(f"imported {files} files; {added} new repos")
@@ -129,6 +137,11 @@ def main(argv: list[str] | None = None) -> int:
         if name != "discover":
             stages(p)
         p.set_defaults(func=func)
+
+    p = sub.add_parser("classify", help="label repos whose files are fetched, using the taxonomy rules")
+    p.add_argument("--db", type=Path, required=True)
+    p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
+    p.set_defaults(func=cmd_classify)
 
     p = sub.add_parser("import-daylog", help="read a discovery-log checkout into the database")
     p.add_argument("--db", type=Path, required=True)

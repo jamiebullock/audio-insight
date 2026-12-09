@@ -1,4 +1,4 @@
-version: 0
+version: 1
 
 # Discovery seeds. Ids are recorded per repo in discovered_by, so never reuse an id for a different query.
 seeds:
@@ -37,3 +37,307 @@ seeds:
   k-vst: "vst in:name,description"
   k-audio-unit: '"audio unit" in:name,description,readme'
   k-audiounit: "audiounit in:name,description,readme"
+
+# Classification. Text fields: full_name, name (repo name split into words), description, topics (joined with " | "),
+# readme_head (README without markup, first 800 characters), readme (first 20 KB), build (build file text), files
+# (build file names). Patterns are case-insensitive unless case: true. A rule with `topics` also matches when the repo
+# carries any of them. Class rules marked fallback apply only when no other class rule matches.
+
+# A repo matching any reject rule is out of the dataset whatever else it matches.
+reject:
+  - id: x-spam-crack
+    fields: [name, description]
+    pattern: '\b(crack(ed|s)?|keygen|serial|activat(ion|or|ed)|license key|free download|setup download|download latest|latest version|descargar|gratis|full version|torrent)\b'
+  - id: x-spam-owner
+    fields: [full_name]
+    pattern: '^[^/]*-fl-studio(-plugin)?/'
+  - id: x-spam-readme
+    fields: [readme_head]
+    pattern: '\b(keygen|serial (key|number)|license key|activation (key|code)|pre-?activated|cracked|crack version|free download|descargar gratis|unlock (the )?full (version|potential)|without spending)\b'
+  - id: x-profile
+    fields: [full_name]
+    pattern: '^([^/]+)/(\1|\.github)$'
+  - id: x-list
+    fields: [name]
+    pattern: '^awesome\b'
+    topics: [awesome-list, awesome]
+
+# Audio gate: a repo is in the dataset when any include rule matches. Excludes blank out text first.
+gate:
+  exclude:
+    - '\bsound[- ]?effects?\b'
+    - '\b(text|speech)[- ]to[- ](speech|text)\b'
+    - '\b(speech|voice|view|image|texture|program|logic)\s+synthes\w+'
+  include:
+    - id: g-jucer
+      fields: [files]
+      pattern: '\.jucer$'
+    - id: g-build-juce
+      fields: [build]
+      pattern: '\bjuce_add_(plugin|gui_app|console_app)\b|\bjuce_audio_\w+|\bJUCE\b'
+    - id: g-build-iplug2
+      fields: [build]
+      pattern: '\biplug2?\b'
+    - id: g-build-nih-plug
+      fields: [build]
+      pattern: '\bnih[-_]plug\b'
+    - id: g-build-dpf
+      fields: [build]
+      pattern: '\bdpf_add_plugin\b|\bDISTRHO\b|\bdpf/'
+    - id: g-build-clap
+      fields: [build]
+      pattern: '\bclap[-_](sys|wrapper|juce[-_]extensions|helpers)\b|\bclack[-_]|free-audio/clap|\bclap/clap\.h\b|\bCLAP_SDK\b'
+    - id: g-build-vst3
+      fields: [build]
+      pattern: '\bvst3(sdk|_sdk)?\b|\bsmtg_add_vst3|\bvst\s*='
+    - id: g-build-lv2
+      fields: [build]
+      pattern: '\blv2\b|\blv2[-_/]|\bladspa\b'
+    - id: g-readme-framework
+      fields: [description, readme]
+      pattern: '\b(JUCE|iPlug2|nih[-_]plug|DISTRHO|VST3?i?|AUv[23]|AudioUnits?|LADSPA|DSSI)\b'
+      case: true
+    - id: g-readme-lv2
+      fields: [description, readme]
+      pattern: '\bLV2\b[^.\n]{0,40}\b(plugin|plug-in|host|bundle|format)s?\b|\b(VST3?|AU|CLAP|LADSPA)\s*[,/]\s*(\w+\s*[,/]\s*)?LV2\b'
+      case: true
+    - id: g-readme-audio-unit
+      fields: [description, readme_head]
+      pattern: '\baudio units?\b.{0,40}\b(plugin|plug-in|host|effect|instrument|format)s?\b'
+    - id: g-readme-clap
+      fields: [description, readme]
+      pattern: '\bCLAP\b.{0,40}\b(plugin|plug-in|audio|format|host)s?\b|\b(VST3?|AU|LV2)\s*[,/]\s*(\w+\s*[,/]\s*)?CLAP\b'
+      case: true
+    - id: g-name-format
+      fields: [name, topics]
+      pattern: '\b(vst[23]?i?|auv[23]|audio[- ]?units?|ladspa|juce|iplug2?|nih[- ]plug|clap[- ]plugin)\b'
+    - id: g-core-terms
+      fields: [name, description, topics]
+      pattern: '\b(daw|digital[- ]audio[- ]workstation|synthesi[sz]ers?|synths?|audio[- ]plug-?ins?|audio[- ]effects?|audio[- ]editor|drum[- ]machine|groovebox|vocoder|guitar[- ](amp|pedal|effects?))\b'
+    - id: g-topic
+      topics: [audio-plugin, audio-plugins, vst, vst2, vst3, vst-plugin, vst-plugins, vst3-plugin, audio-unit, audiounit,
+               auv3, clap-plugin, clap-audio, lv2, lv2-plugin, lv2-plugins, ladspa, juce, juce-framework, juce-plugin,
+               iplug2, nih-plug, dpf, daw, digital-audio-workstation, audio-effect, audio-effects, audio-editor,
+               synthesizer, synthesiser, synth, software-synthesizer, sampler, music-production, audio-processing,
+               audio-dsp, dsp-audio, audio-programming, guitar-effects, guitar-pedal, eurorack, plugin-host, reverb,
+               equalizer, compressor-plugin, sequencer, step-sequencer, looper, jsfx, reaper-plugin, faust, supercollider,
+               puredata, pure-data, csound, max-msp, rnbo, web-audio, webaudio, web-audio-api, sound-synthesis,
+               audio-engine, real-time-audio, realtime-audio]
+    - id: g-keywords
+      fields: [name, description, readme_head]
+      pattern: '\b(audio|sound|music|musical|synth\w*|guitar|bass|drums?|midi|instruments?|vocals?|mixing|mastering)\b[^.!?\n]{0,60}\b(plug-?ins?|dsp|signal processing|effects? (plug-?ins?|processors?|units?|pedals?|racks?)|fx|oscillators?|audio engine)\b|\b(plug-?ins?|dsp|signal processing|fx|oscillators?)\b[^.!?\n]{0,60}\b(audio|sound|music|musical|synth\w*|guitar|bass|drums?|midi|instruments?|vocals?|mixing|mastering)\b|\baudio (effects?|processing|processors?|filters?)\b'
+
+types:
+  plugin:
+    exclude:
+      - '\b(obs|wordpress|minecraft|bukkit|spigot|paper|vim|neovim|vscode|vs code|chrome|firefox|browser|jenkins|gradle|babel|webpack|vite|eslint|figma|obsidian|jellyfin|kodi|home assistant|discord)\b[\w\s-]{0,20}\bplug-?ins?\b'
+      - '\bplug-?ins? (for|in) (your|any|the) (daw|host)'
+    include:
+      - id: t-plugin-jucer
+        fields: [build]
+        pattern: 'projectType="audioplug"'
+      - id: t-plugin-build
+        fields: [build]
+        pattern: '\bjuce_add_plugin\b|\bdpf_add_plugin\b|\bnih[-_]plug\b|\biplug2?\b|\bsmtg_add_vst3|\bclap[-_](sys|wrapper)\b|\bclack[-_]plugin\b|\blv2\b'
+      - id: t-plugin-format
+        fields: [name, description, topics, readme_head]
+        pattern: '\b(vst[23]?i?|auv[23]|audio ?units?|lv2|ladspa|dssi|clap plugin|jsfx)\b'
+      - id: t-plugin-word
+        fields: [name, description, topics, readme_head]
+        pattern: '\b(audio|effects?|fx|instrument|synth\w*|guitar|reverb|delay|eq|equali[sz]er|compressor|distortion|saturation|chorus|filter)[\s-]+plug-?ins?\b|\bplug-?ins? (for|in) (your|any|the|a) (daw|host)\b'
+  daw:
+    exclude:
+      - '\b(your|any|in|into|other|host|favou?rite|existing|external|different|popular|major|most|all|from|inside|within|to|the)\s+(\w+\s+)?daws?\b'
+      - '\b(control(ling|s)?|controllers? for|remote|automat\w+|with|for|on)\s+(a|an|the|your)?\s*(\w+\s+){0,2}(daws?|digital audio workstations?)\b'
+      - '\bdaws?\s*(plug-?ins?|integration|hosts?|support|automation|controllers?|templates?|projects?|users?|sessions?|like|such as|of your choice)\b'
+    include:
+      - id: t-daw-name
+        fields: [name, description, topics]
+        pattern: '\bdaw\b|digital[- ]audio[- ]workstation'
+      - id: t-daw-readme
+        fields: [readme_head]
+        pattern: '\b(a|an)\s+([\w-]+\s+){0,3}(daw|digital audio workstation)\b'
+  audio-editor:
+    include:
+      - id: t-editor
+        fields: [name, description, topics, readme_head]
+        pattern: '\b(audio|wave|waveform|sample|sound)[\s-]+editor\b|\baudio[\s-]+editing (software|application|app|program|tool)\b'
+  plugin-host:
+    exclude:
+      - '\b(any|your|in|into|inside|within|or|a|the)\s+(\w+\s+(or\s+)?){0,2}(audio\s+)?plug-?in[\s-]+hosts?\b'
+    include:
+      - id: t-host
+        fields: [name, description, topics, readme_head]
+        pattern: '\b(audio |vst3? |lv2 |clap |au )?plug-?in[\s-]+host\b|\b(vst3?|lv2|clap|au) host\b|\bhost(s|ing)? (for )?(vst3?|lv2|clap|audio) plug-?ins\b'
+  library:
+    exclude:
+      - '\b(juce|iplug2?|dpf|distrho|nih[- ]plug|qt|imgui|react|vue|flutter)\s+(framework|library|toolkit)\b'
+      - '\b(using|uses|with|built (with|on)|based on)\s+(the\s+)?\w+\s+(framework|library|sdk)\b'
+    include:
+      - id: t-library
+        fields: [name, description, topics]
+        pattern: '\b(library|libraries|lib|crate|sdk|bindings?|wrapper|toolkit|framework|module|package)\b'
+      - id: t-library-readme
+        fields: [readme_head]
+        pattern: '\b(a|an|this)\s+([\w-]+\s+){0,4}(library|crate|sdk|bindings|toolkit|framework)\s+(for|to|that|which|providing|written)\b'
+
+# Plugin classes. A repo can carry several (a channel strip is compressor and eq).
+classes:
+  compressor:
+    exclude:
+      - '\b(image|images|photo|video|file|files|zip|gzip|zstd|lz4|brotli|png|jpe?g|webp|pdf|data|text|json|css|js|html|url|log|air|lossless|lossy|code|bundle|asset)[\s-]+(compressor|compression)\b'
+      - '\b(compressor|compression)\s+(for|of)\s+(images?|photos?|videos?|files?|pdfs?|data|text)\b'
+      - '\b(audio|lossy|lossless) (file )?compression (format|codec|algorithm)s?\b'
+      - '\b(rate|request|api|connection|concurrency)[\s-]+limit(er|ing)\b'
+    include:
+      - id: c-compressor
+        fields: [name, description, topics]
+        pattern: &compressor '\b(compressors?|limiters?|multiband|ott|dynamics processor|dynamic range compression|sidechain|ducker|ducking|expander|noise gate|de-?esser|transient shaper|leveler|leveller|maximi[sz]er)\b'
+      - id: c-compressor-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *compressor
+  eq:
+    exclude:
+      - '\bpartial ?eq\b|\beq\s*\('
+      - '\b(kalman|spam|bloom|particle|content|search|image|photo|instagram|email|log|data|query)\s+filters?\b'
+    include:
+      - id: c-eq
+        fields: [name, description, topics]
+        pattern: &eq '\b(eq|eqs|equali[sz]ers?|equali[sz]ation|parametric|graphic eq|tilt eq|pultec)\b'
+      - id: c-eq-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *eq
+      - id: c-eq-filter
+        fields: [name, description, topics]
+        pattern: '\b(filters?|low[- ]?pass|high[- ]?pass|band[- ]?pass|notch|ladder filter|svf|biquad)\b'
+  distortion:
+    exclude:
+      - '\b(lens|image|barrel|pincushion|camera|geometric|radial|tangential|perspective|optical)\s+distortions?\b'
+      - '\bdistortion\s+(correction|coefficients?|model for (cameras?|lens))\b'
+      - '\bfuzz(ing|y|er)\b'
+    include:
+      - id: c-distortion
+        fields: [name, description, topics]
+        pattern: &distortion '\b(distortion|saturat(ion|or)|overdrive|fuzz|bit ?crush(er|ing)?|wave ?shap(er|ing)|clipper|soft clip(ping|per)?|tube (saturation|preamp|amp|emulation|warmth|screamer)|tape (saturation|emulation)|amp(lifier)? sim(ulator|ulation)?|guitar amp|preamp|exciter)\b'
+      - id: c-distortion-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *distortion
+  reverb:
+    exclude:
+      - '\bconvolution(al)?\s+(neural|network|layer|kernel)s?\b|\bconvolutional\b'
+    include:
+      - id: c-reverb
+        fields: [name, description, topics]
+        pattern: &reverb '\b(reverbs?|reverberation|reverberator|convolution reverb|plate reverb|spring reverb|shimmer|room simulat(or|ion))\b'
+      - id: c-reverb-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *reverb
+  delay:
+    exclude:
+      - '\b(plugin|plug-in|latency|zero|low|no|minimal|without|network|input|processing|scheduling|startup|time)\s+delay\b'
+      - '\bdelay\s+(compensation|between|before|after|in (ms|milliseconds|seconds))\b'
+    include:
+      - id: c-delay-name
+        fields: [name, topics]
+        pattern: '\b(delay|echo)\b'
+      - id: c-delay
+        fields: [description]
+        pattern: &delay '\b(delay|echo)\s+(plug-?in|effect|pedal|line|unit|module|vst)s?\b|\b(audio|tape|digital|analog(ue)?|stereo|ping[- ]pong|feedback|multi[- ]?tap|granular|dub|bbd|tempo[- ]synced|reverse|space|lo-?fi)\s+(delay|echo)s?\b'
+      - id: c-delay-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *delay
+  modulation:
+    exclude:
+      - '\bphaser\s*(\.?js|3|ce|game|framework|editor)\b|\bphaser\.io\b'
+      - '\bensemble\s+(learning|models?|methods?|forecast\w*)\b'
+    include:
+      - id: c-modulation
+        fields: [name, description, topics]
+        pattern: &modulation '\b(chorus|flanger|phaser|tremolo|vibrato|rotary speaker|leslie|ring mod(ulator|ulation)?|auto[- ]?pan(ner)?|ensemble effect|frequency shifter|modulation (effect|plug-?in))\b'
+      - id: c-modulation-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *modulation
+  synth:
+    exclude:
+      - '\b(speech|voice|singing|vocal|image|program|logic|texture|view|data|neural|video|face|motion|scene)\s+synthes(is|izer|iser)\b'
+      - '\b(text|speech)[- ]to[- ]speech\b|\btts\b'
+      - '\bsynthetic\b'
+    include:
+      - id: c-synth
+        fields: [name, description, topics]
+        pattern: &synth '\b(synths?|synthesi[sz]ers?|polysynth|monosynth|wavetable|fm synth\w*|subtractive synth\w*|additive synth\w*|granular synth\w*|vsti|drum machine|virtual analog(ue)?|sound synthesis)\b'
+      - id: c-synth-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *synth
+  sampler:
+    exclude:
+      - '\b(gibbs|mcmc|monte carlo|random|data|token|batch|weighted|nuts|hmc|diffusion|ancestral|euler|ddim|k|dataset|graph|negative)[\s-]?samplers?\b'
+      - '\bsamplers?\s+(nodes?|schedulers?|steps?)\b'
+    include:
+      - id: c-sampler
+        fields: [name, description, topics]
+        pattern: &sampler '\b(samplers?|sample player|rompler|soundfonts?|sf2|sfz|multi-?samples?|sample slicer|drum sampler)\b'
+      - id: c-sampler-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *sampler
+  pitch-time:
+    include:
+      - id: c-pitch-time
+        fields: [name, description, topics]
+        pattern: &pitch-time '\b(pitch[- ]?shift(er|ing)?|time[- ]?stretch(er|ing)?|pitch correction|auto-?tune|harmoni[sz]er|formant (shift\w*|correction)|octaver|paulstretch|time[- ]scale modification)\b'
+      - id: c-pitch-time-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *pitch-time
+  utility:
+    include:
+      - id: c-utility
+        fields: [name, description, topics]
+        pattern: &utility '\b(meters?|metering|loudness|lufs|vu meter|spectrum analy[sz]ers?|analy[sz]ers?|oscilloscope|spectrograms?|goniometer|tuners?|gain (plug-?in|utility|staging|knob)|volume (knob|control|plug-?in)|panner|stereo (width|widener|imager)|mid[- ]side|phase (invert\w*|correlation)|dc offset|test tone|tone generator|signal generator|metronome)\b'
+      - id: c-utility-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *utility
+  sequencer:
+    exclude:
+      - '\b(rollup|l2|layer[- ]2|op[- ]stack|dna|gene|genome|blockchain|transaction|block|shared|decentrali[sz]ed|based)\s+sequencers?\b'
+      - '\bsequencers?\s+(node|service|for (rollups?|l2s?))\b'
+    include:
+      - id: c-sequencer
+        fields: [name, description, topics]
+        pattern: &sequencer '\b(sequencers?|step[- ]sequencer|arpeggiators?|groovebox|euclidean rhythm\w*)\b'
+      - id: c-sequencer-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *sequencer
+  looper:
+    exclude:
+      - '\b(android|handler|event)\s+looper\b'
+    include:
+      - id: c-looper
+        fields: [name, description, topics]
+        pattern: &looper '\b(loopers?|loop station|loop pedal|live looping)\b'
+      - id: c-looper-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *looper
+
+# Registered tiers: plugin classes and the types daw, audio-editor and plugin-host. The most complex tier wins.
+# Labels of type library or other-app have no tier.
+tiers:
+  basic: [compressor, eq, distortion, reverb, delay, modulation, utility]
+  medium: [synth, sampler, sequencer, looper, pitch-time]
+  complex: [daw, audio-editor, plugin-host]
+
+# Thresholds for the substantive view; null until they are set.
+substantive:
+  commits_by_90d_min: null
+  readme_bytes_min: null

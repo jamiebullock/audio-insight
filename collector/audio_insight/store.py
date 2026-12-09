@@ -188,6 +188,9 @@ class Store:
     def put_blob(self, repo_id: str, path: str, byte_size: int, text: str | None) -> None:
         self.db.execute("INSERT OR REPLACE INTO blobs VALUES (?, ?, ?, ?)", (repo_id, path, byte_size, text))
 
+    def has_blob(self, repo_id: str, path: str) -> bool:
+        return self.db.execute("SELECT 1 FROM blobs WHERE repo_id = ? AND path = ?", (repo_id, path)).fetchone() is not None
+
     def blob_text(self, repo_id: str, path: str) -> str | None:
         row = self.db.execute("SELECT text FROM blobs WHERE repo_id = ? AND path = ?", (repo_id, path)).fetchone()
         return None if row is None else row[0]
