@@ -3,6 +3,8 @@ name: Daily discovery log
 on:
   schedule:
     - cron: "23 4 * * *"
+    # Scheduled runs can start hours late or be dropped. The logger skips a day whose file already exists.
+    - cron: "23 16 * * *"
   workflow_dispatch:
 
 permissions:
