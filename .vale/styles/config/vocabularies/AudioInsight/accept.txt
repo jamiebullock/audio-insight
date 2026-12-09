@@ -1,2 +1,4 @@
-Vite
 [Pp]lugins?
+autotools
+Vite
+VST
