@@ -337,6 +337,11 @@ tiers:
   medium: [synth, sampler, sequencer, looper, pitch-time]
   complex: [daw, audio-editor, plugin-host]
 
+# Sampling only: a repo that fails the gate but matches this is a near miss, drawn to show what the gate drops.
+near_miss:
+  fields: [name, description, topics, readme_head]
+  pattern: '\b(audio|sound|music|musical|synth\w*|midi|guitar|drums?|daw|vst\w*|dsp|reverb|equali[sz]er|mixing|mastering)\b'
+
 # Thresholds for the substantive view; null until they are set.
 substantive:
   commits_by_90d_min: null

@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import daylog, enrich
 from .classify import classify_store, load_taxonomy
+from .sample import draw_sample, read_urls, write_sample
 from .discover import discover
 from .github import GitHub
 from .rules import DEFAULT_RULES, load_rules
@@ -90,6 +91,14 @@ def cmd_classify(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_sample(args: argparse.Namespace) -> int:
+    exclude = set().union(*(read_urls(p) for p in args.exclude))
+    drawn = draw_sample(Store(args.db), load_taxonomy(load_rules(args.rules)), args.seed, exclude)
+    write_sample(drawn, args.seed, args.out, args.predictions)
+    print(f"drew {len(drawn)} repos; label sheet {args.out}, predictions {args.predictions}")
+    return 0
+
+
 def cmd_import_daylog(args: argparse.Namespace) -> int:
     files, added = daylog.import_logs(Store(args.db), args.dir)
     print(f"imported {files} files; {added} new repos")
@@ -142,6 +151,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--db", type=Path, required=True)
     p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     p.set_defaults(func=cmd_classify)
+
+    p = sub.add_parser("sample", help="draw a labelling sample, with predictions in a separate file")
+    p.add_argument("--db", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True, help="label sheet CSV")
+    p.add_argument("--predictions", type=Path, required=True)
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--exclude", type=Path, action="append", default=[], help="label sheet whose repos are left out")
+    p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
+    p.set_defaults(func=cmd_sample)
 
     p = sub.add_parser("import-daylog", help="read a discovery-log checkout into the database")
     p.add_argument("--db", type=Path, required=True)

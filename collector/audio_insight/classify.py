@@ -88,6 +88,7 @@ class Taxonomy:
     types: tuple[Group, ...]
     classes: tuple[Group, ...]
     tiers: dict[str, str]
+    near_miss: Rule
     commits_min: int | None
     readme_min: int | None
 
@@ -128,6 +129,7 @@ def load_taxonomy(rules: dict) -> Taxonomy:
         types=tuple(_group(n, g) for n, g in rules["types"].items()),
         classes=tuple(_group(n, g) for n, g in rules["classes"].items()),
         tiers=tiers,
+        near_miss=_rule({"id": "near-miss", **rules["near_miss"]}),
         commits_min=substantive.get("commits_by_90d_min"),
         readme_min=substantive.get("readme_bytes_min"),
     )

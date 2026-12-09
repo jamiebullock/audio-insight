@@ -1,0 +1,84 @@
+# Part of audio-insight
+#
+# SPDX-FileCopyrightText: 2026 Jamie Bullock
+# SPDX-License-Identifier: Zlib
+
+import csv
+from collections import Counter
+
+from audio_insight.classify import classify_store, load_taxonomy
+from audio_insight.rules import load_rules
+from audio_insight.sample import (LABEL_COLUMNS, NEAR_MISSES, RANDOM_GATED, STRATUM_SIZE, draw_sample, read_urls,
+                                  strata, write_sample)
+from audio_insight.store import Repo, Store
+
+TAX = load_taxonomy(load_rules())
+JUCE_CMAKE = "juce_add_plugin(Plugin FORMATS VST3)"
+
+
+def put(store: Store, n: int, description: str, build: bool = True) -> None:
+    repo = Repo(id=f"R_{n:04}", full_name=f"someone/repo{n}", html_url=f"https://github.com/someone/repo{n}",
+                created_at="2025-06-01T00:00:00Z", first_seen_at="2025-06-02T00:00:00Z", description=description,
+                build_files=["CMakeLists.txt"] if build else [], blobs_at="2025-06-03T00:00:00Z")
+    store.put(repo)
+    if build:
+        store.put_blob(repo.id, "CMakeLists.txt", len(JUCE_CMAKE), JUCE_CMAKE)
+
+
+def populated() -> Store:
+    store = Store(":memory:")
+    kinds = [("Spring reverb", 150), ("Tape delay plugin", 40), ("Polyphonic synthesizer", 12),
+             ("A tiny DAW", 5)]
+    n = 0
+    for description, count in kinds:
+        for _ in range(count):
+            put(store, n := n + 1, description)
+    for _ in range(80):
+        put(store, n := n + 1, "Music streaming bot for chat servers", build=False)
+    for _ in range(20):
+        put(store, n := n + 1, "Expense tracker", build=False)
+    classify_store(store, TAX)
+    return store
+
+
+def test_sample_has_random_gated_repos_then_fills_strata():
+    drawn = draw_sample(populated(), TAX, seed=1)
+    reasons = Counter(d.drawn_as.split(":")[0] for d in drawn)
+    assert reasons["random"] == RANDOM_GATED
+    assert len({d.repo.id for d in drawn}) == len(drawn)
+    counts = Counter(s for d in drawn if d.drawn_as != "near-miss" for s in strata(d.repo))
+    assert counts["delay"] >= STRATUM_SIZE and counts["reverb"] >= STRATUM_SIZE
+    assert counts["synth"] == 12 and counts["daw"] == 5
+
+
+def test_near_misses_fail_the_gate_and_mention_audio():
+    drawn = draw_sample(populated(), TAX, seed=1)
+    misses = [d.repo for d in drawn if d.drawn_as == "near-miss"]
+    assert len(misses) == NEAR_MISSES
+    assert all(not r.labels and r.description.startswith("Music streaming") for r in misses)
+
+
+def test_sample_is_reproducible_and_excludes_earlier_sheets(tmp_path):
+    store = populated()
+    first = draw_sample(store, TAX, seed=7)
+    assert [d.repo.id for d in first] == [d.repo.id for d in draw_sample(store, TAX, seed=7)]
+
+    sheet, predictions = tmp_path / "dev.csv", tmp_path / "pred.csv"
+    write_sample(first, 7, sheet, predictions)
+    second = draw_sample(store, TAX, seed=8, exclude=read_urls(sheet))
+    assert not {d.repo.html_url for d in second} & read_urls(sheet)
+
+
+def test_label_sheet_carries_no_predictions(tmp_path):
+    drawn = draw_sample(populated(), TAX, seed=1)
+    sheet, predictions = tmp_path / "dev.csv", tmp_path / "pred.csv"
+    write_sample(drawn, 1, sheet, predictions)
+    with sheet.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert tuple(rows[0]) == LABEL_COLUMNS and len(rows) == len(drawn)
+    assert all(row[c] == "" for row in rows for c in LABEL_COLUMNS if c != "html_url")
+    with predictions.open(newline="") as f:
+        predicted = {row["html_url"]: row for row in csv.DictReader(f)}
+    assert {row["html_url"] for row in rows} == set(predicted)
+    assert Counter(row["gate"] for row in predicted.values()) == {"pass": len(drawn) - NEAR_MISSES,
+                                                                   "fail": NEAR_MISSES}
