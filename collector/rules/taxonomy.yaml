@@ -34,3 +34,6 @@ seeds:
   k-synth: "synthesizer plugin in:name,description,readme"
   k-daw: '"digital audio workstation" in:name,description,readme'
   k-audio-editor: '"audio editor" in:name,description,readme'
+  k-vst: "vst in:name,description"
+  k-audio-unit: '"audio unit" in:name,description,readme'
+  k-audiounit: "audiounit in:name,description,readme"
