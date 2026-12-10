@@ -4,21 +4,22 @@
 # SPDX-License-Identifier: Zlib
 
 import csv
+import random
 from collections import Counter
 
 from audio_insight.classify import classify_store, load_taxonomy
 from audio_insight.rules import load_rules
 from audio_insight.sample import (LABEL_COLUMNS, NEAR_MISSES, RANDOM_GATED, STRATUM_SIZE, draw_sample, read_urls,
-                                  strata, write_sample)
+                                  split_evenly, strata, write_sample)
 from audio_insight.store import Repo, Store
 
 TAX = load_taxonomy(load_rules())
 JUCE_CMAKE = "juce_add_plugin(Plugin FORMATS VST3)"
 
 
-def put(store: Store, n: int, description: str, build: bool = True) -> None:
+def put(store: Store, n: int, description: str, build: bool = True, year: int = 2025) -> None:
     repo = Repo(id=f"R_{n:04}", full_name=f"someone/repo{n}", html_url=f"https://github.com/someone/repo{n}",
-                created_at="2025-06-01T00:00:00Z", first_seen_at="2025-06-02T00:00:00Z", description=description,
+                created_at=f"{year}-06-01T00:00:00Z", first_seen_at="2025-06-02T00:00:00Z", description=description,
                 build_files=["CMakeLists.txt"] if build else [], blobs_at="2025-06-03T00:00:00Z")
     store.put(repo)
     if build:
@@ -49,6 +50,24 @@ def test_sample_has_random_gated_repos_then_fills_strata():
     counts = Counter(s for d in drawn if d.drawn_as != "near-miss" for s in strata(d.repo))
     assert counts["delay"] >= STRATUM_SIZE and counts["reverb"] >= STRATUM_SIZE
     assert counts["synth"] == 12 and counts["daw"] == 5
+
+
+def test_random_part_is_spread_evenly_over_creation_years():
+    store = Store(":memory:")
+    n = 0
+    for year, count in [(2019, 5), (2020, 200), (2021, 200)]:
+        for _ in range(count):
+            put(store, n := n + 1, "Spring reverb", year=year)
+    classify_store(store, TAX)
+    drawn = draw_sample(store, TAX, seed=3)
+    years = Counter(d.repo.created_at[:4] for d in drawn if d.drawn_as == "random")
+    assert years["2019"] == 5 and sorted([years["2020"], years["2021"]]) == [47, 48]
+
+
+def test_split_evenly_caps_small_groups_and_hands_on_the_rest():
+    assert split_evenly({"a": 2, "b": 50, "c": 50}, 30, random.Random(0)) == {"a": 2, "b": 14, "c": 14}
+    assert sum(split_evenly({"a": 10, "b": 10, "c": 10}, 100, random.Random(0)).values()) == 30
+    assert sorted(split_evenly(dict.fromkeys("abcdefgh", 1000), 100, random.Random(0)).values()) == [12] * 4 + [13] * 4
 
 
 def test_near_misses_fail_the_gate_and_mention_audio():

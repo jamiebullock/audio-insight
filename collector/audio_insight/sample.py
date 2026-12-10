@@ -40,15 +40,37 @@ def is_near_miss(store: Store, repo: Repo, tax: Taxonomy) -> bool:
     return tax.near_miss.matches(texts, {t.lower() for t in repo.topics})
 
 
-def draw_sample(store: Store, tax: Taxonomy, seed: int, exclude: set[str] = frozenset()) -> list[Drawn]:
-    """Random gated repos, then every predicted type and class topped up to STRATUM_SIZE, then near misses.
+def split_evenly(sizes: dict[str, int], total: int, rng: random.Random) -> dict[str, int]:
+    """Share `total` across groups as evenly as their sizes allow; groups for the remainder are picked at random."""
+    quota = dict.fromkeys(sizes, 0)
+    left = min(total, sum(sizes.values()))
+    while left:
+        room = [k for k in sorted(sizes) if quota[k] < sizes[k]]
+        share, extra = divmod(left, len(room))
+        bonus = set(rng.sample(room, extra))
+        for k in room:
+            add = min(share + (k in bonus), sizes[k] - quota[k])
+            quota[k] += add
+            left -= add
+    return quota
 
+
+def draw_sample(store: Store, tax: Taxonomy, seed: int, exclude: set[str] = frozenset()) -> list[Drawn]:
+    """Random gated repos spread evenly over creation years, then every predicted type and class topped up to
+    STRATUM_SIZE, then near misses.
+
+    The random part is split by year so that rule errors from every cohort are seen, whatever each year's size.
     A repo counts toward every stratum it carries, so strata are filled rarest first.
     """
     rng = random.Random(seed)
     classified = [r for r in store.select("rules_version = ?", (tax.version,)) if r.html_url not in exclude]
     gated = [r for r in classified if r.labels]
-    drawn = [Drawn(repo=r, drawn_as="random") for r in rng.sample(gated, min(RANDOM_GATED, len(gated)))]
+    by_year: dict[str, list[Repo]] = {}
+    for repo in gated:
+        by_year.setdefault(repo.created_at[:4], []).append(repo)
+    quota = split_evenly({year: len(repos) for year, repos in by_year.items()}, RANDOM_GATED, rng)
+    drawn = [Drawn(repo=r, drawn_as="random")
+             for year in sorted(by_year) for r in rng.sample(by_year[year], quota[year])]
     taken = {d.repo.id for d in drawn}
     counts = Counter(s for d in drawn for s in strata(d.repo))
     available = Counter(s for r in gated for s in strata(r))
