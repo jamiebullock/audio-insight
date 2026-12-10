@@ -14,6 +14,7 @@ from . import daylog, enrich
 from .classify import classify_store, load_taxonomy
 from .sample import draw_sample, read_urls, write_sample
 from .discover import discover
+from .label import Session, make_server, vocabulary
 from .github import GitHub
 from .rules import DEFAULT_RULES, load_rules
 from .store import Store, rebuild
@@ -99,6 +100,17 @@ def cmd_sample(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_label(args: argparse.Namespace) -> int:
+    session = Session(Store(args.db), args.sheet, vocabulary(load_taxonomy(load_rules(args.rules))))
+    server = make_server(session, port=args.port)
+    print(f"labelling {len(session.labels)} repos in {args.sheet}: http://127.0.0.1:{server.server_port}/", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
 def cmd_import_daylog(args: argparse.Namespace) -> int:
     files, added = daylog.import_logs(Store(args.db), args.dir)
     print(f"imported {files} files; {added} new repos")
@@ -160,6 +172,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--exclude", type=Path, action="append", default=[], help="label sheet whose repos are left out")
     p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     p.set_defaults(func=cmd_sample)
+
+    p = sub.add_parser("label", help="serve a local page for labelling a sample sheet, saving each label to it")
+    p.add_argument("--db", type=Path, required=True)
+    p.add_argument("--sheet", type=Path, required=True, help="label sheet CSV, updated in place")
+    p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
+    p.set_defaults(func=cmd_label)
 
     p = sub.add_parser("import-daylog", help="read a discovery-log checkout into the database")
     p.add_argument("--db", type=Path, required=True)

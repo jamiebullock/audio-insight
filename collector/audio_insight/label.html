@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Label repositories</title>
+<style>
+  :root { --fg: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --bg: #fff; --panel: #f5f5f7; --accent: #0057b8; --bad: #b3261e; --ok: #1b7f3b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  header { display: flex; gap: 16px; align-items: center; padding: 8px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  header .progress { flex: 1; height: 6px; background: var(--panel); border-radius: 3px; overflow: hidden; }
+  header .progress div { height: 100%; background: var(--accent); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 0; }
+  #repo { padding: 16px 24px; min-width: 0; }
+  #repo h1 { font-size: 20px; margin: 0 0 4px; }
+  #repo h1 a { color: var(--accent); text-decoration: none; }
+  .desc { font-size: 15px; margin: 4px 0 8px; }
+  .meta { color: var(--muted); margin-bottom: 8px; }
+  .chip { display: inline-block; padding: 1px 8px; margin: 2px 4px 2px 0; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 12px; }
+  .readme { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; font: 13px/1.45 ui-monospace, monospace; max-height: 60vh; overflow: auto; }
+  details { margin-top: 12px; }
+  details pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); padding: 8px; border-radius: 6px; font-size: 12px; }
+  aside { border-left: 1px solid var(--line); padding: 16px; position: sticky; top: 45px; height: calc(100vh - 45px); overflow: auto; }
+  fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 12px; padding: 8px 10px; }
+  legend { font-weight: 600; padding: 0 4px; }
+  .audio { display: flex; gap: 6px; }
+  .audio button { flex: 1; padding: 8px; font-size: 15px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .audio button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  .boxes label { display: flex; gap: 6px; align-items: center; padding: 2px 0; cursor: pointer; }
+  .boxes label.off { color: var(--muted); cursor: default; }
+  kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; color: var(--muted); min-width: 16px; text-align: center; }
+  #notes { width: 100%; padding: 6px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+  .keywords { margin-top: 6px; }
+  .keywords button { font-size: 12px; padding: 1px 8px; margin: 2px 2px 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; }
+  .actions { display: flex; gap: 6px; margin: 8px 0; }
+  .actions button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .actions button.primary { flex: 1; background: var(--accent); color: #fff; border-color: var(--accent); }
+  #status { min-height: 20px; }
+  #status.bad { color: var(--bad); }
+  #status.ok { color: var(--ok); }
+  #guide { font-size: 13px; }
+  #guide dt { font-weight: 600; margin-top: 6px; }
+  #guide dd { margin: 0 0 0 0; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <strong id="position"></strong>
+  <span id="done"></span>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="meta">← → move · Enter save and next unlabelled · o open on GitHub</span>
+</header>
+<main>
+  <section id="repo">
+    <h1><a id="name" target="_blank" rel="noopener"></a></h1>
+    <div class="desc" id="description"></div>
+    <div class="meta" id="facts"></div>
+    <div id="topics"></div>
+    <h3>README</h3>
+    <div class="readme" id="readme"></div>
+    <details id="build"><summary>Build files</summary><div id="buildfiles"></div></details>
+  </section>
+  <aside>
+    <fieldset>
+      <legend>Audio software?</legend>
+      <div class="audio" id="audio">
+        <button data-value="y">yes <kbd>y</kbd></button>
+        <button data-value="n">no <kbd>n</kbd></button>
+        <button data-value="?">unsure <kbd>u</kbd></button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Types</legend><div class="boxes" id="types"></div></fieldset>
+    <fieldset><legend>Classes</legend><div class="boxes" id="classes"></div></fieldset>
+    <fieldset>
+      <legend>Notes</legend>
+      <input id="notes" autocomplete="off" placeholder="optional">
+      <div class="keywords" id="keywords"></div>
+    </fieldset>
+    <div class="actions">
+      <button id="prev">← Back</button>
+      <button class="primary" id="save">Save and next <kbd>Enter</kbd></button>
+    </div>
+    <div id="status"></div>
+    <details id="guide" open>
+      <summary><strong>Guide</strong></summary>
+      <p><strong>Audio software:</strong> its main job is making, processing or analysing audio or MIDI for music or sound: plugins, DAWs, editors, hosts, synths, DSP libraries, music-making apps. Tutorials, templates and coursework count when they build working audio software.</p>
+      <p><strong>Not audio software:</strong> speech, text-to-speech and speech recognition; media players and streaming clients; downloaders; bots; MCP servers and other tools that only drive a DAW; project-file parsers and converters; repositories with no working tool; spam.</p>
+      <p><strong>Unsure:</strong> you cannot tell, e.g. an empty repository or a README you cannot read. Say why in the notes.</p>
+      <p>Types: tick every type the repository really is. Classes: tick the main functions; for a bundle or channel strip, every effect it offers as a main feature. A DAW, editor or host gets no classes unless its main product is one of them. Hover a box for its definition.</p>
+      <dl id="definitions"></dl>
+    </details>
+  </aside>
+</main>
+<script>
+"use strict";
+const DEFINITIONS = {
+  "plugin": "Loaded by a host: VST/VST3, AU, LV2, CLAP, LADSPA/DSSI, JSFX, VCV Rack modules, Max for Live devices. A plugin that also builds standalone is still a plugin.",
+  "daw": "Multitrack recording, arranging and mixing application.",
+  "audio-editor": "Waveform or sample editing application.",
+  "plugin-host": "Application whose main job is loading and running plugins.",
+  "library": "Code for other developers: DSP library, SDK, bindings, framework.",
+  "other-app": "Audio software that is none of the above: standalone synth app, tuner app, web audio toy.",
+  "compressor": "Compressor, limiter, multiband, sidechain or ducking, expander, noise gate, de-esser, transient shaper, maximiser.",
+  "eq": "Equaliser; filters (low-pass, high-pass, band-pass, notch, ladder).",
+  "distortion": "Saturation, overdrive, fuzz, bitcrusher, waveshaper, clipper, tape or tube colour, amp sims and preamps.",
+  "reverb": "Any reverb, including convolution and shimmer.",
+  "delay": "Delay or echo of any kind.",
+  "modulation": "Chorus, flanger, phaser, tremolo, vibrato, rotary, ring modulation, auto-pan, frequency shifter.",
+  "synth": "Synthesizer of any kind, including drum machines.",
+  "sampler": "Sampler, sample player, rompler, SoundFont or SFZ player, slicer.",
+  "pitch-time": "Pitch shift, time stretch, pitch correction, harmoniser, formant shift, octaver.",
+  "utility": "Meters, loudness, analysers, scopes, spectrograms, tuners, metronomes, stereo width, panners.",
+  "sequencer": "Step sequencer, arpeggiator, groovebox, Euclidean rhythms.",
+  "looper": "Looper or loop station.",
+};
+const TYPE_KEYS = "123456789";
+const CLASS_KEYS = "qwertasdfgzxcvb";
+let data, index = 0, draft, dirty = false;
+const $ = (id) => document.getElementById(id);
+
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+function boxes(container, names, keys, field) {
+  container.replaceChildren();
+  names.forEach((name, i) => {
+    const label = el("label");
+    label.title = DEFINITIONS[name] || "";
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.dataset.field = field;
+    box.dataset.name = name;
+    box.addEventListener("change", () => toggle(field, name, box.checked));
+    label.append(box, el("span", name));
+    if (keys[i]) label.append(el("kbd", keys[i]));
+    container.append(label);
+  });
+}
+
+function setup() {
+  boxes($("types"), data.vocabulary.types, TYPE_KEYS, "types");
+  boxes($("classes"), data.vocabulary.classes, CLASS_KEYS, "classes");
+  for (const name of [...data.vocabulary.types, ...data.vocabulary.classes]) {
+    $("definitions").append(el("dt", name), el("dd", DEFINITIONS[name] || ""));
+  }
+  for (const word of data.note_keywords) {
+    const button = el("button", word);
+    button.addEventListener("click", () => addKeyword(word));
+    $("keywords").append(button);
+  }
+  for (const button of $("audio").querySelectorAll("button")) {
+    button.addEventListener("click", () => setAudio(button.dataset.value));
+  }
+  $("notes").addEventListener("input", () => { draft.notes = $("notes").value; dirty = true; status(""); });
+  $("save").addEventListener("click", () => saveAndNext());
+  $("prev").addEventListener("click", () => move(index - 1));
+  document.addEventListener("keydown", onKey);
+}
+
+function labelled(item) { return item.label.audio !== ""; }
+
+function show(i) {
+  index = i;
+  const { label, context } = data.items[i];
+  draft = structuredClone(label);
+  dirty = false;
+  $("name").textContent = context.full_name;
+  $("name").href = context.html_url;
+  $("description").textContent = context.description || "(no description)";
+  const facts = [];
+  if (context.language) facts.push(context.language);
+  if (context.commit_count !== null) facts.push(`${context.commit_count} commits`);
+  if (context.template_source) facts.push(`created from template ${context.template_source}`);
+  $("facts").textContent = facts.join(" · ");
+  $("topics").replaceChildren(...context.topics.map((t) => el("span", t, "chip")));
+  $("readme").textContent = context.readme || "(no README)";
+  $("readme").scrollTop = 0;
+  const files = Object.entries(context.build);
+  $("build").hidden = files.length === 0;
+  $("buildfiles").replaceChildren(...files.flatMap(([path, text]) => [el("strong", path), el("pre", text || "(not fetched)")]));
+  window.scrollTo(0, 0);
+  render();
+  status(labelled(data.items[i]) ? "saved earlier" : "", "ok");
+}
+
+function render() {
+  const done = data.items.filter(labelled).length;
+  $("position").textContent = `${index + 1} / ${data.items.length}`;
+  $("done").textContent = `${done} labelled`;
+  $("bar").style.width = `${(100 * done) / data.items.length}%`;
+  for (const button of $("audio").querySelectorAll("button")) {
+    button.classList.toggle("on", button.dataset.value === draft.audio);
+  }
+  const off = draft.audio === "n";
+  for (const box of document.querySelectorAll("input[type=checkbox]")) {
+    box.checked = draft[box.dataset.field].includes(box.dataset.name);
+    box.disabled = off;
+    box.parentElement.classList.toggle("off", off);
+  }
+  if (document.activeElement !== $("notes")) $("notes").value = draft.notes;
+}
+
+function status(text, kind) {
+  $("status").textContent = text;
+  $("status").className = kind || "";
+}
+
+function setAudio(value) {
+  draft.audio = value;
+  if (value === "n") { draft.types = []; draft.classes = []; }
+  dirty = true;
+  render();
+  status("");
+}
+
+function toggle(field, name, on) {
+  if (draft.audio === "n") return;
+  const values = new Set(draft[field]);
+  if (on) values.add(name); else values.delete(name);
+  draft[field] = data.vocabulary[field].filter((n) => values.has(n));
+  dirty = true;
+  render();
+  status("");
+}
+
+function addKeyword(word) {
+  const words = draft.notes.split(/\s+/).filter(Boolean);
+  if (!words.includes(word)) draft.notes = [...words, word].join(" ");
+  dirty = true;
+  $("notes").value = draft.notes;
+  if (word.endsWith(":")) { $("notes").focus(); }
+}
+
+async function save() {
+  draft.notes = $("notes").value;
+  const response = await fetch("/api/label", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(draft),
+  });
+  const result = await response.json();
+  if (!response.ok) { status(result.problems.join("; "), "bad"); return false; }
+  data.items[index].label = structuredClone(draft);
+  dirty = false;
+  render();
+  return true;
+}
+
+async function move(i) {
+  if (i < 0 || i >= data.items.length) return;
+  if (dirty && !(await save())) return;
+  show(i);
+}
+
+async function saveAndNext() {
+  if (!(await save())) return;
+  const n = data.items.length;
+  for (let step = 1; step <= n; step++) {
+    const j = (index + step) % n;
+    if (!labelled(data.items[j])) { show(j); return; }
+  }
+  status("All repositories are labelled. The sheet is saved.", "ok");
+}
+
+function onKey(event) {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (document.activeElement === $("notes")) {
+    if (event.key === "Enter") { event.preventDefault(); saveAndNext(); }
+    if (event.key === "Escape") $("notes").blur();
+    return;
+  }
+  const key = event.key.toLowerCase();
+  const typeAt = TYPE_KEYS.indexOf(key), classAt = CLASS_KEYS.indexOf(key);
+  if (key === "y" || key === "n") setAudio(key);
+  else if (key === "u" || key === "?") setAudio("?");
+  else if (key === "enter") saveAndNext();
+  else if (key === "arrowright") move(index + 1);
+  else if (key === "arrowleft") move(index - 1);
+  else if (key === "o") window.open(data.items[index].context.html_url, "_blank", "noopener");
+  else if (typeAt >= 0 && typeAt < data.vocabulary.types.length) {
+    const name = data.vocabulary.types[typeAt];
+    toggle("types", name, !draft.types.includes(name));
+  } else if (classAt >= 0 && classAt < data.vocabulary.classes.length) {
+    const name = data.vocabulary.classes[classAt];
+    toggle("classes", name, !draft.classes.includes(name));
+  } else return;
+  event.preventDefault();
+}
+
+fetch("/api/items").then((r) => r.json()).then((loaded) => {
+  data = loaded;
+  setup();
+  const first = data.items.findIndex((item) => !labelled(item));
+  show(first < 0 ? 0 : first);
+});
+</script>
+</body>
+</html>
