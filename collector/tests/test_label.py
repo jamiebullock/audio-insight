@@ -53,9 +53,9 @@ def served(tmp_path):
     server.server_close()
 
 
-def test_vocabulary_lists_taxonomy_types_with_other_app_and_classes():
+def test_vocabulary_lists_taxonomy_types_and_classes_each_with_other():
     assert VOCAB.types[-1] == "other-app" and "plugin" in VOCAB.types and "daw" in VOCAB.types
-    assert {"looper", "sequencer", "eq"} <= set(VOCAB.classes)
+    assert VOCAB.classes[-1] == "other" and {"looper", "sequencer", "eq"} <= set(VOCAB.classes)
 
 
 @pytest.mark.parametrize("label, expected", [
@@ -64,6 +64,9 @@ def test_vocabulary_lists_taxonomy_types_with_other_app_and_classes():
     (Label(html_url="u", audio="?", notes="unsure: README in Thai"), []),
     (Label(html_url="u"), ["audio is not set"]),
     (Label(html_url="u", audio="y"), ["audio software needs at least one type"]),
+    (Label(html_url="u", audio="y", types=["plugin"]), ["a plugin needs at least one class (other if none fits)"]),
+    (Label(html_url="u", audio="y", types=["plugin"], classes=["other"], notes="other: vocoder"), []),
+    (Label(html_url="u", audio="y", types=["library"]), []),
     (Label(html_url="u", audio="n", types=["plugin"]), ["a repo that is not audio software has no types or classes"]),
     (Label(html_url="u", audio="y", types=["vst"], classes=["chorus"]), ["unknown type vst", "unknown class chorus"]),
 ])

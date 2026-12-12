@@ -87,7 +87,7 @@
       <p><strong>Audio software:</strong> its main job is making, processing or analysing audio or MIDI for music or sound: plugins, DAWs, editors, hosts, synths, DSP libraries, music-making apps. Tutorials, templates and coursework count when they build working audio software.</p>
       <p><strong>Not audio software:</strong> speech, text-to-speech and speech recognition; media players and streaming clients; downloaders; bots; MCP servers and other tools that only drive a DAW; project-file parsers and converters; repositories with no working tool; spam.</p>
       <p><strong>Unsure:</strong> you cannot tell, e.g. an empty repository or a README you cannot read. Say why in the notes.</p>
-      <p>Types: tick every type the repository really is. Classes: tick the main functions; for a bundle or channel strip, every effect it offers as a main feature. A DAW, editor or host gets no classes unless its main product is one of them. Hover a box for its definition.</p>
+      <p>Types: tick every type the repository really is. Classes: tick the main functions; for a bundle or channel strip, every effect it offers as a main feature. A plugin always gets at least one class: tick other when none fits and name it in the notes (other: vocoder). A DAW, editor or host gets no classes unless its main product is one of them. Hover a box for its definition.</p>
       <dl id="definitions"></dl>
     </details>
   </aside>
@@ -113,6 +113,7 @@ const DEFINITIONS = {
   "utility": "Meters, loudness, analysers, scopes, spectrograms, tuners, metronomes, stereo width, panners.",
   "sequencer": "Step sequencer, arpeggiator, groovebox, Euclidean rhythms.",
   "looper": "Looper or loop station.",
+  "other": "A plugin that none of the classes above fit. Name what it is in the notes, e.g. other: vocoder.",
 };
 const TYPE_KEYS = "123456789";
 const CLASS_KEYS = "qwertasdfgzxcvb";

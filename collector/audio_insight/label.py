@@ -14,14 +14,15 @@ from typing import Literal
 
 from pydantic import BaseModel, ValidationError
 
-from .classify import FALLBACK_TYPE, Taxonomy
+from .classify import FALLBACK_TYPE, PLUGIN_TYPE, Taxonomy
 from .sample import LABEL_COLUMNS
 from .store import Store
 
 PAGE = Path(__file__).with_name("label.html")
 README_CHARS = 6000
 BUILD_FILE_CHARS = 1500
-NOTE_KEYWORDS = ("spam", "template", "tutorial", "coursework", "empty", "fork", "not-music", "unsure:")
+NOTE_KEYWORDS = ("spam", "template", "tutorial", "coursework", "empty", "fork", "not-music", "unsure:", "other:")
+OTHER_CLASS = "other"
 
 
 class Vocabulary(BaseModel):
@@ -51,7 +52,9 @@ class Context(BaseModel):
 
 
 def vocabulary(tax: Taxonomy) -> Vocabulary:
-    return Vocabulary(types=[g.name for g in tax.types] + [FALLBACK_TYPE], classes=[g.name for g in tax.classes])
+    """The taxonomy's names, plus a labelling-only class for plugins that none of the taxonomy's classes fit."""
+    return Vocabulary(types=[g.name for g in tax.types] + [FALLBACK_TYPE],
+                      classes=[g.name for g in tax.classes] + [OTHER_CLASS])
 
 
 def problems(label: Label, vocab: Vocabulary) -> list[str]:
@@ -63,6 +66,8 @@ def problems(label: Label, vocab: Vocabulary) -> list[str]:
         found.append("a repo that is not audio software has no types or classes")
     if label.audio == "y" and not label.types:
         found.append("audio software needs at least one type")
+    if label.audio == "y" and PLUGIN_TYPE in label.types and not label.classes:
+        found.append(f"a plugin needs at least one class ({OTHER_CLASS} if none fits)")
     return found
 
 
