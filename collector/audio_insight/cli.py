@@ -14,8 +14,9 @@ from . import daylog, enrich
 from .classify import classify_store, load_taxonomy
 from .sample import draw_sample, read_urls, write_sample
 from .discover import discover
-from .label import Session, make_server, vocabulary
+from .label import Session, make_server, read_sheet, vocabulary
 from .github import GitHub
+from .precision import label_order, precision, score
 from .rules import DEFAULT_RULES, load_rules
 from .store import Store, rebuild
 
@@ -111,6 +112,22 @@ def cmd_label(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_precision(args: argparse.Namespace) -> int:
+    tax = load_taxonomy(load_rules(args.rules))
+    scored = score(Store(args.db), tax, read_sheet(args.sheet))
+    print(f"rules version {tax.version}; {len(scored)} labelled repos")
+    print(f"{'label':<14}{'n':>5}{'correct':>9}{'precision':>11}  95% interval")
+    for p in precision(scored, label_order(tax)):
+        print(f"{p.label:<14}{p.n:>5}{p.correct:>9}{p.correct / p.n:>11.1%}  {p.low:.1%} to {p.high:.1%}")
+    if args.rows:
+        for s in scored:
+            extra, missing = s.predicted - s.labelled, s.labelled - s.predicted
+            if extra or missing:
+                print(f"{s.html_url}  predicted only: {', '.join(sorted(extra)) or '-'}; "
+                      f"labelled only: {', '.join(sorted(missing)) or '-'}; notes: {s.notes or '-'}")
+    return 0
+
+
 def cmd_import_daylog(args: argparse.Namespace) -> int:
     files, added = daylog.import_logs(Store(args.db), args.dir)
     print(f"imported {files} files; {added} new repos")
@@ -179,6 +196,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     p.set_defaults(func=cmd_label)
+
+    p = sub.add_parser("precision", help="classify a labelled sample and report precision per label")
+    p.add_argument("--db", type=Path, required=True)
+    p.add_argument("--sheet", type=Path, required=True, help="labelled sample CSV")
+    p.add_argument("--rows", action="store_true", help="also list every repo where predictions and labels differ")
+    p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
+    p.set_defaults(func=cmd_precision)
 
     p = sub.add_parser("import-daylog", help="read a discovery-log checkout into the database")
     p.add_argument("--db", type=Path, required=True)
