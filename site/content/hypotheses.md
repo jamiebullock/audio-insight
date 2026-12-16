@@ -44,16 +44,17 @@ An expectation *broadly agrees* when the predicted direction holds and the diffe
 ## Known biases
 
 - Recall is not measured. A repository without audio topics or keywords is not found.
-- Deleted repositories are missing, and older cohorts have had longer to lose them. Deleted projects are likely to have had little traction, so older cohorts can look stronger than they were, which favours expectation 4. The methodology page gives an estimate of the deleted fraction for cohorts up to 2025-09.
+- Deleted repositories are missing, and older cohorts have had longer to lose them. Deleted projects are likely to have had little traction, so older cohorts can look stronger than they were, which favours expectation 4. The methodology page gives an estimate of the deleted fraction for cohorts up to 2026-10. *Amended 2026-12-16.*
 - Stars from accounts since deleted, withdrawn stars and deleted forks are not counted. Older cohorts have had longer to lose them, which works against expectation 4.
 - The number of new repositories across GitHub is inflated by bot- and AI-generated repositories. If that inflation grew over the period, the count of all new repositories grows faster, which works against expectation 2. *Amended 2026-12-09.*
 - LLMs are likely to affect software of every kind, so expectation 2 can fail even if LLMs changed audio software. *Amended 2026-12-09.*
 
 ## Amendments
 
-**2026-12-16.** A plugin class `granular` was added to the medium tier: granular synths and granular effects, which fit none of the registered classes. A granular synth is labelled `granular`, not `synth`. The class was added while the classifier was being checked against a hand-labelled sample, before any tier share by month or cohort had been computed. The registered wording was:
+**2026-12-16.** A plugin class `granular` was added to the medium tier: granular synths and granular effects, which fit none of the registered classes. A granular synth is labelled `granular`, not `synth`. The class was added while the classifier was being checked against a hand-labelled sample, before any tier share by month or cohort had been computed. The estimate of the deleted fraction now uses a source of repository metadata that covers cohorts up to 2026-10. The registered wording was:
 
 - Expectation 3: "*medium*: the plugin classes `synth`, `sampler`, `sequencer`, `looper` and `pitch-time`"
+- Known biases: "The methodology page gives an estimate of the deleted fraction for cohorts up to 2025-09."
 
 **2026-12-09.** Expectation 2 compared plugin projects with a control niche: a group of non-audio software projects found and classified in the same way. The control niche is deferred, and expectation 2 now compares with all new public repositories on GitHub. The change was made before either series had been collected. The registered wording was:
 
