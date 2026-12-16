@@ -9,20 +9,20 @@ https://github.com/engNesta/THE_LOADER,y,plugin,other,other: incomplete vst load
 https://github.com/jak352/LatentSeer,y,plugin,utility,
 https://github.com/datajake1999/ADLSynth_VSTi,y,plugin,synth,
 https://github.com/daviramone/NexoSonStudio,?,,,empty
-https://github.com/jsinthasniper-lgtm/Audacity,y,audio-editor,other,fork
+https://github.com/jsinthasniper-lgtm/Audacity,y,audio-editor,,fork
 https://github.com/xsploit/riddm-rack,y,plugin,modulation,
-https://github.com/tenacityteam/tenacity,y,audio-editor,other,
+https://github.com/tenacityteam/tenacity,y,audio-editor,,
 https://github.com/Viprasol-Tech/claude-video-editing-skills,n,,,video
 https://github.com/PetterPet01/FFTSSharp,n,,,FFT library
 https://github.com/therealmakobeats/makosizer,y,plugin,compressor;distortion;modulation,
-https://github.com/kidbee85-beep/mutable-dreams-performance-garden,y,other-app,other,
+https://github.com/kidbee85-beep/mutable-dreams-performance-garden,y,other-app,,
 https://github.com/masterglob/LumiMIDI,n,,,lighting
-https://github.com/amorosojef-creator/NOIZE-2,y,daw,other,
+https://github.com/amorosojef-creator/NOIZE-2,y,daw,,
 https://github.com/AquaEBM/svf,y,plugin,eq,
-https://github.com/SMOLTI/media-studio-pro-ai-song-generator,y,other-app,other,song generator
+https://github.com/SMOLTI/media-studio-pro-ai-song-generator,y,other-app,,song generator
 https://github.com/funtasiaaudio/FUN-MEQ,y,plugin,eq,
 https://github.com/jshsinaga/midiGesture,n,,,gesture to midi
-https://github.com/rorywalsh/lattice_modules,y,library,other,audio framework
+https://github.com/rorywalsh/lattice_modules,y,library,,audio framework
 https://github.com/DING-BAOMING/devtools-hub,n,,,
 https://github.com/fancy-butler/noodle,y,other-app,,
 https://github.com/GoodDamn/AudioEditorAndroid,y,audio-editor,,
@@ -30,7 +30,7 @@ https://github.com/Audiomakers/mini-knobz,y,plugin,distortion;reverb;utility,
 https://github.com/Brokezawa/nim-cplug,y,library,,plugin framework
 https://github.com/Iwashita-Nao/no-more-sleeping-in,n,,,
 https://github.com/GirijaViswa/vst-project,y,plugin,other,coursework
-https://github.com/m-hilgendorf/cli-host,y,plugin-host,other,CLI host
+https://github.com/m-hilgendorf/cli-host,y,plugin-host,,CLI host
 https://github.com/jszt1/FingerFader,y,other-app,,gesture to midi
 https://github.com/lukemcraig/DAFx19-Gamelanizer,y,plugin,other,
 https://github.com/IAMRIFFSURF/autotune,y,plugin,pitch-time,
@@ -43,10 +43,10 @@ https://github.com/Chowdhury-DSP/BYOD,y,plugin,distortion,
 https://github.com/kanav-khanna/Juce-Audio-EQ,y,plugin,eq,
 https://github.com/MattBrookPro/GridSeq,y,plugin,sequencer,
 https://github.com/SOMWHY/minimeters-mobile,y,other-app,utility,
-https://github.com/heshengtao/ai-daw-plugin-registry,y,other-app,other,plugin registry
+https://github.com/heshengtao/ai-daw-plugin-registry,y,other-app,,plugin registry
 https://github.com/myaiplug/nodaw-vst,y,plugin,reverb,
 https://github.com/EmiCoreV/VYRE-Audio,y,other-app,utility,
-https://github.com/DarthKrayt333/PS2AudioStudio,y,audio-editor,utility;other,
+https://github.com/DarthKrayt333/PS2AudioStudio,y,audio-editor,utility,
 https://github.com/daigustoezreal-bot/VSTEP,n,,,website shell
 https://github.com/sbadon122/kadenzeaudioplugin,y,plugin,other,coursework
 https://github.com/vulcanometry/Rack-Vicks,y,plugin,synth,vcv
@@ -61,8 +61,8 @@ https://github.com/inumbramusic/DriftMemory,y,plugin,reverb;delay;modulation,
 https://github.com/kevinwkaye/Speckle,y,plugin,pitch-time;looper,granular
 https://github.com/MC-Music-Workshop/boomerang-plugin,y,plugin,looper,
 https://github.com/getsidechain/react-sidechain,n,,,"react audio plugins, unfinished"
-https://github.com/jnonis/pd-lv2,y,plugin-host,other,lv2 for pure data
-https://github.com/makalin/ampere,y,other-app,other,audio player
+https://github.com/jnonis/pd-lv2,y,plugin-host,,lv2 for pure data
+https://github.com/makalin/ampere,n,,,audio player
 https://github.com/isoterico/toxicrig-plugin,y,plugin,eq;distortion;delay;modulation,guitar fx
 https://github.com/cryptologicpsy/ChorusFlanger,y,plugin,modulation,
 https://github.com/grommie122/Thank-You-Come-Again,y,plugin,modulation,
@@ -71,49 +71,49 @@ https://github.com/fedcicchiello/looper,y,plugin;other-app,looper,
 https://github.com/Danielmilad3621/video-buddy,n,,,video audio transcription
 https://github.com/hcgaron/SimpleSampler,y,plugin,sampler,experiment
 https://github.com/emmanuelhuff7/core8,y,plugin,delay,
-https://github.com/AlbertNotAlien/Online-DAW,y,daw,other,
-https://github.com/plawanpawin-byte/tuneout,y,audio-editor,other,
+https://github.com/AlbertNotAlien/Online-DAW,y,daw,,
+https://github.com/plawanpawin-byte/tuneout,y,audio-editor,,
 https://github.com/drsamonline/neonboom,y,other-app,sampler;sequencer,browser based beat workstation
 https://github.com/kaiji123/audio-editor-python,y,other-app,utility,python audio script
 https://github.com/Philip-Bos/echofield-vibe,y,plugin,other,granular
 https://github.com/swirkes/JUCE-TubeScreamerVariations,y,plugin,distortion,
 https://github.com/vidaliATWIT/616WebView,y,plugin,delay;looper,
 https://github.com/divindedivine5-web/Ba--G-Sub-Bass-,y,plugin,synth,
-https://github.com/PutemOnnaPoster/DAW-Skeleton,y,daw,sequencer;other,
+https://github.com/PutemOnnaPoster/DAW-Skeleton,y,daw,sequencer,
 https://github.com/Ale-Studios/ContinuumTUBE,y,plugin,distortion;utility;looper,guitar fx
 https://github.com/georgj011-sys/Glizzarhine-HZ7,y,plugin,pitch-time,
 https://github.com/mt-atkins/deckpad,n,,,Steam deck daemon
 https://github.com/anthonytheinventor/vhs-vibes,y,plugin,modulation;other,MPC plugin
 https://github.com/grommie122/Octave-Forge,y,plugin,pitch-time,
-https://github.com/mickmister/juce-plugin-jam-app,y,other-app,other,shell project no functionality
+https://github.com/mickmister/juce-plugin-jam-app,y,other-app,,shell project no functionality
 https://github.com/joemcdonald97/MidSide-PlugIn,y,plugin,utility,
 https://github.com/anika078/AudioUnit,y,plugin,other,empty
 https://github.com/iKnz990/hermes-sound-studio,n,,,desktop app sounds
-https://github.com/Aymansomo/SOPlayer-pc,y,other-app,other,audio player
+https://github.com/Aymansomo/SOPlayer-pc,n,,,audio player
 https://github.com/sindiv/gainmeter-plugin,y,plugin,utility;other,
 https://github.com/rshloosh/Dynamite,y,plugin,compressor;other,
 https://github.com/srduran63/vega-vocal,y,plugin,compressor;distortion;reverb;delay;pitch-time,
 https://github.com/JonathanBessee/autotune-vst3,y,plugin,pitch-time,
-https://github.com/Faderhaus-vst/vocal-chain,y,plugin-host,other,
+https://github.com/Faderhaus-vst/vocal-chain,y,plugin-host,,
 https://github.com/igorski/rechoir,y,plugin,delay;pitch-time,
-https://github.com/rgeissen/push-hack-pung,y,other-app,other,community hack for push 3
+https://github.com/rgeissen/push-hack-pung,y,other-app,,community hack for push 3
 https://github.com/LTaudio/lt_modules,y,library,pitch-time,JUCE modules
 https://github.com/eldontyrellcorp/mpc-plugin-rack95,y,plugin,reverb,MPC rack plugin
 https://github.com/kruxarth/wake-me-when,n,,,Hermes plugin
 https://github.com/dmtry3/zynthian-eka,y,plugin,compressor;eq;delay;synth;sampler;pitch-time;sequencer;other,LV2 bundle
-https://github.com/shakfu/midi-langs,y,library,other,midi languages
+https://github.com/shakfu/midi-langs,y,library,,midi languages
 https://github.com/Lucarda/pdvst3,y,plugin,other,Run pure data in a VST plugin
-https://github.com/finleypower123-cell/BelgianSauna,y,plugin,compressor;distortion;other,Guitar preamp plugin
+https://github.com/finleypower123-cell/BelgianSauna,y,plugin,compressor;distortion,Guitar preamp plugin
 https://github.com/Antonixix2/desarrollo-entorno-cliente,n,,,
-https://github.com/ryanjeffares/SynthWorkshop,y,other-app,other,Audio scripting tool for Unity
+https://github.com/ryanjeffares/SynthWorkshop,y,other-app,,Audio scripting tool for Unity
 https://github.com/efthymik/InfeKt-FM1-plugin,y,plugin,synth,
 https://github.com/Puffshere/node-101-vstda-api,n,,,empty
-https://github.com/WarfareCode/Audacity2015,y,audio-editor,other,fork
+https://github.com/WarfareCode/Audacity2015,y,audio-editor,,fork
 https://github.com/TomMarianer/JuceHelloWorld,n,,,template
-https://github.com/grauw/gaia-tool,y,other-app,other,Patch editor
+https://github.com/grauw/gaia-tool,y,other-app,,Patch editor
 https://github.com/MRWKRY/SimpleSampler,y,plugin,sampler,
 https://github.com/trianglewavvve/dual-microphone-pure-data,y,other-app,reverb;delay,Pure data abstractions
-https://github.com/crazydog-ki/MMSesssion,y,audio-editor,other,
+https://github.com/crazydog-ki/MMSesssion,y,audio-editor,,
 https://github.com/HadronycheAudio/LoopTexturer,y,plugin,delay;looper,
 https://github.com/ymmt2005/vvv,n,,,Video generator
 https://github.com/rrohm/aeLooper,y,other-app,looper,
@@ -123,50 +123,50 @@ https://github.com/starzonmyarmz/ghosted,y,plugin,eq;delay,
 https://github.com/dominikglaser/millstone-mpc,y,plugin,synth,MPC Plugin
 https://github.com/drtranceypants/hypnomix,y,plugin;daw,utility;other,Mixing and mastering assistant
 https://github.com/claeslanng/RECAST,y,plugin,synth,
-https://github.com/GPUVerb/NativeDSPSandbox,y,library,other,fork
-https://github.com/dozyFJ/Vinteria,y,daw,synth;sequencer;other,
-https://github.com/droogia/arranging-gizmo,y,other-app,other,Auto accompaniment
-https://github.com/quaxsr/MicUp-CN,y,other-app,other,Android mic processing
+https://github.com/GPUVerb/NativeDSPSandbox,y,library,,fork
+https://github.com/dozyFJ/Vinteria,y,daw,synth;sequencer,
+https://github.com/droogia/arranging-gizmo,y,other-app,,Auto accompaniment
+https://github.com/quaxsr/MicUp-CN,y,other-app,,Android mic processing
 https://github.com/VimalWill/Vstream,n,,,Video analysis
 https://github.com/niizam/L-STRIP,y,plugin,compressor;eq;reverb;pitch-time,
 https://github.com/Omegadarren/vocal-doubler,y,plugin,pitch-time,
 https://github.com/Tristar10/MU45-Equalizer-Plugin,y,plugin,eq,
 https://github.com/leirbagxis/AudioEditorBOT,n,,,empty
 https://github.com/sl2365/Synth2,y,plugin,synth,
-https://github.com/OpenSauce/nice-plug,y,library,other,fork
+https://github.com/OpenSauce/nice-plug,y,library,,fork
 https://github.com/uBruckhaus/omarchy-lights,n,,,Smart light control widget
-https://github.com/ex3c-dev/vsynth,y,daw,other,Haskell DAW
-https://github.com/SDIJF1521/xb-svcb,y,other-app,other,AI singing tool
+https://github.com/ex3c-dev/vsynth,y,daw,,Haskell DAW
+https://github.com/SDIJF1521/xb-svcb,y,other-app,,AI singing tool
 https://github.com/alantelles/at-sf2-player,y,plugin,sampler,
 https://github.com/rickymartinez01/AFTERROOM-1.1,y,plugin,reverb;delay,
 https://github.com/TheophileRP/juce-tremolo-course,y,plugin,modulation,coursework
-https://github.com/aofn/Ableton-Live-Manager,y,other-app,other,
-https://github.com/GoddoNebianU/mihray,y,other-app,other,Soundfont
+https://github.com/aofn/Ableton-Live-Manager,y,other-app,,
+https://github.com/GoddoNebianU/mihray,y,other-app,,Soundfont
 https://github.com/0xh007/VST,n,,,spam
 https://github.com/hermis501/asampler,y,plugin,sampler,
-https://github.com/t-0/swell,y,audio-editor,utility;other,
-https://github.com/gextam/ableton-web,y,daw,other,Ableton Live 12 clone
-https://github.com/elk-audio/elk-audio-os-builder,y,other-app,other,Audio OS
+https://github.com/t-0/swell,y,audio-editor,utility,
+https://github.com/gextam/ableton-web,y,daw,,Ableton Live 12 clone
+https://github.com/elk-audio/elk-audio-os-builder,y,other-app,,Audio OS
 https://github.com/snetting/AffordableDAWs,n,,,list of DAWs
 https://github.com/benjamin-nimmerrichter/looper-oss,y,other-app,looper,
 https://github.com/jiri-god/qlooper,y,other-app,looper,
 https://github.com/Faderhaus-vst/fh-delay-2,y,plugin,delay,
 https://github.com/hardyfinn/SixCopains,y,plugin,synth,VCV rack plugin
-https://github.com/pgaskell/vinyl_mix_planner,y,other-app,other,DJ app
-https://github.com/Diontsoumas/gain-demo,y,plugin,other,Simple gain plugin
+https://github.com/pgaskell/vinyl_mix_planner,y,other-app,,DJ app
+https://github.com/Diontsoumas/gain-demo,y,plugin,utility,Simple gain plugin
 https://github.com/yash-im-saying/FreePitchVST,y,plugin,pitch-time,
-https://github.com/Mayank-Praveen-Kumar/Undertone,y,other-app,other,Audio player
+https://github.com/Mayank-Praveen-Kumar/Undertone,n,,,Audio player
 https://github.com/jhyrkas/VibratoTransfer,y,plugin,modulation;pitch-time,
-https://github.com/Orastron/brickworks,y,library,other,DSP toolkit
-https://github.com/atsushieno/aap-clap-hosting-helper,y,other-app,other,PLugin hosting helper
+https://github.com/Orastron/brickworks,y,library,,DSP toolkit
+https://github.com/atsushieno/aap-clap-hosting-helper,y,other-app,,PLugin hosting helper
 https://github.com/MckinleyWood/GranularDelay,y,plugin,delay;other,Granular delay
 https://github.com/tterraz-vibe-audio/brimstone_maximizer,y,plugin,compressor;distortion,
 https://github.com/carlopizzuto/trxn_vst,n,,,
-https://github.com/tazzledazzle/audio-waveform-editor,y,audio-editor,other,Web based audio editor
+https://github.com/tazzledazzle/audio-waveform-editor,y,audio-editor,,Web based audio editor
 https://github.com/AA-EION/FlyVerb-CICD-RELEASE,y,plugin,reverb,
 https://github.com/Wildsparks/Guitar-transcription-VST,y,plugin,pitch-time;utility,
 https://github.com/delta-orchid/loop-bro,y,plugin;other-app,looper,
-https://github.com/gherkins/sc1000-controller,y,other-app,other,MIDI controller
+https://github.com/gherkins/sc1000-controller,y,other-app,,MIDI controller
 https://github.com/shiftz300/krose,y,plugin,sampler,
 https://github.com/trilltron/Z-DELAY,y,plugin,delay,
 https://github.com/Adas0/Overdrive-Juce,y,plugin,distortion,
@@ -175,7 +175,7 @@ https://github.com/kumikocaro/KumVox,y,plugin,pitch-time,
 https://github.com/engaeuc-collab/aerotune,y,plugin,pitch-time,
 https://github.com/voyagersquare/Rokaj,y,plugin,sampler,
 https://github.com/Despiru/vst-plugins-database-3.1,n,,,Web app
-https://github.com/zolikabakia/AudioCraft,y,audio-editor,other,
+https://github.com/zolikabakia/AudioCraft,y,audio-editor,,
 https://github.com/xxKonstantinxx/volans,y,other-app,reverb,IOS spatialised app
 https://github.com/nicholaswhite23/javi-plugins-downloads,y,plugin,synth,
 https://github.com/DJVega70/vega-mastering,y,plugin,compressor;eq,Mastering plugin
@@ -187,62 +187,62 @@ https://github.com/andrewmarous/ahmad,y,plugin,utility,
 https://github.com/chevalier6primaria-hue/XUM-version-1.1,y,plugin,synth,
 https://github.com/matsu-cmd/DelayUni,y,plugin,delay,coursework
 https://github.com/x42/system_under_test.lv2,y,plugin,other,test
-https://github.com/soshimozi/maximillian-module,y,library,other,Audio GUI library
-https://github.com/ajkachnic/nectar,y,library,other,Audio plugin framework
-https://github.com/felix-lipski/hs-daw,y,daw,other,
+https://github.com/soshimozi/maximillian-module,y,library,,Audio GUI library
+https://github.com/ajkachnic/nectar,y,library,,Audio plugin framework
+https://github.com/felix-lipski/hs-daw,y,daw,,
 https://github.com/distortedimages-code/rack-attack,y,plugin,other,Librarian and editor for Waldorf RackAttack
 https://github.com/keremu-coder/JesusKpekpes,n,,,
 https://github.com/honzska/Retrosepective-sampler-VST,y,plugin,sampler,
 https://github.com/jonleebrown/aura,y,other-app,looper,Eurorack firmware
-https://github.com/jayusop/SoundCompas-Dev,y,library,sampler;other,Soundfont module
+https://github.com/jayusop/SoundCompas-Dev,y,library,sampler,Soundfont module
 https://github.com/jaidevkamboj/JuceChorus-,y,plugin,modulation,Chorus
 https://github.com/shreyaskambl/vsts-release-status,n,,,empty
-https://github.com/raff/vstplay,y,plugin-host,other,
+https://github.com/raff/vstplay,y,plugin-host,,
 https://github.com/j-p-higgins/BitGrit,y,plugin,distortion,
 https://github.com/qwvnt/reversedsampler2,y,plugin,modulation;sampler,
-https://github.com/DjagbleyEmmanuel/everyonepiano-linux,y,other-app,other,Piano learning tool
+https://github.com/DjagbleyEmmanuel/everyonepiano-linux,y,other-app,,Piano learning tool
 https://github.com/Jan-Dreieich/jd-sequencer-midi,y,other-app,sequencer,Browser based sequencer
 https://github.com/utokusa/juce-benchmark,n,,,
-https://github.com/merteren97/AtrisWave,y,plugin-host;other-app,utility;other,Streaming software
-https://github.com/simba-io/simple-sound-editor,y,audio-editor,other,Web based audio editor
+https://github.com/merteren97/AtrisWave,y,plugin-host;other-app,utility,Streaming software
+https://github.com/simba-io/simple-sound-editor,y,audio-editor,,Web based audio editor
 https://github.com/PINGAUDIO/PING-OS-1,y,other-app,synth;sequencer,Synth engine for M-VAVE FM-1
 https://github.com/baAlex/Matsuri,y,plugin;library,synth,
 https://github.com/leonidis2013/LiveTestPlugin,y,plugin,compressor;eq;reverb;delay;modulation,
 https://github.com/danielrdehaan/ReaMOD,y,plugin,other,Reaper FMOD extension
-https://github.com/bakajikara/MS_Basic,y,other-app,other,Soundfont
-https://github.com/irblcoin/infinite-lab-studio,y,daw,sequencer;other,Browser based DAW
+https://github.com/bakajikara/MS_Basic,y,other-app,,Soundfont
+https://github.com/irblcoin/infinite-lab-studio,y,daw,sequencer,Browser based DAW
 https://github.com/driptamine/daw-ai,y,daw,sequencer,Browser based DAW
-https://github.com/gisli61/Rendaur,y,plugin-host;other-app,other,MIDI to audio
+https://github.com/gisli61/Rendaur,y,plugin-host;other-app,,MIDI to audio
 https://github.com/1zfz/rectify,y,plugin,distortion,
 https://github.com/artemburtsev1905-oss/plugin,y,plugin,compressor;reverb;delay;utility,
 https://github.com/Mr-Dey/NeonLight_CLI,n,,,Lighting control
 https://github.com/Codex-in-somnio/ThreadCutter,y,plugin,utility,
 https://github.com/ZioLadro/smoothEQ,y,plugin,eq,
-https://github.com/mateusvpassos/backbeat,y,daw,other,
+https://github.com/mateusvpassos/backbeat,y,daw,,
 https://github.com/robertsonics/MoodBoard,y,plugin,distortion;reverb;delay;looper,Guitar FX
 https://github.com/yhoikiteam/vstravelbnc2,n,,,Website
-https://github.com/adeelabbasi111/Beat-Grid,y,daw,sampler;other,Web based DAW
+https://github.com/adeelabbasi111/Beat-Grid,y,daw,sampler,Web based DAW
 https://github.com/simonstei96/DelayPluginWithCustomGUI,y,plugin,delay,coursework
 https://github.com/spunkshadows/stemsike,y,plugin,pitch-time;utility;other,Reaper extension
-https://github.com/gozikhuiozik-hue/twinfet,y,plugin,compressor;distortion;other,Amp simulator
+https://github.com/gozikhuiozik-hue/twinfet,y,plugin,compressor;distortion,Amp simulator
 https://github.com/wadeevans/wolfsound-template-test,y,plugin,other,template
-https://github.com/lightlikemusic/binaural-echo,y,plugin,modulation;other,Panner for MPC
-https://github.com/Fireb-08/Skald,y,other-app,,other: Audiobook player
-https://github.com/nikoaxelrotten/JustAHead,y,plugin,distortion;other,Amp simulator
+https://github.com/lightlikemusic/binaural-echo,y,plugin,modulation;utility,Panner for MPC
+https://github.com/Fireb-08/Skald,n,,,other: Audiobook player
+https://github.com/nikoaxelrotten/JustAHead,y,plugin,distortion,Amp simulator
 https://github.com/fr4nky8oy/DelayChorus,y,plugin,delay;modulation,
 https://github.com/zazz84/AttackEater,y,plugin,pitch-time,
-https://github.com/wahidalways/Muse,y,other-app,,Audio player
+https://github.com/wahidalways/Muse,n,,,Audio player
 https://github.com/RaveGeneration/OMEGA-50,y,plugin,synth,
-https://github.com/Alfredo-ctrl/audforge,y,audio-editor,other,Command line audio editor
+https://github.com/Alfredo-ctrl/audforge,y,audio-editor,,Command line audio editor
 https://github.com/kederiku/fmini-smk37-vst3,y,plugin,synth,
 https://github.com/ArborealAudio/PiMax,y,plugin,compressor;distortion,
 https://github.com/bbalas42/MichVerb,y,plugin,reverb,coursework
-https://github.com/ccarrillomanzanares/miuzika,y,daw,other,Browser based DAW
+https://github.com/ccarrillomanzanares/miuzika,y,daw,,Browser based DAW
 https://github.com/jxsneed/WIRED-1.0,y,plugin,delay;pitch-time,
 https://github.com/jbubio/dm20,y,plugin,synth;sampler;sequencer,Drum machine
 https://github.com/eric-wood/delay,y,plugin,delay,
-https://github.com/alexandermaulen/Reason-V1,y,other-app,other,Browser based fx rack
-https://github.com/jumpjump8554/atmos-7.1.4-bridge,y,other-app,other,Dolby Atmos bridge
+https://github.com/alexandermaulen/Reason-V1,y,other-app,,Browser based fx rack
+https://github.com/jumpjump8554/atmos-7.1.4-bridge,y,other-app,,Dolby Atmos bridge
 https://github.com/BeLikeBrett/halo-clipper,n,,,Video and audio editor
 https://github.com/vorsakha/vstack,n,,,Agentic skills
 https://github.com/yuraantonov11/money_magnet,n,,,Game
@@ -256,24 +256,24 @@ https://github.com/Keremoz74/st-dyomix,y,daw,,Browser based DAW
 https://github.com/tyrone68/ORBIT,y,plugin,modulation,
 https://github.com/Eetit/ETLimit,y,plugin,compressor,
 https://github.com/gigperformer/gp-sdk,y,plugin-host,,
-https://github.com/willdale/Synthi,y,other-app,other,AUv3 playground
+https://github.com/willdale/Synthi,y,other-app,,AUv3 playground
 https://github.com/ynot01/Godot-BeatKeeper,n,,,Game dev tool
-https://github.com/linsmod/PianoEchoModel,y,other-app,synth;other,Piano LLM model
+https://github.com/linsmod/PianoEchoModel,y,other-app,synth,Piano LLM model
 https://github.com/Anthony-Nicholls/jucey_bonjour,n,,,JUCE Zeroconf module
 https://github.com/GeorgeD88/AudioLoopStation,y,plugin,looper,
-https://github.com/interstar/worldofcake,y,library,sequencer;other,Haxe framework
+https://github.com/interstar/worldofcake,y,library,sequencer,Haxe framework
 https://github.com/calebdiffrent-cyber/YART-VST,y,plugin,distortion;reverb;delay;modulation,
 https://github.com/nescroon-sys/NESCRUN,y,plugin,compressor;eq;delay;pitch-time,Vocal suite
 https://github.com/inflatable-cookie/signal,y,library,,Audio engine
 https://github.com/ParallexTheComposer/LineSketcher,n,,,Video art
-https://github.com/abhaychoudhary120/vanta-player,y,other-app,other,Audio player
+https://github.com/abhaychoudhary120/vanta-player,n,,,Audio player
 https://github.com/lukasroegner/homebridge-sonos-multiroom,n,,,Sonos controller
 https://github.com/awknode/patina,y,plugin,eq;distortion;delay;modulation,
 https://github.com/YourBlindAlly/Raven,y,other-app,,Accessible UI for Reaper
-https://github.com/AquaOctet/PedalBoard2,y,plugin-host,other,Guitar FX host
+https://github.com/AquaOctet/PedalBoard2,y,plugin-host,,Guitar FX host
 https://github.com/spenceradam98/comma-harmonizer-guitar-harmonizer,y,plugin,pitch-time,
 https://github.com/ctjoao/Wah-wah,y,plugin,eq,
-https://github.com/Jam-Galaxy/customized-signal,y,other-app,other,Web based MIDI editor
+https://github.com/Jam-Galaxy/customized-signal,y,other-app,,Web based MIDI editor
 https://github.com/unreliable-mirrors/pun.ktu.red.3,y,other-app,synth;sampler,
 https://github.com/ivanstephaneofficiel-web/DOYA-VoiceFX,y,plugin,reverb;delay;modulation;pitch-time,
 https://github.com/HamsterPi/LoopKit-Media-Player,y,daw,,Android DAW coursework
@@ -282,7 +282,7 @@ https://github.com/godofecht/PrintingCPP,n,,,Printer library
 https://github.com/gigperformer/gp-extension-cpp,y,library,,Library for writing Gig Performer extensions
 https://github.com/pahlevilubis/SuaraKu,n,,,Video and audio editor
 https://github.com/HousePlugs/Kick-Machine,n,,,empty
-https://github.com/enplasmatic/Furo-DAW,y,daw,other,
+https://github.com/enplasmatic/Furo-DAW,y,daw,,
 https://github.com/xslimakx/Doubler,y,plugin,pitch-time,
 https://github.com/fadyZaherEng/Doc_Doc,n,,,Flutter widgets
 https://github.com/ValentinaCvetkovic/AudioEditor,y,audio-editor,,Unfinished
@@ -294,7 +294,7 @@ https://github.com/fnyts/bench-sampler,y,other-app,utility,
 https://github.com/WuYan11243/wynet1688,n,,,
 https://github.com/SevikoA3/SeviTools,n,,,
 https://github.com/billbiggah-sudo/ssl4000-mixing-board,y,plugin,other,MPC Plugin
-https://github.com/jcsduncan/oscillate,y,daw,other,Linux DAW
+https://github.com/jcsduncan/oscillate,y,daw,,Linux DAW
 https://github.com/slhck/LedayTape,y,plugin,delay,
 https://github.com/CoachDaBoss/Building-Partnership-Learning-Coding-And-Building,n,,,Website
 https://github.com/AzizIo/Vstore,n,,,
@@ -322,27 +322,27 @@ https://github.com/larkindom/Jigantic,y,other-app,,UI for M-VAVE FM-1
 https://github.com/MrYum9999/-YokokoOnonoPitchDelayV3,y,plugin,delay;pitch-time,
 https://github.com/Nullybeats/DemonPlugin,y,plugin,synth,
 https://github.com/SilvinWillemsen/NordicSMC_Effect,y,plugin,other,template
-https://github.com/lavavrik/daw,y,daw,synth;sequencer;other,Browser based DAW
-https://github.com/gadgetcue/soundcue,y,audio-editor,other,
+https://github.com/lavavrik/daw,y,daw,synth;sequencer,Browser based DAW
+https://github.com/gadgetcue/soundcue,y,audio-editor,,
 https://github.com/giorgiogamba/synthesiser_plugin,y,plugin,synth,
 https://github.com/WilliamAshley2019/Alpha-Fast-Distortion,y,plugin,distortion,
 https://github.com/ATHENS1hit1der/vst,y,plugin,reverb,
-https://github.com/slinky34/soundbench,y,audio-editor,other,Browser based audio editor
+https://github.com/slinky34/soundbench,y,audio-editor,,Browser based audio editor
 https://github.com/halimhd/ucapan,n,,,Website
 https://github.com/MrYum9999/Giverny,y,plugin,reverb;delay,
-https://github.com/free-audio/clap-wrapper,y,library,other,CLAP plugin wrapper
-https://github.com/cyrillsemenov/headless-plugin-host,y,plugin-host,other,Headless plugin host
+https://github.com/free-audio/clap-wrapper,y,library,,CLAP plugin wrapper
+https://github.com/cyrillsemenov/headless-plugin-host,y,plugin-host,,Headless plugin host
 https://github.com/esluyter/ESynth,y,library,synth,SuperCollider patches
 https://github.com/migizo/FirstWebViewTest,n,,,
-https://github.com/AngusA1210/StudioSim,y,other-app,other,Virtual music studio
+https://github.com/AngusA1210/StudioSim,y,other-app,,Virtual music studio
 https://github.com/valsteen/note_effects_vst,y,plugin,other,MIDI effects
 https://github.com/dsp-testing/pras_vsts,n,,,GitHub test code
 https://github.com/kr9283184-rgb/Fluxtream-Pro-video-editor,n,,,Video editor
 https://github.com/tayo6/spectral-multiple,y,plugin,delay;sampler,
 https://github.com/amateurtools/FM_Engine_beta,y,plugin,synth,
 https://github.com/bbgreene/SIG,y,plugin,synth,
-https://github.com/charlesneimog/OM-pd,y,library,other,Pure Data for Open Music
-https://github.com/Bahadir10/webrtc_audio_router,y,other-app,other,RTC audio router
+https://github.com/charlesneimog/OM-pd,y,library,,Pure Data for Open Music
+https://github.com/Bahadir10/webrtc_audio_router,y,other-app,,RTC audio router
 https://github.com/DJVega70/vega-autotune,y,plugin,pitch-time,
 https://github.com/joe-calih/puigtec,y,plugin,eq,
 https://github.com/albrecfa05/Klangwerk,y,other-app,synth;sampler;looper,Browser based synth
@@ -358,22 +358,22 @@ https://github.com/skellyruno/skelliere-rack,y,plugin,eq;distortion;delay;modula
 https://github.com/hamzaedits1907-alt/Frame,n,,,Video editor
 https://github.com/aastaneh/ravenetes,y,other-app,,Linux routing config
 https://github.com/SimonSrg/audio-editor,y,audio-editor,,empty
-https://github.com/samarth0898/audio-signal-processing,y,library,other,MATLAB audio code
+https://github.com/samarth0898/audio-signal-processing,y,library,,MATLAB audio code
 https://github.com/bkbunty8822-collab/BuntyTune-0.1,y,plugin,pitch-time,
-https://github.com/ringo7pie/voicechanger,y,other-app,other,Voice changer for OBS
-https://github.com/barstoolbluz/true-peak,y,library,other,Loudness measurement
+https://github.com/ringo7pie/voicechanger,y,other-app,,Voice changer for OBS
+https://github.com/barstoolbluz/true-peak,y,library,utility,Loudness measurement
 https://github.com/janyraja/gihub_vstogit,n,,,empty
 https://github.com/belmontlegion/EMESSYOO,y,other-app,utility,SNES sample editor
 https://github.com/RealAlphabet/ControlVST3,y,plugin,other,template
-https://github.com/omegadevine/omega-digital-audio-workshop,y,daw,other,
-https://github.com/keigocodes/articulation-beacon,y,other-app,other,Music education app
+https://github.com/omegadevine/omega-digital-audio-workshop,y,daw,,
+https://github.com/keigocodes/articulation-beacon,y,other-app,,Music education app
 https://github.com/dilanleon/freeqy_delay,y,plugin,delay;pitch-time,
 https://github.com/tijmonster/VSTproject,?,,,
 https://github.com/sponnusa/tenacity,y,audio-editor,,
 https://github.com/jatinchowdhury18/Bad-Circuit-Modelling,y,plugin,distortion;other,
 https://github.com/djru5h/X-Console,y,plugin,other,MPC channel strip plugin
 https://github.com/gitspoked/kfbeatz,y,other-app,sampler;sequencer;looper,Browser based beat studio
-https://github.com/YANKAMKEVIN/kh-music-pro,y,daw,sequencer;other,Browser based DAW
+https://github.com/YANKAMKEVIN/kh-music-pro,y,daw,sequencer,Browser based DAW
 https://github.com/jjvn84/tetrapong,n,,,Game
 https://github.com/mrtg76-web/tek,y,plugin,sequencer,
 https://github.com/ksokkhim/vstaddd,n,,,empty
@@ -381,4 +381,4 @@ https://github.com/vahr76/ToneDeck,y,plugin,compressor;eq;distortion;other,Guita
 https://github.com/fallchildren/FO4SomethingFromThePast,n,,,
 https://github.com/sttm/mpc-looper,y,plugin,looper,MPC Looper
 https://github.com/spenceradam98/rotary-prism---binaural-Leslie-and-Doppler-modulator,y,plugin,modulation,
-https://github.com/Tetu-fs/iPlug2,y,library,other,fork
+https://github.com/Tetu-fs/iPlug2,y,library,,fork
