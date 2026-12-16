@@ -180,6 +180,20 @@ def test_daw_mentioned_as_host_is_not_a_daw():
     assert "daw" not in types(result) and classes(result) == {"reverb"}
 
 
+@pytest.mark.parametrize("description, topics, expected", [
+    ("Granular synthesizer plugin with grain clouds", [], {"granular"}),
+    ("Experimental instrument", ["vst3", "granular-synthesis"], {"granular"}),
+    ("Granular delay with pitch-shifted grains", [], {"granular", "delay"}),
+    ("Wavetable synth with a granular engine", [], {"synth", "granular"}),
+    ("A granulator for field recordings", [], {"granular"}),
+    ("Plate reverb with granular control over decay", [], {"reverb"}),
+])
+def test_granular_is_its_own_class(description, topics, expected):
+    result = classify(juce_plugin(description, topics=topics), TAX)
+    assert classes(result) == expected
+    assert result.tier == ("medium" if "granular" in expected else "basic")
+
+
 def test_library_classes_have_no_tier():
     result = classify(inputs("someone/synth-dsp", "Wavetable synthesizer library for embedded DSP", topics=["dsp"]),
                       TAX)

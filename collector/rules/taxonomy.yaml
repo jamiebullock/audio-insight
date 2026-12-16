@@ -1,4 +1,4 @@
-version: 2
+version: 3
 
 # Discovery seeds. Ids are recorded per repo in discovered_by, so never reuse an id for a different query.
 seeds:
@@ -274,10 +274,11 @@ classes:
       - '\b(speech|voice|singing|vocal|image|program|logic|texture|view|data|neural|video|face|motion|scene)\s+synthes(is|izer|iser)\b'
       - '\b(text|speech)[- ]to[- ]speech\b|\btts\b'
       - '\bsynthetic\b'
+      - '\bgranular[\s-]+synth\w*'
     include:
       - id: c-synth
         fields: [name, description, topics]
-        pattern: &synth '\b(synths?|synthesi[sz]ers?|polysynth|monosynth|wavetable|fm synth\w*|subtractive synth\w*|additive synth\w*|granular synth\w*|vsti|drum machine|virtual analog(ue)?|sound synthesis)\b'
+        pattern: &synth '\b(synths?|synthesi[sz]ers?|polysynth|monosynth|wavetable|fm synth\w*|subtractive synth\w*|additive synth\w*|vsti|drum machine|virtual analog(ue)?|sound synthesis)\b'
       - id: c-synth-readme
         fields: [readme_head]
         fallback: true
@@ -335,12 +336,21 @@ classes:
         fields: [readme_head]
         fallback: true
         pattern: *looper
+  granular:
+    include:
+      - id: c-granular
+        fields: [name, description, topics]
+        pattern: &granular '\b(granular[\s-](synth\w*|sampl\w*|delay|reverb|effects?|fx|processor|engine|looper|textures?|clouds?|freeze|pitch\w*|instrument|plug-?ins?|audio)|granulat(or|ors|ion)|granuli[sz]ers?|granulari[sz]ers?)\b'
+      - id: c-granular-readme
+        fields: [readme_head]
+        fallback: true
+        pattern: *granular
 
 # Registered tiers: plugin classes and the types daw, audio-editor and plugin-host. The most complex tier wins.
 # Labels of type library or other-app have no tier.
 tiers:
   basic: [compressor, eq, distortion, reverb, delay, modulation, utility]
-  medium: [synth, sampler, sequencer, looper, pitch-time]
+  medium: [synth, sampler, sequencer, looper, pitch-time, granular]
   complex: [daw, audio-editor, plugin-host]
 
 # Sampling only: a repo that fails the gate but matches this is a near miss, drawn to show what the gate drops.

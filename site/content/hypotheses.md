@@ -14,10 +14,10 @@ The data can show when changes happened and how the mix of projects changed. The
 2. **Growth relative to other software.** Over the same months, the monthly count of new plugin projects grows faster than the monthly count of all new public repositories on GitHub, with both indexed to their 2018 to 2019 mean. *Amended 2026-12-09, see Amendments.*
 3. **Simpler projects.** New projects are grouped into three tiers by their labels:
    - *basic*: the plugin classes `compressor`, `eq`, `distortion`, `reverb`, `delay`, `modulation` and `utility`
-   - *medium*: the plugin classes `synth`, `sampler`, `sequencer`, `looper` and `pitch-time`
+   - *medium*: the plugin classes `synth`, `sampler`, `sequencer`, `looper`, `pitch-time` and `granular`
    - *complex*: the types `daw`, `audio-editor` and `plugin-host`
 
-   A project with labels in more than one tier counts in the most complex of them. Libraries and other applications are in no tier. The share of new projects in the complex tier falls over the last 18 months and is lower than in the 2019 to 2021 cohorts. The share of each tier is shown.
+   A project with labels in more than one tier counts in the most complex of them. Libraries and other applications are in no tier. The share of new projects in the complex tier falls over the last 18 months and is lower than in the 2019 to 2021 cohorts. The share of each tier is shown. *Amended 2026-12-16, see Amendments.*
 4. **Traction and active life.** Compared at the same age, later creation cohorts have fewer stars, fewer forks and a shorter active life than earlier ones. The measures are:
    - stars at 90 and at 365 days: the median, and the share with none
    - forks at 90 and at 365 days: the median, and the share with none
@@ -50,6 +50,10 @@ An expectation *broadly agrees* when the predicted direction holds and the diffe
 - LLMs are likely to affect software of every kind, so expectation 2 can fail even if LLMs changed audio software. *Amended 2026-12-09.*
 
 ## Amendments
+
+**2026-12-16.** A plugin class `granular` was added to the medium tier: granular synths and granular effects, which fit none of the registered classes. A granular synth is labelled `granular`, not `synth`. The class was added while the classifier was being checked against a hand-labelled sample, before any tier share by month or cohort had been computed. The registered wording was:
+
+- Expectation 3: "*medium*: the plugin classes `synth`, `sampler`, `sequencer`, `looper` and `pitch-time`"
 
 **2026-12-09.** Expectation 2 compared plugin projects with a control niche: a group of non-audio software projects found and classified in the same way. The control niche is deferred, and expectation 2 now compares with all new public repositories on GitHub. The change was made before either series had been collected. The registered wording was:
 

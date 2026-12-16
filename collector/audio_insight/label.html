@@ -95,7 +95,7 @@
 <script>
 "use strict";
 const DEFINITIONS = {
-  "plugin": "Loaded by a host: VST/VST3, AU, LV2, CLAP, LADSPA/DSSI, JSFX, VCV Rack modules, Max for Live devices. A plugin that also builds standalone is still a plugin.",
+  "plugin": "Loaded by a host: VST/VST3, AU, LV2, CLAP, LADSPA/DSSI, JSFX, VCV Rack modules, Max for Live devices, MPC plugins. A plugin that also builds standalone is still a plugin.",
   "daw": "Multitrack recording, arranging and mixing application.",
   "audio-editor": "Waveform or sample editing application.",
   "plugin-host": "Application whose main job is loading and running plugins.",
@@ -107,12 +107,13 @@ const DEFINITIONS = {
   "reverb": "Any reverb, including convolution and shimmer.",
   "delay": "Delay or echo of any kind.",
   "modulation": "Chorus, flanger, phaser, tremolo, vibrato, rotary, ring modulation, auto-pan, frequency shifter.",
-  "synth": "Synthesizer of any kind, including drum machines.",
+  "synth": "Synthesizer of any kind, including drum machines; a granular synth is granular.",
   "sampler": "Sampler, sample player, rompler, SoundFont or SFZ player, slicer.",
   "pitch-time": "Pitch shift, time stretch, pitch correction, harmoniser, formant shift, octaver.",
   "utility": "Meters, loudness, analysers, scopes, spectrograms, tuners, metronomes, stereo width, panners.",
   "sequencer": "Step sequencer, arpeggiator, groovebox, Euclidean rhythms.",
   "looper": "Looper or loop station.",
+  "granular": "Granular synthesis or processing: granular synths, granulators, granular delays and freezes.",
   "other": "A plugin that none of the classes above fit. Name what it is in the notes, e.g. other: vocoder.",
 };
 const TYPE_KEYS = "123456789";
