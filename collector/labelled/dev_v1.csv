@@ -58,7 +58,7 @@ https://github.com/marcogomez/viteforge,n,,,vite utility
 https://github.com/yhtime/ComfyUI-AudioEditor,n,,,empty
 https://github.com/stark9000/chiptune-composer,y,other-app,synth;sampler;sequencer,chiptune sequencer
 https://github.com/inumbramusic/DriftMemory,y,plugin,reverb;delay;modulation,
-https://github.com/kevinwkaye/Speckle,y,plugin,pitch-time;looper,granular
+https://github.com/kevinwkaye/Speckle,y,plugin,pitch-time;looper;granular,granular
 https://github.com/MC-Music-Workshop/boomerang-plugin,y,plugin,looper,
 https://github.com/getsidechain/react-sidechain,n,,,"react audio plugins, unfinished"
 https://github.com/jnonis/pd-lv2,y,plugin-host,,lv2 for pure data
@@ -75,7 +75,7 @@ https://github.com/AlbertNotAlien/Online-DAW,y,daw,,
 https://github.com/plawanpawin-byte/tuneout,y,audio-editor,,
 https://github.com/drsamonline/neonboom,y,other-app,sampler;sequencer,browser based beat workstation
 https://github.com/kaiji123/audio-editor-python,y,other-app,utility,python audio script
-https://github.com/Philip-Bos/echofield-vibe,y,plugin,other,granular
+https://github.com/Philip-Bos/echofield-vibe,y,plugin,granular,granular
 https://github.com/swirkes/JUCE-TubeScreamerVariations,y,plugin,distortion,
 https://github.com/vidaliATWIT/616WebView,y,plugin,delay;looper,
 https://github.com/divindedivine5-web/Ba--G-Sub-Bass-,y,plugin,synth,
@@ -118,7 +118,7 @@ https://github.com/HadronycheAudio/LoopTexturer,y,plugin,delay;looper,
 https://github.com/ymmt2005/vvv,n,,,Video generator
 https://github.com/rrohm/aeLooper,y,other-app,looper,
 https://github.com/JohnNooney/AudioNormer,y,other-app,utility,Batch normaliser
-https://github.com/Huangjunhaoo/cosmos-mac,y,plugin,delay;pitch-time;looper,Granular looper
+https://github.com/Huangjunhaoo/cosmos-mac,y,plugin,delay;pitch-time;looper;granular,Granular looper
 https://github.com/starzonmyarmz/ghosted,y,plugin,eq;delay,
 https://github.com/dominikglaser/millstone-mpc,y,plugin,synth,MPC Plugin
 https://github.com/drtranceypants/hypnomix,y,plugin;daw,utility;other,Mixing and mastering assistant
@@ -159,7 +159,7 @@ https://github.com/Mayank-Praveen-Kumar/Undertone,n,,,Audio player
 https://github.com/jhyrkas/VibratoTransfer,y,plugin,modulation;pitch-time,
 https://github.com/Orastron/brickworks,y,library,,DSP toolkit
 https://github.com/atsushieno/aap-clap-hosting-helper,y,other-app,,PLugin hosting helper
-https://github.com/MckinleyWood/GranularDelay,y,plugin,delay;other,Granular delay
+https://github.com/MckinleyWood/GranularDelay,y,plugin,delay;granular,Granular delay
 https://github.com/tterraz-vibe-audio/brimstone_maximizer,y,plugin,compressor;distortion,
 https://github.com/carlopizzuto/trxn_vst,n,,,
 https://github.com/tazzledazzle/audio-waveform-editor,y,audio-editor,,Web based audio editor
@@ -182,7 +182,7 @@ https://github.com/DJVega70/vega-mastering,y,plugin,compressor;eq,Mastering plug
 https://github.com/jimijaymes/optovalve,y,plugin,compressor,
 https://github.com/akela91/LiveDSP,y,other-app,compressor;eq;distortion;reverb;pitch-time,Guitar FX
 https://github.com/JayOrten/synth-reconstruct,y,other-app,synth,research
-https://github.com/DJVega70/vega-glitch,y,plugin,synth;other,Granular
+https://github.com/DJVega70/vega-glitch,y,plugin,granular,Granular
 https://github.com/andrewmarous/ahmad,y,plugin,utility,
 https://github.com/chevalier6primaria-hue/XUM-version-1.1,y,plugin,synth,
 https://github.com/matsu-cmd/DelayUni,y,plugin,delay,coursework
@@ -310,7 +310,7 @@ https://github.com/goudreinette/rnbo.example.juce-bleachinjector,y,other-app,,te
 https://github.com/manicken/manicken.github.io,n,,,
 https://github.com/eclab/grains,y,other-app,,Arduino audio project
 https://github.com/abux77/Grids-Drum-Synth,y,other-app,synth;sequencer,Drum sequencer for Akai SDK
-https://github.com/alessandrolill0/Hand_Granulator,y,plugin,synth,Granular synth
+https://github.com/alessandrolill0/Hand_Granulator,y,plugin,granular,Granular synth
 https://github.com/Alatar79/UiDesigner,n,,,
 https://github.com/laplacianaudio/JUCELaplacianAudioUtils,n,,,
 https://github.com/bosterho/midiNov,n,,,template
