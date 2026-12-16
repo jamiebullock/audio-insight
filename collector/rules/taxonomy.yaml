@@ -1,4 +1,4 @@
-version: 3
+version: 4
 
 # Discovery seeds. Ids are recorded per repo in discovered_by, so never reuse an id for a different query.
 seeds:
@@ -358,7 +358,7 @@ near_miss:
   fields: [name, description, topics, readme_head]
   pattern: '\b(audio|sound|music|musical|synth\w*|midi|guitar|drums?|daw|vst\w*|dsp|reverb|equali[sz]er|mixing|mastering)\b'
 
-# Thresholds for the substantive view; null until they are set.
+# Thresholds for the substantive view.
 substantive:
-  commits_by_90d_min: null
-  readme_bytes_min: null
+  commits_by_90d_min: 2
+  readme_bytes_min: 500

@@ -219,9 +219,17 @@ def test_split_name(name, words):
     assert split_name(name) == words
 
 
-def test_substantive_needs_thresholds():
-    unset = classify(juce_plugin("Reverb", commits_by_90d=40), TAX)
-    assert unset.substantive is None
+def test_substantive_needs_thresholds_and_a_closed_window():
+    rules = load_rules()
+    rules["substantive"] = {"commits_by_90d_min": None, "readme_bytes_min": None}
+    assert classify(juce_plugin("Reverb", commits_by_90d=40), load_taxonomy(rules)).substantive is None
+    assert classify(juce_plugin("Reverb", readme="x" * 600), TAX).substantive is None
+
+
+@pytest.mark.parametrize("commits, readme_bytes, expected", [(2, 500, True), (1, 5000, False), (40, 499, False)])
+def test_substantive_thresholds(commits, readme_bytes, expected):
+    result = classify(juce_plugin("Reverb", commits_by_90d=commits, readme="x" * readme_bytes), TAX)
+    assert result.substantive is expected
 
 
 def test_template_copy_is_never_substantive():
