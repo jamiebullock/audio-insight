@@ -48,6 +48,7 @@ def test_recorded_response_gives_a_verdict():
     assert (outcome.input_tokens, outcome.output_tokens) == (2790, 96)
     [body] = sent
     assert body["model"] == TAX.classifier.model and body["system"] == TAX.classifier.system
+    assert body["output_config"] == {"format": body["output_config"]["format"]}
     assert body["output_config"]["format"]["type"] == "json_schema"
     assert body["messages"] == TAX.classifier.request(INPUTS)["messages"]
 

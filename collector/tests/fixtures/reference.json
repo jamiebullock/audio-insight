@@ -1,0 +1,55 @@
+{
+ "html_url": "https://github.com/trilltron/Z-DELAY",
+ "inputs": {
+  "full_name": "trilltron/Z-DELAY",
+  "description": null,
+  "topics": [],
+  "readme": "# Z-DELAY  ·  vocal delay VST3 by TRILL TRON\n\nWindows 10/11 x64 · VST3 · JUCE 8 · C++17 · CMake · FL Studio 20+ and any VST3 host\n(Ableton Live, Studio One, Reaper, Cubase, Bitwig). Layouts: Mono→Mono, Mono→Stereo, Stereo→Stereo.\n\n---------------------------------------------------------------------------------------------------\n\n## File structure\n\n```\nZ-DELAY/\n├─ CMakeLists.txt              CMake project (downloads JUCE 8.0.8 automatically)\n├─ CMakePresets.json           \"Visual Studio 2022 x64\" presets (for Open-Folder in VS 2022)\n├─ build_windows.bat           one-click build  ->  dist\\Z-DELAY.vst3\n├─ installer/\n│  ├─ ZDelay.iss               Inno Setup script  ->  dist\\Z-DELAY-Setup-1.0.0.exe\n│  ├─ build_installer.bat      builds the installer\n│  └─ installer_info.txt       text shown on the installer's first page\n├─ .github/workflows/build.yml optional: build + installer on GitHub Actions\n├─ Source/\n│  ├─ Common.h                 JUCE module includes\n│  ├─ Parameters.h / .cpp      all 36 automatable parameters, note table, helpers\n│  ├─ Presets.h / .cpp         the 25 factory presets (exact values) + user-preset folder\n│  ├─ DelayEngine.h            the DSP (real-time safe, header-only)\n│  ├─ PluginProcessor.h / .cpp host glue, state, presets, A/B, undo, fades\n│  ├─ PluginEditor.h / .cpp    editor layout, bindings, preset bar, tap tempo, background + logo\n│  └─ UI/\n│     ├─ Theme.h               colours, brushed metal, screws, 7-segment drawing, glow\n│     ├─ ZWidgets.h / .cpp     knob, button, LED meter, look-and-feel\n│     ├─ DisplayWheel.h / .cpp the rolling 7-segment BPM / MS / dual display\n│     └─ CheatSheet.h / .cpp   BPM → delay-time table\n└─ Tests/ZDelayTests.cpp       offline checks (cheat sheet, timing, stability, CPU, presets, UI snapshot)\n```\n\n---------------------------------------------------------------------------------------------------\n\n## Build on Windows with Visual Studio 2022 (step by step)\n\n### 1. Install once\n1. **Visual Studio 2022** (Community is free) → in the installer tick **\"Desktop development with C++\"**\n   (this includes the MSVC compiler, Windows SDK and CMake). Keep VS updated (CMake ≥ 3.22 needed).\n2. **Git for Windows** → <https://git-scm.com/download/win> (CMake uses it to download JUCE).\n3. *(only for the installer)* **Inno Setup 6** → <https://jrsoftware.org/isdl.php>\n\n### 2. Build — option A: one click\n1. Unzip the project, e.g. to `C:\\dev\\Z-DELAY`.\n2. Start menu → **\"x64 Native Tools Command Prompt for VS 2022\"**.\n3. ```bat\n   cd C:\\dev\\Z-DELAY\n   build_windows.bat\n   ```\n   The first run downloads JUCE (a minute or two) and compiles (a few minutes).\n4. Result: **`dist\\Z-DELAY.vst3`** (a *folder* – that is how VST3 works on Windows).\n\n### 2. Build — option B: inside the Visual Studio IDE\n1. VS 2022 → **File ▸ Open ▸ Folder…** → choose the `Z-DELAY` folder. VS reads `CMakePresets.json`.\n2. Pick the **Visual Studio 2022 (x64)** configure preset, wait for \"CMake generation finished\".\n3. **Build ▸ Build All** (select the *Release - VST3* build preset in the toolbar).\n4. Result: `build\\ZDelay_artefacts\\Release\\VST3\\Z-DELAY.vst3`.\n\n### 2. Build — option C: plain command line\n```bat\ncmake -S . -B build -G \"Visual Studio 17 2022\" -A x64\ncmake --build build --config Release --target ZDelay_VST3 --parallel\n```\n\n### 3. Install\n* **Installer (organised, recommended):** `installer\\build_installer.bat` →\n  `dist\\Z-DELAY-Setup-1.0.0.exe`. Double-click it: it installs to\n  `C:\\Program Files\\Common Files\\VST3\\Z-DELAY.vst3`, creates the preset folder\n  `Documents\\Trill Tron\\Z-DELAY\\Presets`, and adds an uninstaller (Windows Settings ▸ Apps).\n* **By hand:** copy the whole **`Z-DELAY.vst3` folder** into `C:\\Program Files\\Common Files\\VST3`\n  (needs Administrator), or run `build_windows.bat install` from an Administrator prompt.\n\n### 4. FL Studio\n**Options ▸ Manage plugins ▸ Find installed plugins** (rescan). Z-DELAY appears under *Installed ▸ Effects ▸ Delay*\n(or search \"Z-DELAY\"). In FL, right-click any knob → *Link to controller* / *Create automation clip* — every parameter\nhas a clean name (e.g. \"Feedback\", \"Dry/Wet Mix\", \"Hi-Pass Freq\").\n\n> The plugin links the MSVC runtime statically, so it runs on a PC without the VC++ redistributable.\n\n---------------------------------------------------------------------------------------------------\n\n## What each control does\n\n| Area | Control | Notes |\n|---|---|---|\n| **BPM wheel** | scroll | ±1 per notch · **Shift** 0.1 · **Ctrl** 10, rolling animation |\n| | drag / flick | roll the wheel, inertia on release (Shift fine, Ctrl coarse) |\n| | click the number | type a value, **Enter** sets, **Esc** cancels, bad input ignored, clamped to 40–300 |\n| | ▲ ▼ | step the wheel (hold to repeat) |\n| | **HOST** | follows the project tempo, wheel rolls to tempo changes, manual input locked/dimmed. No host tempo → falls back to the manual BPM (shown as `HOST ?`) |\n| | **BPM / MS** | own tempo / free milliseconds (display shows ms) |\n| | **TAP** | 2+ taps (resets after 2 s): BPM mode sets BPM · HOST picks nearest note · MS sets the time |\n| **Cheat sheet** | rows | 1/4 · 1/8 D · 1/8 · 1/8 T in whole ms, click a row to snap the delay; dropdown has 1/64T … 2 Bar |\n| **Delay** | DELAY knob | 1–3500 ms (MS) or note value (HOST/BPM). Follows the selected side in DUAL |\n| | DUAL | L \\| R wheels, pick the side with the **L / R** chips or by clicking a wheel |\n| | OFFSET | ±50 ms between L and R |\n| **Feedback** | 0–200 % | >100 % = endless build-up, always soft-limited |\n| | NORMAL / INVERT / PING PONG | `L>R` / `R>L` chooses the ping-pong start side |\n| **Repeats** | HI-PASS / LO-PASS | 12 dB/oct, each with ON LED, **LINK** moves both together |\n| | MODULATION | triangle LFO on delay time, depth 0–100, rate 0.1–20 Hz or note-synced |\n| | LO-FI · ANALOG 1–4 · TAPE GLIDE | all inside the feedback loop |\n| **Vocal tools** | DUCK (amount, release) · DE-ESS · FREEZE | |\n| **Output** | INPUT pan/vol · DRY · DRY/WET · WET ONLY · OUTPUT ±18 dB · L",
+  "build": {
+   "CMakeLists.txt": "# =============================================================================\n#  Z-DELAY  -  vocal delay VST3 by TRILL TRON\n#  Build:  cmake -S . -B build -G \"Visual Studio 17 2022\" -A x64\n#          cmake --build build --config Release\n# =============================================================================\ncmake_minimum_required(VERSION 3.22)\n\n# Static MSVC runtime: the plugin runs on any PC without installing the VC++ redistributable.\nset(CMAKE_MSVC_RUNTIME_LIBRARY \"MultiThreaded$<$<CONFIG:Debug>:Debug>\" CACHE STRING \"\" FORCE)\n\nproject(ZDelay VERSION 1.0.0 LANGUAGES C CXX)\n\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\nset(CMAKE_CXX_EXTENSIONS OFF)\nset(CMAKE_POSITION_INDEPENDENT_CODE ON)\nif(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)\n    set(CMAKE_BUILD_TYPE Release)\nendif()\n\noption(ZDELAY_BUILD_TESTS      \"Build the offline DSP / UI test program\" OFF)\noption(ZDELAY_BUILD_STANDALONE \"Also build a Standalone app (handy for UI work)\" OFF)\n\n# ---- JUCE (downloaded automatically on first configure) -------------------------------------------------------\ninclude(FetchContent)\nset(FETCHCONTENT_QUIET OFF)\nFetchContent_Declare(JUCE\n    GIT_REPOSITORY https://github.com/juce-framework/JUCE.git\n    GIT_TAG        8.0.8\n    GIT_SHALLOW    TRUE)\nFetchContent_MakeAvailable(JUCE)\n\nset(ZDELAY_FORMATS VST3)\nif(ZDELAY_BUILD_STANDALONE)\n    list(APPEND ZDELAY_FORMATS Standalone)\nendif()\n\njuce_add_plugin(ZDelay\n    COMPANY_NAME                \"Trill Tron"
+  },
+  "readme_bytes": 9423,
+  "commits_by_90d": null,
+  "commit_count": 3,
+  "template_source": null
+ },
+ "path": "/v1/messages",
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011Ci7UJt1G7NbZdoXNwAFAS",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSrwYKEAgkGAI4AUIIdGhpbmtpbmcSDIm/sZ9O8viCe4JL2hoMlNd5JqprVL88kmupIjDzGYGRRfYC1mx/Dk4/XEh/JdPRGve+kAozM8GEIyDjfyMRkO0z/Ng7GCbZ8hUK2V0qzAVwXznA7tq0q4V2KzPjk0TANhUMR9TZoSGOUvjIY1RLvATBTkcC9d3AjivtupQgtVEi29uqNHW7oMGgZFTk0YMRmXRY+LcOyCn3Ou9jpO9BHkVYJQETSCqW9Bu7Edyg0oIJCSJcLzAsL1ML6hyiHw8lT9oyDceNzRSuiWWZO0S42D9OKvwmdiSYSIKUjBV9m5SwdXiXVUjnE/ILEP2+GRNJ590Kee77QLzrec2VqHypMiVSXF2VxmNrojOeJVEut9HXArTr6MarJ4WCl7j9nq9Tj0kbKX5N7pyGTGMIu95L81A7fOAdN/6JRjtxk3h+q0kKXSK6kQb8bt35PFMSa0AJ7U3nGXWZURfPqy8w8V4trs4ESDd4KeuY6/BRBXqDEnitRQWxriiHMMHLEviGeKtxZ9dsdxKHw3L0us3Zre1EwdzLtQtzRIiBI2ZEoDpl6lNJQUN2QoUJn2uIDqADc/v+9uBZSrlDx8EoGOqjW+zz6S8HlOWGGUvICi7r7jbqsVvcEHKMbhvWvv8q9+137tkDoIizjcrspAgyieHCpgPPrKLiIk2ZXCaYW/G0EltgU10/0adTq2/lzW0+yuDz2pdGdXVOej3NfldoBMCsIar9gd4Uk22MdlZgbYx75OcxHCi2DtTI8YgFAT6e38sWlpPdAwMnfwLLq6e2Vvba38m1yDeLriT+Ydte1i82rxJ+IA1zCjzoOzt7rVZQGMkHQIkLE6DuLT5UkJBn3RgVPgEKe1QSwsU03dm/SMvaYsHf9DWmF5TZZFqBhqTWAw30J30527Cp3FkCDFZVd2Vae3PzQxJ1hDCnKuEVKBR9qBci/bqI6F4QtLFzxEdc0S3lxWXZhxQzJ0YPJDvhyNYKAQzV2OgiYoBOIoYWzeGWJ+p+A9lKbh5ZK9XmaGr+besVFsHtdFtwHAxMXJz0OGBVVZ2UhKggykpHhohW4prOgBgB"
+   },
+   {
+    "type": "text",
+    "text": "{\"reason\":\"Z-DELAY is a JUCE VST3 vocal delay plugin, so it is labelled plugin with the delay class. Its filters, modulation, lo-fi, ducking and de-ess act on the repeats or support the delay rather than being separate main effects, so I gave delay only.\",\"audio\":\"y\",\"types\":[\"plugin\"],\"classes\":[\"delay\"]}"
+   }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 5373,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 204,
+   "output_tokens_details": {
+    "thinking_tokens": 78
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ }
+}

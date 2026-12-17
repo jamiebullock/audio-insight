@@ -29,13 +29,24 @@ class Verdict(BaseModel):
     main_class: Class | Literal["none"]
 
 
+class Reference(BaseModel):
+    """A repo's labels in the form of the label sheet: every type it is and every main function."""
+    reason: str
+    audio: Literal["y", "n", "?"]
+    types: list[Type]
+    classes: list[Class]
+
+
 class Outcome(BaseModel):
     repo_id: str
-    verdict: Verdict | None
+    verdict: Verdict | Reference | None
     stop_reason: str | None = None
     error: str | None = None
     input_tokens: int = 0
     output_tokens: int = 0
+
+
+Schema = type[Verdict] | type[Reference]
 
 
 def request_hash(params: dict) -> str:
@@ -44,9 +55,9 @@ def request_hash(params: dict) -> str:
     return hashlib.sha256(json.dumps(keyed, sort_keys=True).encode()).hexdigest()
 
 
-def classify_one(client: anthropic.Anthropic, repo_id: str, params: dict) -> Outcome:
+def classify_one(client: anthropic.Anthropic, repo_id: str, params: dict, schema: Schema = Verdict) -> Outcome:
     try:
-        response = client.messages.parse(**params, output_format=Verdict)
+        response = client.messages.parse(**params, output_format=schema)
     except FATAL_ERRORS:
         raise
     except (anthropic.APIError, ValueError) as e:
@@ -76,14 +87,15 @@ def combine(runs: list[Verdict]) -> Verdict:
     return Verdict(reason=reasons[0] if reasons else "", audio=audio, types=types, main_class=main_class)
 
 
-def run_messages(client: anthropic.Anthropic, requests: list[tuple[str, dict]], workers: int = 8) -> Iterator[Outcome]:
+def run_messages(client: anthropic.Anthropic, requests: list[tuple[str, dict]], workers: int = 8,
+                 schema: Schema = Verdict) -> Iterator[Outcome]:
     """Send each request, yielding outcomes as they finish.
 
     Rate limits and server errors are retried by the client; a request that still fails comes back without a
     verdict. An error that every request would hit, such as a bad key, stops the run.
     """
     with ThreadPoolExecutor(workers) as pool:
-        futures = [pool.submit(classify_one, client, repo_id, params) for repo_id, params in requests]
+        futures = [pool.submit(classify_one, client, repo_id, params, schema) for repo_id, params in requests]
         try:
             for future in as_completed(futures):
                 yield future.result()

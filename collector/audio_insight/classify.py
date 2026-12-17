@@ -87,19 +87,23 @@ class Group:
 @dataclass(frozen=True)
 class Classifier:
     model: str
-    runs: int
     max_tokens: int
     readme_chars: int
     build_chars: int
     system: str
+    runs: int = 1
+    effort: str | None = None
 
     def request(self, inputs: Inputs) -> dict:
         build = "\n".join(f"--- {name}\n{(text or '')[:self.build_chars]}" for name, text in inputs.build.items())
         message = (f"<repository>\nname: {inputs.full_name}\ndescription: {inputs.description or ''}\n"
                    f"topics: {', '.join(inputs.topics)}\n<readme>\n{(inputs.readme or '')[:self.readme_chars]}\n"
                    f"</readme>\n<build_files>\n{build or '(none)'}\n</build_files>\n</repository>")
-        return {"model": self.model, "max_tokens": self.max_tokens, "system": self.system,
-                "messages": [{"role": "user", "content": message}]}
+        params = {"model": self.model, "max_tokens": self.max_tokens, "system": self.system,
+                  "messages": [{"role": "user", "content": message}]}
+        if self.effort:
+            params["output_config"] = {"effort": self.effort}
+        return params
 
 
 @dataclass(frozen=True)

@@ -18,8 +18,9 @@ from .sample import draw_sample, read_urls, write_sample
 from .discover import discover
 from .label import Session, make_server, read_sheet, vocabulary
 from .github import GitHub
-from .llm import run_messages
+from .llm import Reference, Schema, Verdict, run_messages
 from .precision import label_order, precision, score
+from .reference import DEFAULT_REVIEWER, load_reviewer, reference_sheet
 from .rules import DEFAULT_RULES, load_rules
 from .store import Store, rebuild
 
@@ -89,11 +90,11 @@ def cmd_backfill(args: argparse.Namespace) -> int:
     return 0
 
 
-def _runner(workers: int) -> Runner | None:
+def _runner(workers: int, schema: Schema = Verdict) -> Runner | None:
     if not os.environ.get("ANTHROPIC_API_KEY"):
         return None
     client = anthropic.Anthropic(max_retries=6)
-    return lambda requests: run_messages(client, requests, workers)
+    return lambda requests: run_messages(client, requests, workers, schema)
 
 
 def cmd_classify(args: argparse.Namespace) -> int:
@@ -144,6 +145,22 @@ def cmd_precision(args: argparse.Namespace) -> int:
                 print(f"{s.html_url}  predicted only: {', '.join(sorted(extra)) or '-'}; "
                       f"labelled only: {', '.join(sorted(missing)) or '-'}; notes: {s.notes or '-'}")
     return 0
+
+
+def cmd_reference(args: argparse.Namespace) -> int:
+    run = _runner(args.workers, Reference)
+    if run is None:
+        print("ANTHROPIC_API_KEY is not set")
+        return 1
+    reviewer = load_reviewer(args.reviewer)
+    urls = [label.html_url for label in read_sheet(args.sheet)]
+    done = read_sheet(args.out) if args.out.exists() else []
+    tally = reference_sheet(Store(args.db), reviewer, urls, args.out, done, run)
+    print(f"labelled {tally.labelled} repos with {reviewer.model}, kept {tally.kept} already labelled "
+          f"({tally.input_tokens} input and {tally.output_tokens} output tokens)")
+    for failure in tally.failed:
+        print(f"no labels: {failure}")
+    return 1 if tally.failed else 0
 
 
 def cmd_import_daylog(args: argparse.Namespace) -> int:
@@ -224,6 +241,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rows", action="store_true", help="also list every repo where predictions and labels differ")
     p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     p.set_defaults(func=cmd_precision)
+
+    p = sub.add_parser("reference", help="label a sample sheet's repos with the reviewer model, for checking the "
+                                         "classifier (needs ANTHROPIC_API_KEY)")
+    p.add_argument("--db", type=Path, required=True)
+    p.add_argument("--sheet", type=Path, required=True, help="sample sheet whose repos are labelled")
+    p.add_argument("--out", type=Path, required=True, help="label sheet CSV written; rows already in it are kept")
+    p.add_argument("--reviewer", type=Path, default=DEFAULT_REVIEWER)
+    p.add_argument("--workers", type=int, default=4, help="requests to the reviewer model at once")
+    p.set_defaults(func=cmd_reference)
 
     p = sub.add_parser("import-daylog", help="read a discovery-log checkout into the database")
     p.add_argument("--db", type=Path, required=True)
