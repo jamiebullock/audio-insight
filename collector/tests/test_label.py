@@ -31,7 +31,7 @@ def classified_store() -> Store:
         store.put(repo)
         store.put_blob(repo.id, "README.md", len(README), README)
         store.put_blob(repo.id, "CMakeLists.txt", len(JUCE_CMAKE), JUCE_CMAKE)
-    classify_store(store, TAX)
+    classify_store(store, TAX, None)
     return store
 
 

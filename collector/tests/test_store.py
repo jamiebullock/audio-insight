@@ -4,11 +4,12 @@
 # SPDX-License-Identifier: Zlib
 
 import gzip
+import sqlite3
 
 import pytest
 
 from audio_insight.discover import record_candidate
-from audio_insight.store import Repo, Store, rebuild
+from audio_insight.store import SCHEMA_VERSION, Repo, Store, rebuild
 
 
 def stored(search_page: dict) -> Store:
@@ -85,7 +86,24 @@ def test_transaction_rolls_back_on_error(search_page):
 
 def test_repo_model_round_trips_every_column():
     repo = Repo(id="R_1", full_name="a/b", html_url="https://github.com/a/b", created_at="2025-06-01T00:00:00Z",
-                first_seen_at="2026-12-08T00:00:00Z", topics=["juce"], audio_evidence=["juce"], substantive=False)
+                first_seen_at="2026-12-08T00:00:00Z", topics=["juce"], audio_evidence=["juce"], substantive=False,
+                llm_verdict={"audio": "y", "types": ["plugin"]})
     store = Store(":memory:")
     store.put(repo)
     assert store.get("R_1") == repo
+
+
+def test_schema_1_database_gains_the_new_columns(tmp_path):
+    path = tmp_path / "old.db"
+    db = sqlite3.connect(path)
+    db.executescript("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);"
+                     "INSERT INTO meta VALUES ('schema_version', '1');"
+                     "CREATE TABLE repos (id TEXT PRIMARY KEY, full_name TEXT, html_url TEXT, created_at TEXT,"
+                     " first_seen_at TEXT);"
+                     "INSERT INTO repos VALUES ('R_1', 'a/b', 'https://github.com/a/b', '2025-06-01', '2025-06-02');")
+    db.close()
+    store = Store(path)
+    assert store.get("R_1").llm_verdict is None
+    store.update("R_1", llm_verdict={"audio": "n"})
+    assert store.get("R_1").llm_verdict == {"audio": "n"}
+    assert store.db.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()[0] == str(SCHEMA_VERSION)

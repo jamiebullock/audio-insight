@@ -5,12 +5,14 @@
 
 import copy
 import json
+import re
 from pathlib import Path
 
 import httpx
 import pytest
 
 from audio_insight.github import GitHub
+from audio_insight.llm import Outcome, Verdict
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -74,3 +76,23 @@ class Replay:
         self.served.append(k)
         headers = {"link": e["link"]} if e["link"] else {}
         return httpx.Response(e["status"], headers=headers, json=e["body"])
+
+
+def verdict(*types: str, main_class: str = "none", audio: str = "y") -> Verdict:
+    return Verdict(reason="test", audio=audio, types=list(types), main_class=main_class)
+
+
+class FakeClassifier:
+    """Answers each request by the repo description in its message; a description it has no answer for fails."""
+
+    def __init__(self, answers: dict[str, Verdict]):
+        self.answers = answers
+        self.sent: list[str] = []
+
+    def __call__(self, requests: dict[str, dict]):
+        for repo_id, params in requests.items():
+            self.sent.append(repo_id)
+            description = re.search(r"^description: (.*)$", params["messages"][0]["content"], re.MULTILINE).group(1)
+            answer = self.answers.get(description)
+            yield Outcome(repo_id=repo_id, verdict=answer, stop_reason="end_turn",
+                          error=None if answer else "no answer", input_tokens=100, output_tokens=10)

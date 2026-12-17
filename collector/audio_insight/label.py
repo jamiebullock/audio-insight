@@ -14,7 +14,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ValidationError
 
-from .classify import FALLBACK_TYPE, PLUGIN_TYPE, Taxonomy
+from .classify import PLUGIN_TYPE, Taxonomy
 from .sample import LABEL_COLUMNS
 from .store import Store
 
@@ -53,8 +53,7 @@ class Context(BaseModel):
 
 def vocabulary(tax: Taxonomy) -> Vocabulary:
     """The taxonomy's names, plus a labelling-only class for plugins that none of the taxonomy's classes fit."""
-    return Vocabulary(types=[g.name for g in tax.types] + [FALLBACK_TYPE],
-                      classes=[g.name for g in tax.classes] + [OTHER_CLASS])
+    return Vocabulary(types=list(tax.types), classes=[*tax.classes, OTHER_CLASS])
 
 
 def problems(label: Label, vocab: Vocabulary) -> list[str]:

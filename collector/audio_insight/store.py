@@ -15,7 +15,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 class Repo(BaseModel):
@@ -57,6 +57,9 @@ class Repo(BaseModel):
     discovered_by: list[str] = []
     rules_version: int | None = None
     inputs_hash: str | None = None
+    llm_model: str | None = None
+    llm_hash: str | None = None
+    llm_verdict: dict | None = None
     first_seen_at: str
     last_checked_at: str | None = None
     gone_at: str | None = None
@@ -72,7 +75,8 @@ def _base_type(annotation: object) -> type:
 
 _COLUMN_TYPES = {name: _base_type(f.annotation) for name, f in Repo.model_fields.items()}
 COLUMNS = list(_COLUMN_TYPES)
-_SQL_TYPES = {str: "TEXT", int: "INTEGER", bool: "INTEGER", list: "TEXT"}
+_SQL_TYPES = {str: "TEXT", int: "INTEGER", bool: "INTEGER", list: "TEXT", dict: "TEXT"}
+_JSON_TYPES = (list, dict)
 
 _SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -124,7 +128,7 @@ CREATE TABLE IF NOT EXISTS snapshot_counts (
 
 
 def _to_sql(column: str, value: object) -> object:
-    if _COLUMN_TYPES[column] is list:
+    if _COLUMN_TYPES[column] in _JSON_TYPES and value is not None:
         return json.dumps(value, sort_keys=True)
     if isinstance(value, bool):
         return int(value)
@@ -135,7 +139,7 @@ def _from_sql(column: str, value: object) -> object:
     kind = _COLUMN_TYPES[column]
     if value is None:
         return None
-    if kind is list:
+    if kind in _JSON_TYPES:
         return json.loads(value)
     if kind is bool:
         return bool(value)
@@ -151,8 +155,17 @@ class Store:
         found = self.db.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
         if found is None:
             self.db.execute("INSERT INTO meta VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),))
+        elif int(found[0]) == 1:
+            self._add_missing_columns()
+            self.db.execute("UPDATE meta SET value = ? WHERE key = 'schema_version'", (str(SCHEMA_VERSION),))
         elif int(found[0]) != SCHEMA_VERSION:
             raise RuntimeError(f"database schema {found[0]} does not match collector schema {SCHEMA_VERSION}")
+
+    def _add_missing_columns(self) -> None:
+        present = {row["name"] for row in self.db.execute("PRAGMA table_info(repos)")}
+        for column in COLUMNS:
+            if column not in present:
+                self.db.execute(f"ALTER TABLE repos ADD COLUMN {column} {_SQL_TYPES[_COLUMN_TYPES[column]]}")
 
     def close(self) -> None:
         self.db.close()

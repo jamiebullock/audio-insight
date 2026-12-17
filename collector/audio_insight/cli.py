@@ -10,12 +10,15 @@ import sys
 import time
 from pathlib import Path
 
+import anthropic
+
 from . import daylog, enrich
-from .classify import classify_store, load_taxonomy
+from .classify import Runner, classify_store, load_taxonomy
 from .sample import draw_sample, read_urls, write_sample
 from .discover import discover
 from .label import Session, make_server, read_sheet, vocabulary
 from .github import GitHub
+from .llm import run_messages
 from .precision import label_order, precision, score
 from .rules import DEFAULT_RULES, load_rules
 from .store import Store, rebuild
@@ -86,11 +89,25 @@ def cmd_backfill(args: argparse.Namespace) -> int:
     return 0
 
 
+def _runner(workers: int) -> Runner | None:
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return None
+    client = anthropic.Anthropic(max_retries=6)
+    return lambda requests: run_messages(client, requests, workers)
+
+
 def cmd_classify(args: argparse.Namespace) -> int:
     tax = load_taxonomy(load_rules(args.rules))
-    done, skipped = classify_store(Store(args.db), tax)
-    print(f"classified {done} repos with rules version {tax.version}; {skipped} unchanged")
-    return 0
+    run = _runner(args.workers)
+    tally = classify_store(Store(args.db), tax, run, args.limit)
+    print(f"classified {tally.classified} repos with rules version {tax.version} ({tally.sent} sent to "
+          f"{tax.classifier.model}, {tally.input_tokens} input and {tally.output_tokens} output tokens); "
+          f"{tally.unchanged} unchanged; {tally.waiting} waiting for the classifier")
+    for failure in tally.failed:
+        print(f"no verdict: {failure}")
+    if tally.waiting and run is None:
+        print("ANTHROPIC_API_KEY is not set: repos that pass the gate wait for the classifier")
+    return 1 if tally.failed else 0
 
 
 def cmd_sample(args: argparse.Namespace) -> int:
@@ -114,8 +131,9 @@ def cmd_label(args: argparse.Namespace) -> int:
 
 def cmd_precision(args: argparse.Namespace) -> int:
     tax = load_taxonomy(load_rules(args.rules))
-    scored = score(Store(args.db), tax, read_sheet(args.sheet))
-    print(f"rules version {tax.version}; {len(scored)} labelled repos")
+    scored, unclassified = score(Store(args.db), tax, read_sheet(args.sheet))
+    print(f"rules version {tax.version}; {len(scored)} labelled repos; {len(unclassified)} not yet classified "
+          "with these rules")
     print(f"{'label':<14}{'n':>5}{'correct':>9}{'precision':>11}  95% interval")
     for p in precision(scored, label_order(tax)):
         print(f"{p.label:<14}{p.n:>5}{p.correct:>9}{p.correct / p.n:>11.1%}  {p.low:.1%} to {p.high:.1%}")
@@ -176,9 +194,12 @@ def main(argv: list[str] | None = None) -> int:
             stages(p)
         p.set_defaults(func=func)
 
-    p = sub.add_parser("classify", help="label repos whose files are fetched, using the taxonomy rules")
+    p = sub.add_parser("classify", help="label repos whose files are fetched: the gate rules, then the classifier "
+                                        "model for repos that pass (needs ANTHROPIC_API_KEY)")
     p.add_argument("--db", type=Path, required=True)
     p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
+    p.add_argument("--limit", type=int, help="send at most this many repos to the classifier model")
+    p.add_argument("--workers", type=int, default=8, help="requests to the classifier model at once")
     p.set_defaults(func=cmd_classify)
 
     p = sub.add_parser("sample", help="draw a labelling sample, with predictions in a separate file")
@@ -197,7 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     p.set_defaults(func=cmd_label)
 
-    p = sub.add_parser("precision", help="classify a labelled sample and report precision per label")
+    p = sub.add_parser("precision", help="report precision per label of the stored labels on a labelled sample")
     p.add_argument("--db", type=Path, required=True)
     p.add_argument("--sheet", type=Path, required=True, help="labelled sample CSV")
     p.add_argument("--rows", action="store_true", help="also list every repo where predictions and labels differ")

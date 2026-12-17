@@ -10,7 +10,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from .classify import Taxonomy, inputs_for, texts_of
+from .classify import PLUGIN_TYPE, Taxonomy, inputs_for, passes, texts_of
 from .store import Repo, Store
 
 STRATUM_SIZE = 30
@@ -26,13 +26,18 @@ class Drawn(BaseModel):
 
 
 def strata(repo: Repo) -> set[str]:
-    return {label["type"] for label in repo.labels} | {label["class"] for label in repo.labels if label["class"]}
+    """The labels precision is measured on: every type, and classes on plugins."""
+    return ({label["type"] for label in repo.labels}
+            | {label["class"] for label in repo.labels if label["class"] and label["type"] == PLUGIN_TYPE})
 
 
 def gate_result(repo: Repo) -> str:
+    """pass: in the dataset; not-audio: passed the gate but the classifier says it is not audio software."""
     if repo.labels:
         return "pass"
-    return "reject" if any(e.startswith("x-") for e in repo.audio_evidence) else "fail"
+    if passes(repo.audio_evidence):
+        return "not-audio"
+    return "reject" if repo.audio_evidence else "fail"
 
 
 def is_near_miss(store: Store, repo: Repo, tax: Taxonomy) -> bool:

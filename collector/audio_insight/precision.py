@@ -7,7 +7,7 @@ import math
 
 from pydantic import BaseModel
 
-from .classify import FALLBACK_TYPE, Result, Taxonomy, classify, inputs_for
+from .classify import PLUGIN_TYPE, Taxonomy
 from .label import Label
 from .store import Store
 
@@ -40,27 +40,36 @@ def wilson(correct: int, n: int, z: float = Z_95) -> tuple[float, float]:
     return max(0.0, centre - half), min(1.0, centre + half)
 
 
-def predicted_labels(result: Result) -> set[str]:
-    if not result.labels:
+def predicted_labels(labels: list[dict]) -> set[str]:
+    """Audio, the types and the plugin classes of a repo's stored labels; classes on other types carry no tier."""
+    if not labels:
         return set()
-    return {AUDIO} | {l["type"] for l in result.labels} | {l["class"] for l in result.labels if l["class"]}
+    return ({AUDIO} | {l["type"] for l in labels}
+            | {l["class"] for l in labels if l["class"] and l["type"] == PLUGIN_TYPE})
 
 
 def labelled_labels(label: Label) -> set[str]:
-    return {AUDIO, *label.types, *label.classes} if label.audio == "y" else set()
+    if label.audio != "y":
+        return set()
+    return {AUDIO, *label.types, *(label.classes if PLUGIN_TYPE in label.types else ())}
 
 
-def score(store: Store, tax: Taxonomy, labels: list[Label]) -> list[Scored]:
-    """Classify every labelled repo with `tax`; repos labelled unsure (?) are left out."""
-    scored = []
+def score(store: Store, tax: Taxonomy, labels: list[Label]) -> tuple[list[Scored], list[str]]:
+    """Score the stored labels of every labelled repo, leaving out repos labelled unsure (?).
+
+    Repos not yet classified with this rules version are returned apart, by URL.
+    """
+    scored, unclassified = [], []
     for label in labels:
         if label.audio == "?":
             continue
         repo = store.select("html_url = ?", (label.html_url,))[0]
-        result = classify(inputs_for(store, repo), tax)
-        scored.append(Scored(html_url=label.html_url, predicted=predicted_labels(result),
+        if repo.rules_version != tax.version:
+            unclassified.append(label.html_url)
+            continue
+        scored.append(Scored(html_url=label.html_url, predicted=predicted_labels(repo.labels),
                              labelled=labelled_labels(label), notes=label.notes))
-    return scored
+    return scored, unclassified
 
 
 def precision(scored: list[Scored], order: list[str]) -> list[Precision]:
@@ -75,4 +84,4 @@ def precision(scored: list[Scored], order: list[str]) -> list[Precision]:
 
 
 def label_order(tax: Taxonomy) -> list[str]:
-    return [AUDIO, *(g.name for g in tax.types), FALLBACK_TYPE, *(g.name for g in tax.classes)]
+    return [AUDIO, *tax.types, *tax.classes]

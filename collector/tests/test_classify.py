@@ -5,9 +5,13 @@
 
 import pytest
 
-from audio_insight.classify import Inputs, classify, classify_store, load_taxonomy, readme_head, split_name
+from audio_insight.classify import (CLASSIFIER_RULE_ID, Inputs, classify, classify_store, gate, labels_of,
+                                    load_taxonomy, passes, readme_head, split_name)
+from audio_insight.llm import request_hash
 from audio_insight.rules import load_rules
 from audio_insight.store import Repo, Store
+
+from conftest import FakeClassifier, verdict
 
 TAX = load_taxonomy(load_rules())
 
@@ -25,22 +29,12 @@ def juce_plugin(description: str, **kw) -> Inputs:
     return inputs(description=description, build={"CMakeLists.txt": JUCE_CMAKE}, **kw)
 
 
-def classes(result) -> set[str]:
-    return {label["class"] for label in result.labels if label["class"]}
+def label(type_: str, class_: str | None = None) -> dict:
+    return {"type": type_, "class": class_, "rule_id": CLASSIFIER_RULE_ID}
 
 
-def types(result) -> set[str]:
-    return {label["type"] for label in result.labels}
-
-
-@pytest.mark.parametrize("description", [
-    "Simple multiband compressor",
-    "Fast feed-forward compressor with sidechain input",
-])
-def test_compressor_plugin(description):
-    result = classify(juce_plugin(description), TAX)
-    assert classes(result) == {"compressor"} and types(result) == {"plugin"}
-    assert result.tier == "basic"
+def test_juce_build_passes_the_gate():
+    assert passes(gate(juce_plugin("Simple multiband compressor"), TAX))
 
 
 @pytest.mark.parametrize("description", [
@@ -49,14 +43,8 @@ def test_compressor_plugin(description):
     "Image compressor app",
 ])
 def test_file_and_image_compressors_are_not_audio(description):
-    result = classify(inputs("someone/compressor", description, readme="# Compressor\nZstd and gzip under the hood."),
-                      TAX)
-    assert result.labels == [] and result.audio_evidence == []
-
-
-def test_zip_compressor_in_an_audio_plugin_is_not_a_compressor_class():
-    result = classify(juce_plugin("Tape echo plugin; presets ship through a zip compressor"), TAX)
-    assert classes(result) == {"delay"}
+    readme = "# Compressor\nZstd and gzip under the hood."
+    assert gate(inputs("someone/compressor", description, readme=readme), TAX) == []
 
 
 @pytest.mark.parametrize("description", [
@@ -64,30 +52,7 @@ def test_zip_compressor_in_an_audio_plugin_is_not_a_compressor_class():
     "Estimates radial distortion coefficients from checkerboard images",
 ])
 def test_lens_distortion_is_not_audio(description):
-    assert classify(inputs("someone/undistort", description, topics=["opencv"]), TAX).labels == []
-
-
-def test_lens_distortion_in_a_gated_repo_is_not_the_distortion_class():
-    result = classify(juce_plugin("Spectral blur plugin, ported from a lens distortion shader"), TAX)
-    assert "distortion" not in classes(result)
-
-
-@pytest.mark.parametrize("full_name, description, eq", [
-    ("someone/Pult-EQ", "Pultec style tube EQ VST3 audio effect plugin", True),
-    ("someone/myEQ", "3-Band Equalizer", True),
-    ("someone/stepper", "Step sequencer with frequency and velocity lanes", False),
-    ("someone/equal-temper", "Equal temperament tuning helper for a synth plugin", False),
-])
-def test_eq_only_as_a_standalone_token(full_name, description, eq):
-    result = classify(juce_plugin(description, full_name=full_name), TAX)
-    assert ("eq" in classes(result)) is eq
-
-
-def test_rust_partial_eq_is_not_the_eq_class():
-    readme = "# Gain\nA gain plugin built with nih-plug. Parameters derive `PartialEq` and `eq(` comparisons."
-    result = classify(inputs("someone/gain", None, readme=readme, build={"Cargo.toml": 'nih_plug = { git = "x" }'}),
-                      TAX)
-    assert "eq" not in classes(result)
+    assert gate(inputs("someone/undistort", description, topics=["opencv"]), TAX) == []
 
 
 @pytest.mark.parametrize("full_name, description, readme, rule", [
@@ -113,14 +78,14 @@ def test_rust_partial_eq_is_not_the_eq_class():
      "x-spam-readme"),
 ])
 def test_cracked_software_spam_is_rejected(full_name, description, readme, rule):
-    result = classify(inputs(full_name, description, readme=readme), TAX)
-    assert result.labels == [] and rule in result.audio_evidence
+    evidence = gate(inputs(full_name, description, readme=readme), TAX)
+    assert not passes(evidence) and rule in evidence
 
 
 @pytest.mark.parametrize("topics", [["vst", "download"], ["vst", "softube-download", "softube-collection"]])
 def test_download_topics_are_spam(topics):
-    result = classify(juce_plugin("Analog console emulation plugin", topics=topics), TAX)
-    assert result.labels == [] and "x-spam-topic" in result.audio_evidence
+    evidence = gate(juce_plugin("Analog console emulation plugin", topics=topics), TAX)
+    assert not passes(evidence) and "x-spam-topic" in evidence
 
 
 @pytest.mark.parametrize("description, topics", [
@@ -129,81 +94,72 @@ def test_download_topics_are_spam(topics):
     ("Code for the JUCE hands-on meet-up in June 2024", []),
 ])
 def test_downloads_and_years_alone_are_not_spam(description, topics):
-    result = classify(juce_plugin(description, topics=topics), TAX)
-    assert result.labels and not any(e.startswith("x-") for e in result.audio_evidence)
+    assert passes(gate(juce_plugin(description, topics=topics), TAX))
 
 
 def test_crack_as_a_sound_is_not_spam():
     readme = "# Spark\nPrimary source: the loud, impulsive crack of the main electrical discharge. Vinyl crackle too."
-    result = classify(juce_plugin("Thermoacoustic synthesizer plugin", readme=readme), TAX)
-    assert classes(result) == {"synth"} and not any(e.startswith("x-") for e in result.audio_evidence)
+    assert passes(gate(juce_plugin("Thermoacoustic synthesizer plugin", readme=readme), TAX))
 
 
 @pytest.mark.parametrize("full_name", ["someone/someone", "some-org/.github"])
 def test_profile_repos_are_rejected(full_name):
-    result = classify(inputs(full_name, "I build JUCE audio plugins", readme="Skills: JUCE, VST3, C++"), TAX)
-    assert result.labels == [] and result.audio_evidence == ["x-profile"]
+    assert gate(inputs(full_name, "I build JUCE audio plugins", readme="Skills: JUCE, VST3, C++"), TAX) == ["x-profile"]
 
 
 def test_text_to_speech_is_not_audio_software():
-    result = classify(inputs("someone/tts", "Unified text-to-speech plugin with three engines"), TAX)
-    assert result.labels == []
+    assert not passes(gate(inputs("someone/tts", "Unified text-to-speech plugin with three engines"), TAX))
 
 
 @pytest.mark.parametrize("full_name", ["someone/final_homework_Lv2", "someone/lv2-final-mission"])
 def test_level_two_coursework_is_not_lv2(full_name):
-    assert classify(inputs(full_name), TAX).labels == []
+    assert gate(inputs(full_name), TAX) == []
 
 
-def test_channel_strip_carries_compressor_and_eq():
-    result = classify(juce_plugin("Console channel strip: equalizer, compressor and gate"), TAX)
-    assert classes(result) == {"compressor", "eq"}
-    assert {label["rule_id"] for label in result.labels} == {"t-plugin-build+c-compressor", "t-plugin-build+c-eq"}
+def test_plugin_takes_the_main_class():
+    labels = labels_of(verdict("plugin", main_class="reverb"))
+    assert labels == [label("plugin", "reverb")]
 
 
-def test_readme_classes_apply_only_when_name_and_description_give_none():
-    readme = "# Inharmonic\nA metallic synthesizer with built-in chorus, delay and reverb."
-    with_description = classify(juce_plugin("A metallic-sound synthesizer", readme=readme), TAX)
-    without = classify(juce_plugin("A piano inharmonicity model", readme=readme), TAX)
-    assert classes(with_description) == {"synth"}
-    assert classes(without) == {"synth", "modulation", "reverb"}
+@pytest.mark.parametrize("main_class", ["none", "other"])
+def test_no_class_or_other_gives_no_class(main_class):
+    assert labels_of(verdict("plugin", main_class=main_class)) == [label("plugin")]
 
 
-def test_most_complex_tier_wins():
-    result = classify(juce_plugin("A tiny DAW with a built-in synthesizer"), TAX)
-    assert "daw" in types(result) and "synth" in classes(result)
-    assert result.tier == "complex"
+def test_class_goes_on_the_plugin_when_there_are_several_types():
+    labels = labels_of(verdict("library", "plugin", main_class="synth"))
+    assert labels == [label("library"), label("plugin", "synth")]
 
 
-def test_daw_mentioned_as_host_is_not_a_daw():
-    result = classify(juce_plugin("Reverb plugin to load in your DAW of choice"), TAX)
-    assert "daw" not in types(result) and classes(result) == {"reverb"}
+def test_class_goes_on_the_library_or_else_the_first_type():
+    assert labels_of(verdict("other-app", "library", main_class="eq")) == [label("other-app"), label("library", "eq")]
+    assert labels_of(verdict("daw", main_class="sequencer")) == [label("daw", "sequencer")]
 
 
-@pytest.mark.parametrize("description, topics, expected", [
-    ("Granular synthesizer plugin with grain clouds", [], {"granular"}),
-    ("Experimental instrument", ["vst3", "granular-synthesis"], {"granular"}),
-    ("Granular delay with pitch-shifted grains", [], {"granular", "delay"}),
-    ("Wavetable synth with a granular engine", [], {"synth", "granular"}),
-    ("A granulator for field recordings", [], {"granular"}),
-    ("Plate reverb with granular control over decay", [], {"reverb"}),
+def test_audio_without_a_type_is_other_app():
+    assert labels_of(verdict(main_class="synth")) == [label("other-app", "synth")]
+
+
+@pytest.mark.parametrize("audio", ["n", "?"])
+def test_not_audio_gives_no_labels(audio):
+    assert labels_of(verdict("plugin", main_class="reverb", audio=audio)) == []
+
+
+@pytest.mark.parametrize("v, tier", [
+    (verdict("plugin", main_class="reverb"), "basic"),
+    (verdict("plugin", main_class="granular"), "medium"),
+    (verdict("daw", "plugin", main_class="synth"), "complex"),
+    (verdict("library", main_class="synth"), None),
+    (verdict("other-app", main_class="synth"), None),
+    (verdict("plugin", main_class="other"), None),
 ])
-def test_granular_is_its_own_class(description, topics, expected):
-    result = classify(juce_plugin(description, topics=topics), TAX)
-    assert classes(result) == expected
-    assert result.tier == ("medium" if "granular" in expected else "basic")
+def test_tier(v, tier):
+    assert classify(juce_plugin("x"), TAX, v).tier == tier
 
 
-def test_library_classes_have_no_tier():
-    result = classify(inputs("someone/synth-dsp", "Wavetable synthesizer library for embedded DSP", topics=["dsp"]),
-                      TAX)
-    assert result.labels == [{"type": "library", "class": "synth", "rule_id": "c-synth"}]
-    assert result.tier is None
-
-
-def test_gated_repo_without_type_or_class_is_other_app():
-    result = classify(inputs("someone/tool", "Batch tool for music producers built with JUCE"), TAX)
-    assert result.labels == [{"type": "other-app", "class": None, "rule_id": "fallback"}]
+def test_verdict_is_ignored_when_the_gate_fails():
+    result = classify(inputs("someone/tts", "Text-to-speech engine"), TAX, verdict("plugin", main_class="reverb"))
+    assert result.labels == [] and result.tier is None
 
 
 def test_readme_head_drops_markup():
@@ -222,13 +178,13 @@ def test_split_name(name, words):
 def test_substantive_needs_thresholds_and_a_closed_window():
     rules = load_rules()
     rules["substantive"] = {"commits_by_90d_min": None, "readme_bytes_min": None}
-    assert classify(juce_plugin("Reverb", commits_by_90d=40), load_taxonomy(rules)).substantive is None
-    assert classify(juce_plugin("Reverb", readme="x" * 600), TAX).substantive is None
+    assert classify(juce_plugin("Reverb", commits_by_90d=40), load_taxonomy(rules), None).substantive is None
+    assert classify(juce_plugin("Reverb", readme="x" * 600), TAX, None).substantive is None
 
 
 @pytest.mark.parametrize("commits, readme_bytes, expected", [(2, 500, True), (1, 5000, False), (40, 499, False)])
 def test_substantive_thresholds(commits, readme_bytes, expected):
-    result = classify(juce_plugin("Reverb", commits_by_90d=commits, readme="x" * readme_bytes), TAX)
+    result = classify(juce_plugin("Reverb", commits_by_90d=commits, readme="x" * readme_bytes), TAX, None)
     assert result.substantive is expected
 
 
@@ -238,14 +194,14 @@ def test_template_copy_is_never_substantive():
     tax = load_taxonomy(rules)
     own = juce_plugin("Reverb", commits_by_90d=5, commit_count=5)
     copied = juce_plugin("Reverb", commits_by_90d=1, commit_count=1, template_source="someone/juce-template")
-    assert classify(own, tax).substantive is True
-    assert classify(copied, tax).substantive is False
+    assert classify(own, tax, None).substantive is True
+    assert classify(copied, tax, None).substantive is False
 
 
 def test_duplicate_rule_ids_are_refused():
     rules = load_rules()
-    rules["classes"]["looper"]["include"][0]["id"] = "c-sequencer"
-    with pytest.raises(ValueError, match="c-sequencer"):
+    rules["gate"]["include"][1]["id"] = rules["gate"]["include"][0]["id"]
+    with pytest.raises(ValueError, match="duplicate rule ids"):
         load_taxonomy(rules)
 
 
@@ -256,7 +212,7 @@ def test_inputs_hash_follows_classifier_inputs():
 
 
 def _stored(store: Store, n: int, description: str) -> Repo:
-    repo = Repo(id=f"R_{n}", full_name=f"someone/plugin{n}", html_url="https://github.com/someone/plugin",
+    repo = Repo(id=f"R_{n}", full_name=f"someone/plugin{n}", html_url=f"https://github.com/someone/plugin{n}",
                 created_at="2025-06-01T00:00:00Z", first_seen_at="2025-06-02T00:00:00Z", description=description,
                 build_files=["CMakeLists.txt"], readme_path="README.md", blobs_at="2025-06-03T00:00:00Z")
     store.put(repo)
@@ -265,27 +221,97 @@ def _stored(store: Store, n: int, description: str) -> Repo:
     return repo
 
 
-def test_classify_store_skips_unchanged_and_redoes_on_new_inputs_or_rules():
+ANSWERS = {"Spring reverb": verdict("plugin", main_class="reverb"), "Tape delay": verdict("plugin", main_class="delay"),
+           "Speech engine": verdict(audio="n")}
+
+
+def test_classify_store_sends_gated_repos_and_saves_verdicts():
+    store = Store(":memory:")
+    _stored(store, 1, "Spring reverb")
+    _stored(store, 2, "Speech engine")
+    plain = Repo(id="R_3", full_name="someone/ledger", html_url="https://github.com/someone/ledger",
+                 created_at="2025-06-01T00:00:00Z", first_seen_at="2025-06-02T00:00:00Z", description="Ledger",
+                 blobs_at="2025-06-03T00:00:00Z")
+    store.put(plain)
+    run = FakeClassifier(ANSWERS)
+    tally = classify_store(store, TAX, run)
+    assert sorted(run.sent) == ["R_1", "R_2"]
+    assert (tally.classified, tally.sent, tally.waiting, tally.input_tokens) == (3, 2, 0, 200)
+    reverb, speech, ledger = (store.get(f"R_{n}") for n in (1, 2, 3))
+    assert reverb.labels == [label("plugin", "reverb")] and reverb.tier == "basic"
+    assert reverb.llm_model == TAX.classifier.model and reverb.llm_verdict["main_class"] == "reverb"
+    assert speech.labels == [] and speech.audio_evidence and speech.llm_verdict["audio"] == "n"
+    assert ledger.labels == [] and ledger.llm_hash is None and ledger.rules_version == TAX.version
+
+
+def test_classify_store_skips_unchanged_and_resends_on_new_inputs():
     store = Store(":memory:")
     _stored(store, 1, "Spring reverb")
     _stored(store, 2, "Tape delay")
-    assert classify_store(store, TAX) == (2, 0)
-    assert store.get("R_1").labels[0]["class"] == "reverb" and store.get("R_1").rules_version == TAX.version
-    assert classify_store(store, TAX) == (0, 2)
+    classify_store(store, TAX, FakeClassifier(ANSWERS))
+    run = FakeClassifier(ANSWERS)
+    assert classify_store(store, TAX, run).unchanged == 2 and run.sent == []
 
     store.put_blob("R_1", "README.md", 20, "# Plugin\nNow longer")
-    assert classify_store(store, TAX) == (1, 1)
+    tally = classify_store(store, TAX, run)
+    assert run.sent == ["R_1"] and (tally.classified, tally.unchanged) == (1, 1)
 
+
+def test_new_rules_version_keeps_verdicts_whose_request_is_unchanged():
+    store = Store(":memory:")
+    _stored(store, 1, "Spring reverb")
+    classify_store(store, TAX, FakeClassifier(ANSWERS))
     rules = load_rules()
     rules["version"] = TAX.version + 1
-    assert classify_store(store, load_taxonomy(rules)) == (2, 0)
+    run = FakeClassifier(ANSWERS)
+    assert classify_store(store, load_taxonomy(rules), run).classified == 1
+    assert run.sent == [] and store.get("R_1").rules_version == TAX.version + 1
+
+    rules["classifier"]["system"] += " Be brief."
+    classify_store(store, load_taxonomy(rules), run)
+    assert run.sent == ["R_1"]
+
+
+def test_without_a_runner_gated_repos_wait():
+    store = Store(":memory:")
+    _stored(store, 1, "Spring reverb")
+    tally = classify_store(store, TAX, None)
+    assert (tally.classified, tally.waiting) == (0, 1)
+    assert store.get("R_1").rules_version is None
+
+
+def test_limit_caps_requests_and_the_rest_wait():
+    store = Store(":memory:")
+    for n in range(3):
+        _stored(store, n, "Spring reverb")
+    run = FakeClassifier(ANSWERS)
+    tally = classify_store(store, TAX, run, limit=2)
+    assert len(run.sent) == 2 and tally.waiting == 1
+
+
+def test_a_failed_request_is_reported_and_waits_for_the_next_run():
+    store = Store(":memory:")
+    _stored(store, 1, "Spring reverb")
+    _stored(store, 2, "Unknown thing")
+    tally = classify_store(store, TAX, FakeClassifier(ANSWERS))
+    assert tally.failed == ["R_2: no answer"] and store.get("R_2").rules_version is None
+    run = FakeClassifier(ANSWERS)
+    classify_store(store, TAX, run)
+    assert run.sent == ["R_2"]
+
+
+def test_request_hash_follows_the_request():
+    params = TAX.classifier.request(juce_plugin("Reverb"))
+    assert request_hash(params) == request_hash(TAX.classifier.request(juce_plugin("Reverb")))
+    assert request_hash(params) != request_hash({**params, "model": "another-model"})
+    assert request_hash(params) != request_hash(TAX.classifier.request(juce_plugin("Delay")))
 
 
 def test_classify_store_waits_for_files():
     store = Store(":memory:")
     _stored(store, 1, "Spring reverb")
     store.update("R_1", blobs_at=None)
-    assert classify_store(store, TAX) == (0, 0)
+    assert classify_store(store, TAX, FakeClassifier(ANSWERS)).classified == 0
     assert store.get("R_1").labels == []
 
 
@@ -293,4 +319,4 @@ def test_classify_store_waits_for_readme_text_after_a_rebuild():
     store = Store(":memory:")
     _stored(store, 1, "Spring reverb")
     store.db.execute("DELETE FROM blobs")
-    assert classify_store(store, TAX) == (0, 0)
+    assert classify_store(store, TAX, FakeClassifier(ANSWERS)).classified == 0

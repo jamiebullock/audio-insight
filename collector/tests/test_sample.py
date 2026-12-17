@@ -9,12 +9,18 @@ from collections import Counter
 
 from audio_insight.classify import classify_store, load_taxonomy
 from audio_insight.rules import load_rules
-from audio_insight.sample import (LABEL_COLUMNS, NEAR_MISSES, RANDOM_GATED, STRATUM_SIZE, draw_sample, read_urls,
-                                  split_evenly, strata, write_sample)
+from audio_insight.sample import (LABEL_COLUMNS, NEAR_MISSES, RANDOM_GATED, STRATUM_SIZE, draw_sample, gate_result,
+                                  read_urls, split_evenly, strata, write_sample)
 from audio_insight.store import Repo, Store
+
+from conftest import FakeClassifier, verdict
 
 TAX = load_taxonomy(load_rules())
 JUCE_CMAKE = "juce_add_plugin(Plugin FORMATS VST3)"
+ANSWERS = {"Spring reverb": verdict("plugin", main_class="reverb"),
+           "Tape delay plugin": verdict("plugin", main_class="delay"),
+           "Polyphonic synthesizer": verdict("plugin", main_class="synth"), "A tiny DAW": verdict("daw"),
+           "Speech engine plugin": verdict(audio="n")}
 
 
 def put(store: Store, n: int, description: str, build: bool = True, year: int = 2025) -> None:
@@ -38,7 +44,9 @@ def populated() -> Store:
         put(store, n := n + 1, "Music streaming bot for chat servers", build=False)
     for _ in range(20):
         put(store, n := n + 1, "Expense tracker", build=False)
-    classify_store(store, TAX)
+    for _ in range(10):
+        put(store, n := n + 1, "Speech engine plugin")
+    classify_store(store, TAX, FakeClassifier(ANSWERS))
     return store
 
 
@@ -58,7 +66,7 @@ def test_random_part_is_spread_evenly_over_creation_years():
     for year, count in [(2019, 5), (2020, 200), (2021, 200)]:
         for _ in range(count):
             put(store, n := n + 1, "Spring reverb", year=year)
-    classify_store(store, TAX)
+    classify_store(store, TAX, FakeClassifier(ANSWERS))
     drawn = draw_sample(store, TAX, seed=3)
     years = Counter(d.repo.created_at[:4] for d in drawn if d.drawn_as == "random")
     assert years["2019"] == 5 and sorted([years["2020"], years["2021"]]) == [47, 48]
@@ -101,3 +109,10 @@ def test_label_sheet_carries_no_predictions(tmp_path):
     assert {row["html_url"] for row in rows} == set(predicted)
     assert Counter(row["gate"] for row in predicted.values()) == {"pass": len(drawn) - NEAR_MISSES,
                                                                    "fail": NEAR_MISSES}
+
+
+def test_repos_the_classifier_calls_not_audio_are_neither_drawn_nor_near_misses():
+    store = populated()
+    speech = [r for r in store.select() if r.description == "Speech engine plugin"]
+    assert {gate_result(r) for r in speech} == {"not-audio"}
+    assert not {d.repo.id for d in draw_sample(store, TAX, seed=1)} & {r.id for r in speech}
