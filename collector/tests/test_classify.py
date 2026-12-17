@@ -77,6 +77,12 @@ def test_lens_distortion_is_not_audio(description):
     ("someone/Pro-Tools-2026-Studio", None,
      "# Pro-Tools-2026-Studio\nA DAW toolkit.\n## Download\n1. **[DOWNLOAD — Click Here](https://example.com)**",
      "x-spam-readme"),
+    ("Merging-Pyramix/Pyramix-DAW", "Merging Pyramix brings multitrack recording, editing, mixing, and mastering",
+     "# Pyramix\n[![GET Pyramix](https://img.shields.io/badge/GET-Pyramix-B45309?style=for-the-badge)]"
+     "(https://merging-pyramix.github.io/Pyramix-DAW/)", "x-spam-get-badge"),
+    ("genniv89/sparkitraw-audio-plugin", "SparkitRaw Audio Plugin: Chord-Hold Tempo-Synced Arp Studio Tool",
+     "# SparkitRaw\n### PowerShell Setup Button\n[![](files/button.png)](https://genniv89.github.io/)",
+     "x-spam-setup-button"),
 ])
 def test_cracked_software_spam_is_rejected(full_name, description, readme, rule):
     evidence = gate(inputs(full_name, description, readme=readme), TAX)

@@ -1,4 +1,4 @@
-version: 6
+version: 7
 
 # Discovery seeds. Ids are recorded per repo in discovered_by, so never reuse an id for a different query.
 seeds:
@@ -60,6 +60,13 @@ reject:
   - id: x-spam-readme
     fields: [readme_head]
     pattern: '\b(keygen|serial (key|number)|license key|activation (key|code)|pre-?activated|cracked|crack version|free download|descargar gratis|unlock (the )?full (version|potential)|without spending|download\W+click here)\b'
+  - id: x-spam-get-badge
+    fields: [readme]
+    pattern: 'img\.shields\.io/badge/GET-'
+    case: true
+  - id: x-spam-setup-button
+    fields: [readme_head]
+    pattern: '\bpowershell setup\b|\bsetup button\b'
   - id: x-profile
     fields: [full_name]
     pattern: '^([^/]+)/(\1|\.github)$'
@@ -152,32 +159,32 @@ classifier:
       Decide:
 
       audio: "y" if the repository's main job is making, processing or analysing audio or MIDI for music or sound: plugins, DAWs, editors, hosts, synths, DSP libraries, music-making apps. Tutorials, templates and coursework count when they build working audio software.
-      "n" for: speech, text-to-speech and speech recognition; media players and streaming clients; downloaders; bots; MCP servers and other tools that only drive a DAW; project-file parsers and converters; repositories with no working tool; spam; anything not about audio.
-      "?" only when you cannot tell, e.g. an empty repository.
+      "n" for: speech, text-to-speech and speech recognition; media players and streaming clients; downloaders; bots; MCP servers and other tools that only drive a DAW; project-file parsers and converters; repositories with no working tool; spam; anything not about audio. An empty or near-empty repository (a one-line README, an unmodified template) is "n" even when its name or description claims audio software, and so is a fake download page for someone else's commercial software.
+      "?" only when you cannot tell from what you are given.
 
       types (only when audio is "y"; every type the repository really is, usually one):
-      - plugin: loaded by a host: VST/VST3, AU, LV2, CLAP, LADSPA/DSSI, JSFX, VCV Rack modules, Max for Live devices, MPC and Akai Force plugins. A plugin that also builds standalone is still a plugin. Firmware that runs on hardware is not a plugin, even when a matching plugin exists as a test harness.
+      - plugin: loaded by a host: VST/VST3, AU, LV2, CLAP, LADSPA/DSSI, JSFX, VCV Rack modules, Max for Live devices, MPC and Akai Force plugins. A plugin that also builds standalone is still a plugin, and a plugin that hosts other plugins is still only a plugin. Firmware that runs on hardware is not a plugin, even when a matching plugin exists as a test harness.
       - daw: multitrack recording, arranging and mixing application.
       - audio-editor: waveform or sample editing application.
       - plugin-host: application whose main job is loading and running plugins.
       - library: code for other developers: DSP library, SDK, bindings, framework. Not finished instruments or effects.
-      - other-app: audio software that is none of the above: standalone synth app, tuner app, web audio toy, firmware for hardware modules, pedals and synths. Never add other-app to a plugin for its standalone build: a plugin with a standalone build is only a plugin.
+      - other-app: audio software that is none of the above: synth app that is not a plugin, tuner app, web audio toy, firmware for hardware modules, pedals and synths. Never add other-app to a plugin for its standalone build, a standalone target or a desktop version of the same product: a plugin with a standalone build is only a plugin. Add other-app to a plugin only when the repository also ships a separate application that does something different.
 
-      main_class: the one class that best describes what the product is, judged by what the README presents as the product. Secondary features (built-in filters, modulation, meters, saturation, an effects section) do not change it. A plugin always gets one: "other" when none fits. Use "none" for a DAW, editor, host, library or app unless its main product is one of the classes (a standalone synth app is synth; a DSP library is "none" unless it is built around one effect or instrument).
+      main_class: the one class that best describes what the product is, judged by what the README presents as the product. Secondary features (built-in filters, modulation, meters, saturation, an effects section) do not change it. A plugin always gets one: "other" when none fits, and "other" when nothing you are given says what the plugin does; never guess a class from the name alone. Use "none" for a DAW, editor, host, library or app unless its main product is one of the classes (a standalone synth app is synth; a DSP library is "none" unless it is built around one effect or instrument).
 
       Classes:
-      - compressor: compressor, limiter, multiband, sidechain or ducking, expander, noise gate, de-esser, transient shaper, maximiser.
+      - compressor: compressor, limiter, multiband, sidechain or ducking (including tempo-synced LFO volume shapers), expander, noise gate, de-esser, transient shaper, maximiser.
       - eq: equaliser; filters (low-pass, high-pass, band-pass, notch, ladder).
       - distortion: saturation, overdrive, fuzz, bitcrusher, waveshaper, clipper, tape or tube colour, amp sims and preamps.
       - reverb: any reverb, including convolution and shimmer.
       - delay: delay or echo of any kind.
       - modulation: chorus, flanger, phaser, tremolo, vibrato, rotary, ring modulation, auto-pan, frequency shifter.
-      - synth: synthesizer of any kind, including drum machines; a granular synth is granular.
-      - sampler: sampler, sample player, rompler, SoundFont or SFZ player, slicer.
+      - synth: synthesizer of any kind, including drum machines that synthesise their sounds; a granular synth is granular. An instrument that plays recorded samples, such as a sample-based drum machine, is sampler.
+      - sampler: sampler, sample player, rompler, SoundFont or SFZ player, sampled instruments (pianos, orchestral libraries), slicer, loop player.
       - pitch-time: pitch shift, time stretch, pitch correction, harmoniser, formant shift, octaver.
       - utility: meters, loudness, analysers, scopes, spectrograms, tuners, metronomes, stereo width, panners.
-      - sequencer: step sequencer, arpeggiator, groovebox, Euclidean rhythms.
-      - looper: looper or loop station.
+      - sequencer: step sequencer, arpeggiator, groovebox, Euclidean rhythms, MIDI pattern, chord and melody generators.
+      - looper: records and overdubs live loops: looper or loop station. Loop and slice players are sampler; beat repeat, stutter and buffer-glitch effects are other.
       - granular: granular synthesis or processing: granular synths, granulators, granular delays and freezes.
       - other: a plugin that none of the classes above fit.
 

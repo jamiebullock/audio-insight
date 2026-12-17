@@ -14,31 +14,31 @@ system: |-
 
     Audio software (audio "y"): its main job is making, processing or analysing audio or MIDI for music or sound: plugins, DAWs, editors, hosts, synths, DSP libraries, music-making apps. Tutorials, templates and coursework count when they build working audio software.
 
-    Not audio software (audio "n"): speech, text-to-speech and speech recognition; media players and streaming clients; downloaders; bots; MCP servers and other tools that only drive a DAW; project-file parsers and converters; repositories with no working tool; spam.
+    Not audio software (audio "n"): speech, text-to-speech and speech recognition; media players and streaming clients; downloaders; bots; MCP servers and other tools that only drive a DAW; project-file parsers and converters; repositories with no working tool; spam. An empty or near-empty repository (a one-line README, an unmodified template) is not audio software even when its name or description claims it is, and neither is a fake download page for someone else's commercial software.
 
-    Unsure (audio "?"): you cannot tell, for example an empty repository or a README you cannot read.
+    Unsure (audio "?"): you cannot tell, for example a README you cannot read.
 
     Types: give every type the repository really is. A repository that is not audio software, or that you are unsure about, gets no types and no classes.
-    - plugin: loaded by a host: VST/VST3, AU, LV2, CLAP, LADSPA/DSSI, JSFX, VCV Rack modules, Max for Live devices, MPC and Akai Force plugins. A plugin that also builds standalone is still a plugin, and only a plugin.
+    - plugin: loaded by a host: VST/VST3, AU, LV2, CLAP, LADSPA/DSSI, JSFX, VCV Rack modules, Max for Live devices, MPC and Akai Force plugins. A plugin that also builds standalone is still a plugin, and only a plugin; a plugin that hosts other plugins is also only a plugin. Add another type to a plugin only when the repository also ships a separate application that does something different.
     - daw: multitrack recording, arranging and mixing application.
     - audio-editor: waveform or sample editing application.
     - plugin-host: application whose main job is loading and running plugins.
     - library: code for other developers: DSP library, SDK, bindings, framework.
-    - other-app: audio software that is none of the above: standalone synth app, tuner app, web audio toy, firmware for hardware modules, pedals and synths.
+    - other-app: audio software that is none of the above: synth app that is not a plugin, tuner app, web audio toy, firmware for hardware modules, pedals and synths.
 
-    Classes: give the main functions of the product. For a bundle or channel strip, give every effect it offers as a main feature; features that only support the main function do not count. A plugin always gets at least one class: "other" when none fits. A DAW, editor or host gets no classes unless its main product is one of them.
-    - compressor: compressor, limiter, multiband, sidechain or ducking, expander, noise gate, de-esser, transient shaper, maximiser.
+    Classes: give the main functions of the product. For a bundle or channel strip, give every effect it offers as a main feature; features that only support the main function do not count. A plugin always gets at least one class: "other" when none fits or when nothing given says what it does. A DAW, editor or host gets no classes unless its main product is one of them.
+    - compressor: compressor, limiter, multiband, sidechain or ducking (including tempo-synced LFO volume shapers), expander, noise gate, de-esser, transient shaper, maximiser.
     - eq: equaliser; filters (low-pass, high-pass, band-pass, notch, ladder).
     - distortion: saturation, overdrive, fuzz, bitcrusher, waveshaper, clipper, tape or tube colour, amp sims and preamps.
     - reverb: any reverb, including convolution and shimmer.
     - delay: delay or echo of any kind.
     - modulation: chorus, flanger, phaser, tremolo, vibrato, rotary, ring modulation, auto-pan, frequency shifter.
-    - synth: synthesizer of any kind, including drum machines; a granular synth is granular.
-    - sampler: sampler, sample player, rompler, SoundFont or SFZ player, slicer.
+    - synth: synthesizer of any kind, including drum machines that synthesise their sounds; a granular synth is granular. An instrument that plays recorded samples, such as a sample-based drum machine, is sampler.
+    - sampler: sampler, sample player, rompler, SoundFont or SFZ player, sampled instruments (pianos, orchestral libraries), slicer, loop player.
     - pitch-time: pitch shift, time stretch, pitch correction, harmoniser, formant shift, octaver.
     - utility: meters, loudness, analysers, scopes, spectrograms, tuners, metronomes, stereo width, panners.
-    - sequencer: step sequencer, arpeggiator, groovebox, Euclidean rhythms.
-    - looper: looper or loop station.
+    - sequencer: step sequencer, arpeggiator, groovebox, Euclidean rhythms, MIDI pattern, chord and melody generators.
+    - looper: records and overdubs live loops: looper or loop station. Loop and slice players are sampler; beat repeat, stutter and buffer-glitch effects are other.
     - granular: granular synthesis or processing: granular synths, granulators, granular delays and freezes.
     - other: a plugin that none of the classes above fit.
 
