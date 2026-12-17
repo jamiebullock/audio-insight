@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from pydantic import BaseModel
 
-from .llm import NO_CLASS, Outcome, Verdict, request_hash
+from .llm import NO_CLASS, Outcome, Verdict, combine, request_hash
 from .store import Repo, Store
 
 README_HEAD_CHARS = 800
@@ -32,7 +32,7 @@ _MARKUP = re.compile(r"[#*_>|`=]+")
 _SPACE = re.compile(r"\s+")
 _CAMEL = re.compile(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 
-Runner = Callable[[dict[str, dict]], Iterator[Outcome]]
+Runner = Callable[[list[tuple[str, dict]]], Iterator[Outcome]]
 
 
 class Inputs(BaseModel):
@@ -87,6 +87,7 @@ class Group:
 @dataclass(frozen=True)
 class Classifier:
     model: str
+    runs: int
     max_tokens: int
     readme_chars: int
     build_chars: int
@@ -269,15 +270,17 @@ class _Pending:
     digest: str
     params: dict
     key: str
+    runs: list[Verdict]
 
 
 def classify_store(store: Store, tax: Taxonomy, run: Runner | None, limit: int | None = None) -> Tally:
     """Classify repos whose files are fetched, skipping those already done with the same rules and inputs.
 
-    A repo that passes the gate keeps the classifier's verdict while its request is unchanged, so a new rules version
-    sends only the requests that differ. Without `run`, repos that need a new verdict wait. Each verdict is saved as
-    it arrives, so a stopped run loses none. A database rebuilt from an export has no README text; those repos wait
-    until their files are fetched again.
+    A repo that passes the gate is sent to the classifier `runs` times and labelled from the majority answer. Its
+    answers are kept while its request is unchanged, so a new rules version sends only the requests that differ, and
+    a repo with fewer answers than `runs` is sent only the missing ones. Without `run`, repos that need answers wait.
+    Each answer is saved as it arrives, so a stopped run loses none. A database rebuilt from an export has no README
+    text; those repos wait until their files are fetched again.
     """
     tally = Tally()
     pending: dict[str, _Pending] = {}
@@ -289,19 +292,21 @@ def classify_store(store: Store, tax: Taxonomy, run: Runner | None, limit: int |
             digest = inputs.digest()
             params = tax.classifier.request(inputs) if passes(gate(inputs, tax)) else None
             key = request_hash(params) if params else None
-            if repo.rules_version == tax.version and repo.inputs_hash == digest and repo.llm_hash == key:
+            runs = [Verdict(**v) for v in repo.llm_runs or []] if key and repo.llm_hash == key else []
+            complete = params is None or len(runs) >= tax.classifier.runs
+            if repo.rules_version == tax.version and repo.inputs_hash == digest and repo.llm_hash == key and complete:
                 tally.unchanged += 1
-            elif params is None or (repo.llm_hash == key and repo.llm_verdict is not None):
-                verdict = Verdict(**repo.llm_verdict) if params else None
-                _save(store, tax, repo.id, inputs, digest, verdict, key)
+            elif complete:
+                _save(store, tax, repo.id, inputs, digest, runs[:tax.classifier.runs], key)
                 tally.classified += 1
             else:
-                pending[repo.id] = _Pending(inputs, digest, params, key)
+                pending[repo.id] = _Pending(inputs, digest, params, key, runs)
     to_send = dict(list(pending.items())[:limit])
     tally.waiting = len(pending) - (len(to_send) if run else 0)
     if not run or not to_send:
         return tally
-    for outcome in run({repo_id: p.params for repo_id, p in to_send.items()}):
+    requests = [(repo_id, p.params) for repo_id, p in to_send.items() for _ in range(tax.classifier.runs - len(p.runs))]
+    for outcome in run(requests):
         tally.sent += 1
         tally.input_tokens += outcome.input_tokens
         tally.output_tokens += outcome.output_tokens
@@ -309,14 +314,18 @@ def classify_store(store: Store, tax: Taxonomy, run: Runner | None, limit: int |
             tally.failed.append(f"{outcome.repo_id}: {outcome.error or outcome.stop_reason}")
             continue
         p = to_send[outcome.repo_id]
-        _save(store, tax, outcome.repo_id, p.inputs, p.digest, outcome.verdict, p.key)
-        tally.classified += 1
+        p.runs.append(outcome.verdict)
+        _save(store, tax, outcome.repo_id, p.inputs, p.digest, p.runs, p.key)
+        if len(p.runs) == tax.classifier.runs:
+            tally.classified += 1
     return tally
 
 
-def _save(store: Store, tax: Taxonomy, repo_id: str, inputs: Inputs, digest: str, verdict: Verdict | None,
+def _save(store: Store, tax: Taxonomy, repo_id: str, inputs: Inputs, digest: str, runs: list[Verdict],
           key: str | None) -> None:
+    verdict = combine(runs) if runs else None
     result = classify(inputs, tax, verdict)
     store.update(repo_id, **result.model_dump(), rules_version=tax.version, inputs_hash=digest, llm_hash=key,
-                 llm_model=tax.classifier.model if verdict else None,
-                 llm_verdict=verdict.model_dump() if verdict else None)
+                 llm_model=tax.classifier.model if runs else None,
+                 llm_verdict=verdict.model_dump() if verdict else None,
+                 llm_runs=[r.model_dump() for r in runs] if runs else None)

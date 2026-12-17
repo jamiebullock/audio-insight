@@ -83,16 +83,22 @@ def verdict(*types: str, main_class: str = "none", audio: str = "y") -> Verdict:
 
 
 class FakeClassifier:
-    """Answers each request by the repo description in its message; a description it has no answer for fails."""
+    """Answers each request by the repo description in its message; a description it has no answer for fails.
 
-    def __init__(self, answers: dict[str, Verdict]):
-        self.answers = answers
+    A list of answers is given out in turn, one per request for that description.
+    """
+
+    def __init__(self, answers: dict[str, Verdict | list[Verdict]]):
+        self.answers = {d: a if isinstance(a, list) else [a] for d, a in answers.items()}
+        self.asked: dict[str, int] = {}
         self.sent: list[str] = []
 
-    def __call__(self, requests: dict[str, dict]):
-        for repo_id, params in requests.items():
+    def __call__(self, requests: list[tuple[str, dict]]):
+        for repo_id, params in requests:
             self.sent.append(repo_id)
             description = re.search(r"^description: (.*)$", params["messages"][0]["content"], re.MULTILINE).group(1)
-            answer = self.answers.get(description)
+            turn = self.asked[description] = self.asked.get(description, -1) + 1
+            options = self.answers.get(description)
+            answer = options[turn % len(options)] if options else None
             yield Outcome(repo_id=repo_id, verdict=answer, stop_reason="end_turn",
                           error=None if answer else "no answer", input_tokens=100, output_tokens=10)

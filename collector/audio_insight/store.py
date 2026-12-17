@@ -15,7 +15,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 class Repo(BaseModel):
@@ -60,6 +60,7 @@ class Repo(BaseModel):
     llm_model: str | None = None
     llm_hash: str | None = None
     llm_verdict: dict | None = None
+    llm_runs: list[dict] | None = None
     first_seen_at: str
     last_checked_at: str | None = None
     gone_at: str | None = None
@@ -155,8 +156,10 @@ class Store:
         found = self.db.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
         if found is None:
             self.db.execute("INSERT INTO meta VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),))
-        elif int(found[0]) == 1:
+        elif int(found[0]) in (1, 2):
             self._add_missing_columns()
+            self.db.execute("UPDATE repos SET llm_runs = json_array(json(llm_verdict)) "
+                            "WHERE llm_verdict IS NOT NULL AND llm_runs IS NULL")
             self.db.execute("UPDATE meta SET value = ? WHERE key = 'schema_version'", (str(SCHEMA_VERSION),))
         elif int(found[0]) != SCHEMA_VERSION:
             raise RuntimeError(f"database schema {found[0]} does not match collector schema {SCHEMA_VERSION}")

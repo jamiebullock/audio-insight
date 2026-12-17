@@ -1,4 +1,4 @@
-version: 5
+version: 6
 
 # Discovery seeds. Ids are recorded per repo in discovered_by, so never reuse an id for a different query.
 seeds:
@@ -134,12 +134,15 @@ gate:
       pattern: '\b(audio|sound|music|musical|synth\w*|guitar|bass|drums?|midi|instruments?|vocals?|mixing|mastering)\b[^.!?\n]{0,60}\b(plug-?ins?|dsp|signal processing|effects? (plug-?ins?|processors?|units?|pedals?|racks?)|fx|oscillators?|audio engine)\b|\b(plug-?ins?|dsp|signal processing|fx|oscillators?)\b[^.!?\n]{0,60}\b(audio|sound|music|musical|synth\w*|guitar|bass|drums?|midi|instruments?|vocals?|mixing|mastering)\b|\baudio (effects?|processing|processors?|filters?)\b'
 
 # Every repo that passes the gate is classified by the model below, which decides whether it is audio software,
-# its types and its main class. Changing the model or the prompt changes what is counted: bump the version.
+# its types and its main class. The same request is sent `runs` times and the repo is labelled from the majority
+# answer, because repeated requests do not always get the same answer. Changing the model, the prompt or the number of
+# runs changes what is counted: bump the version.
 types: [plugin, daw, audio-editor, plugin-host, library, other-app]
 classes: [compressor, eq, distortion, reverb, delay, modulation, synth, sampler, pitch-time, utility, sequencer, looper,
           granular]
 classifier:
   model: claude-haiku-5-5
+  runs: 3
   max_tokens: 16000
   readme_chars: 6000
   build_chars: 1500

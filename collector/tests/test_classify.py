@@ -5,8 +5,8 @@
 
 import pytest
 
-from audio_insight.classify import (CLASSIFIER_RULE_ID, Inputs, classify, classify_store, gate, labels_of,
-                                    load_taxonomy, passes, readme_head, split_name)
+from audio_insight.classify import (CLASSIFIER_RULE_ID, Inputs, classify, classify_store, gate, inputs_for,
+                                    labels_of, load_taxonomy, passes, readme_head, split_name)
 from audio_insight.llm import request_hash
 from audio_insight.rules import load_rules
 from audio_insight.store import Repo, Store
@@ -14,6 +14,7 @@ from audio_insight.store import Repo, Store
 from conftest import FakeClassifier, verdict
 
 TAX = load_taxonomy(load_rules())
+RUNS = TAX.classifier.runs
 
 JUCE_CMAKE = "juce_add_plugin(Plugin FORMATS VST3 AU Standalone)\ntarget_link_libraries(Plugin juce::juce_audio_utils)"
 
@@ -235,11 +236,12 @@ def test_classify_store_sends_gated_repos_and_saves_verdicts():
     store.put(plain)
     run = FakeClassifier(ANSWERS)
     tally = classify_store(store, TAX, run)
-    assert sorted(run.sent) == ["R_1", "R_2"]
-    assert (tally.classified, tally.sent, tally.waiting, tally.input_tokens) == (3, 2, 0, 200)
+    assert sorted(run.sent) == ["R_1"] * RUNS + ["R_2"] * RUNS
+    assert (tally.classified, tally.sent, tally.waiting, tally.input_tokens) == (3, 2 * RUNS, 0, 200 * RUNS)
     reverb, speech, ledger = (store.get(f"R_{n}") for n in (1, 2, 3))
     assert reverb.labels == [label("plugin", "reverb")] and reverb.tier == "basic"
     assert reverb.llm_model == TAX.classifier.model and reverb.llm_verdict["main_class"] == "reverb"
+    assert len(reverb.llm_runs) == RUNS
     assert speech.labels == [] and speech.audio_evidence and speech.llm_verdict["audio"] == "n"
     assert ledger.labels == [] and ledger.llm_hash is None and ledger.rules_version == TAX.version
 
@@ -254,7 +256,7 @@ def test_classify_store_skips_unchanged_and_resends_on_new_inputs():
 
     store.put_blob("R_1", "README.md", 20, "# Plugin\nNow longer")
     tally = classify_store(store, TAX, run)
-    assert run.sent == ["R_1"] and (tally.classified, tally.unchanged) == (1, 1)
+    assert run.sent == ["R_1"] * RUNS and (tally.classified, tally.unchanged) == (1, 1)
 
 
 def test_new_rules_version_keeps_verdicts_whose_request_is_unchanged():
@@ -269,7 +271,7 @@ def test_new_rules_version_keeps_verdicts_whose_request_is_unchanged():
 
     rules["classifier"]["system"] += " Be brief."
     classify_store(store, load_taxonomy(rules), run)
-    assert run.sent == ["R_1"]
+    assert run.sent == ["R_1"] * RUNS
 
 
 def test_without_a_runner_gated_repos_wait():
@@ -286,7 +288,7 @@ def test_limit_caps_requests_and_the_rest_wait():
         _stored(store, n, "Spring reverb")
     run = FakeClassifier(ANSWERS)
     tally = classify_store(store, TAX, run, limit=2)
-    assert len(run.sent) == 2 and tally.waiting == 1
+    assert sorted(set(run.sent)) == ["R_0", "R_1"] and tally.waiting == 1
 
 
 def test_a_failed_request_is_reported_and_waits_for_the_next_run():
@@ -294,10 +296,44 @@ def test_a_failed_request_is_reported_and_waits_for_the_next_run():
     _stored(store, 1, "Spring reverb")
     _stored(store, 2, "Unknown thing")
     tally = classify_store(store, TAX, FakeClassifier(ANSWERS))
-    assert tally.failed == ["R_2: no answer"] and store.get("R_2").rules_version is None
+    assert tally.failed == ["R_2: no answer"] * RUNS and store.get("R_2").rules_version is None
     run = FakeClassifier(ANSWERS)
     classify_store(store, TAX, run)
-    assert run.sent == ["R_2"]
+    assert run.sent == ["R_2"] * RUNS
+
+
+def test_majority_answer_labels_the_repo():
+    store = Store(":memory:")
+    _stored(store, 1, "Spring reverb")
+    answers = {"Spring reverb": [verdict("plugin", main_class="reverb"), verdict("plugin", "other-app",
+                                                                                  main_class="delay"),
+                                 verdict("plugin", main_class="reverb")]}
+    classify_store(store, TAX, FakeClassifier(answers))
+    repo = store.get("R_1")
+    assert repo.labels == [label("plugin", "reverb")]
+    assert [r["main_class"] for r in repo.llm_runs] == ["reverb", "delay", "reverb"]
+
+
+def test_only_missing_runs_are_sent():
+    store = Store(":memory:")
+    _stored(store, 1, "Spring reverb")
+    store.update("R_1", llm_hash=request_hash(TAX.classifier.request(inputs_for(store, store.get("R_1")))),
+                 llm_runs=[verdict("plugin", main_class="reverb").model_dump()])
+    run = FakeClassifier(ANSWERS)
+    tally = classify_store(store, TAX, run)
+    assert run.sent == ["R_1"] * (RUNS - 1) and tally.classified == 1
+    assert len(store.get("R_1").llm_runs) == RUNS
+
+
+def test_a_stopped_run_keeps_the_answers_it_got():
+    store = Store(":memory:")
+    _stored(store, 1, "Spring reverb")
+    answers = {"Spring reverb": [verdict("plugin", main_class="reverb")] + [None] * (RUNS - 1)}
+    classify_store(store, TAX, FakeClassifier(answers))
+    assert len(store.get("R_1").llm_runs) == 1
+    run = FakeClassifier(ANSWERS)
+    classify_store(store, TAX, run)
+    assert run.sent == ["R_1"] * (RUNS - 1) and len(store.get("R_1").llm_runs) == RUNS
 
 
 def test_request_hash_follows_the_request():

@@ -12,7 +12,7 @@ import httpx2
 import pytest
 
 from audio_insight.classify import Inputs, load_taxonomy
-from audio_insight.llm import Class, Type, Verdict, run_messages
+from audio_insight.llm import Class, Type, Verdict, combine, run_messages
 from audio_insight.rules import load_rules
 
 from conftest import FIXTURES
@@ -37,7 +37,7 @@ def replying(body: dict, status: int = 200, sent: list | None = None):
 
 
 def run_one(handler) -> list:
-    return list(run_messages(client(handler), {"R_1": TAX.classifier.request(INPUTS)}, workers=1))
+    return list(run_messages(client(handler), [("R_1", TAX.classifier.request(INPUTS))], workers=1))
 
 
 def test_recorded_response_gives_a_verdict():
@@ -89,3 +89,29 @@ def test_verdict_names_are_the_taxonomy_names():
 
 def test_reason_comes_before_the_decisions():
     assert list(Verdict.model_json_schema()["properties"]) == ["reason", "audio", "types", "main_class"]
+
+
+def _v(audio: str, types: list[str], main_class: str, reason: str = "r") -> Verdict:
+    return Verdict(reason=reason, audio=audio, types=types, main_class=main_class)
+
+
+def test_combine_takes_the_majority_of_each_field():
+    runs = [_v("y", ["plugin"], "reverb", "a"), _v("y", ["plugin", "other-app"], "delay", "b"),
+            _v("n", ["plugin"], "reverb", "c")]
+    assert combine(runs) == _v("y", ["plugin"], "reverb", "a")
+
+
+def test_combine_takes_the_reason_of_a_run_that_matches_the_majority():
+    runs = [_v("y", ["plugin", "other-app"], "delay", "a"), _v("y", ["plugin"], "reverb", "b"),
+            _v("y", ["plugin"], "reverb", "c")]
+    assert combine(runs).reason == "b"
+
+
+def test_combine_without_a_majority():
+    runs = [_v("y", ["plugin"], "reverb"), _v("n", ["daw"], "delay"), _v("?", ["library"], "eq")]
+    assert combine(runs) == _v("?", [], "other", "")
+
+
+def test_combine_of_one_run_is_that_run():
+    run = _v("y", ["plugin"], "reverb", "a")
+    assert combine([run]) == run

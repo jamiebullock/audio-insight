@@ -107,3 +107,20 @@ def test_schema_1_database_gains_the_new_columns(tmp_path):
     store.update("R_1", llm_verdict={"audio": "n"})
     assert store.get("R_1").llm_verdict == {"audio": "n"}
     assert store.db.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()[0] == str(SCHEMA_VERSION)
+
+
+def test_schema_2_database_keeps_its_verdict_as_the_first_run(tmp_path):
+    path = tmp_path / "old.db"
+    db = sqlite3.connect(path)
+    db.executescript("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);"
+                     "INSERT INTO meta VALUES ('schema_version', '2');"
+                     "CREATE TABLE repos (id TEXT PRIMARY KEY, full_name TEXT, html_url TEXT, created_at TEXT,"
+                     " first_seen_at TEXT, llm_verdict TEXT);"
+                     "INSERT INTO repos VALUES ('R_1', 'a/b', 'https://github.com/a/b', '2025-06-01', '2025-06-02',"
+                     " '{\"audio\": \"y\"}');"
+                     "INSERT INTO repos VALUES ('R_2', 'a/c', 'https://github.com/a/c', '2025-06-01', '2025-06-02',"
+                     " NULL);")
+    db.close()
+    store = Store(path)
+    assert store.get("R_1").llm_runs == [{"audio": "y"}]
+    assert store.get("R_2").llm_runs is None

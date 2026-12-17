@@ -100,7 +100,7 @@ def cmd_classify(args: argparse.Namespace) -> int:
     tax = load_taxonomy(load_rules(args.rules))
     run = _runner(args.workers)
     tally = classify_store(Store(args.db), tax, run, args.limit)
-    print(f"classified {tally.classified} repos with rules version {tax.version} ({tally.sent} sent to "
+    print(f"classified {tally.classified} repos with rules version {tax.version} ({tally.sent} requests to "
           f"{tax.classifier.model}, {tally.input_tokens} input and {tally.output_tokens} output tokens); "
           f"{tally.unchanged} unchanged; {tally.waiting} waiting for the classifier")
     for failure in tally.failed:
