@@ -8,12 +8,14 @@ import datetime as dt
 import json
 import os
 import sys
+import threading
 import time
 from pathlib import Path
 
 import anthropic
 
 from . import daylog, enrich
+from .backfill import backfill_workers, run_workers
 from .classify import Runner, classify_store, load_taxonomy
 from .sample import draw_sample, read_urls, write_sample
 from .discover import discover
@@ -26,6 +28,7 @@ from .rules import DEFAULT_RULES, load_rules
 from .store import Store, rebuild
 
 STAGES = {"heavy": enrich.heavy, "blobs": enrich.blobs, "forks": enrich.forks, "stars": enrich.stars}
+_LOG_LOCK = threading.Lock()
 
 
 def _github() -> GitHub:
@@ -84,11 +87,23 @@ def cmd_enrich(args: argparse.Namespace) -> int:
     return 0
 
 
+def _log(line: str) -> None:
+    with _LOG_LOCK:
+        print(f"{_now():%Y-%m-%d %H:%M:%S} {line}", flush=True)
+
+
 def cmd_backfill(args: argparse.Namespace) -> int:
-    store, gh = Store(args.db), _github()
-    _discover(args, store, gh)
-    _enrich(args, store, gh)
-    return 0
+    run = _runner(args.workers)
+    if run is None:
+        sys.exit("ANTHROPIC_API_KEY is not set: new repos that pass the gate need the classifier")
+    _github()
+    rules = load_rules(args.rules)
+    started = time.monotonic()
+    workers = backfill_workers(rules["seeds"], args.first, args.last, load_taxonomy(rules), run, _now)
+    outcome = run_workers(workers, lambda: Store(args.db), _github, _log)
+    _log(f"backfill {args.first} to {args.last}: " + ", ".join(f"{k} {v}" for k, v in outcome.items())
+         + f"; {(time.monotonic() - started) / 3600:.1f} h")
+    return 0 if all(v == "done" for v in outcome.values()) else 1
 
 
 def _runner(workers: int, schema: Schema = Verdict) -> Runner | None:
@@ -209,18 +224,23 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--stage", dest="stages", action="append", choices=list(STAGES),
                        help="run only this stage (repeatable); default all, in order heavy, blobs, forks, stars")
 
-    for name, func, help_text in (
-        ("discover", cmd_discover, "search every seed over a range of creation months"),
-        ("enrich", cmd_enrich, "fetch metadata, files, forks and star history for discovered repos"),
-        ("backfill", cmd_backfill, "discover then enrich a range of creation months"),
-    ):
-        p = sub.add_parser(name, help=help_text)
-        p.add_argument("--db", type=Path, required=True)
-        if name != "enrich":
-            months(p)
-        if name != "discover":
-            stages(p)
-        p.set_defaults(func=func)
+    p = sub.add_parser("discover", help="search every seed over a range of creation months")
+    p.add_argument("--db", type=Path, required=True)
+    months(p)
+    p.set_defaults(func=cmd_discover)
+
+    p = sub.add_parser("enrich", help="fetch metadata, files, forks and star history for discovered repos")
+    p.add_argument("--db", type=Path, required=True)
+    stages(p)
+    p.set_defaults(func=cmd_enrich)
+
+    p = sub.add_parser("backfill", help="discover, fetch and classify a range of creation months, then fetch forks "
+                                        "and star history for repos in the dataset; search, GraphQL, the classifier "
+                                        "and star history run at once (needs GH_TOKEN and ANTHROPIC_API_KEY)")
+    p.add_argument("--db", type=Path, required=True)
+    months(p)
+    p.add_argument("--workers", type=int, default=12, help="requests to the classifier model at once")
+    p.set_defaults(func=cmd_backfill)
 
     p = sub.add_parser("classify", help="label repos whose files are fetched: the gate rules, then the classifier "
                                         "model for repos that pass (needs ANTHROPIC_API_KEY)")

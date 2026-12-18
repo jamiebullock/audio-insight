@@ -259,6 +259,17 @@ def test_classify_store_sends_gated_repos_and_saves_verdicts():
     assert ledger.labels == [] and ledger.llm_hash is None and ledger.rules_version == TAX.version
 
 
+def test_classify_store_takes_only_repos_matching_the_filter():
+    store = Store(":memory:")
+    _stored(store, 1, "Spring reverb")
+    _stored(store, 2, "Tape delay")
+    store.update("R_2", rules_version=TAX.version - 1)
+    run = FakeClassifier(ANSWERS)
+    tally = classify_store(store, TAX, run, where="rules_version IS NULL")
+    assert tally.classified == 1 and set(run.sent) == {"R_1"}
+    assert store.get("R_2").rules_version == TAX.version - 1
+
+
 def test_classify_store_skips_unchanged_and_resends_on_new_inputs():
     store = Store(":memory:")
     _stored(store, 1, "Spring reverb")

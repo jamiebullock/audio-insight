@@ -14,6 +14,8 @@ API_URL = "https://api.github.com"
 # Search allows 30 requests/min per user; 2.1 s spacing leaves a margin.
 SEARCH_INTERVAL = 2.1
 MAX_ATTEMPTS = 6
+# GitHub asks for at least a minute's wait on a secondary rate limit that gives no retry-after or reset time.
+SECONDARY_WAIT = 60.0
 STAR_HISTORY_VERSION = "2026-03-10"
 _LINK = re.compile(r'<([^>]+)>;\s*rel="(\w+)"')
 
@@ -24,6 +26,10 @@ class GitHubError(RuntimeError):
 
 class GraphQLTimeout(GitHubError):
     """GraphQL gave up on the query (HTTP 502/504 after about 10 s); a smaller batch may succeed."""
+
+
+def _rate_limit_error(error: dict) -> bool:
+    return error.get("type") == "RATE_LIMITED" or "rate limit" in (error.get("message") or "").lower()
 
 
 class GitHub:
@@ -85,7 +91,7 @@ class GitHub:
             r.raise_for_status()
             body = r.json()
             errors = body.get("errors") or []
-            if any(e.get("type") == "RATE_LIMITED" for e in errors):
+            if body.get("data") is None and any(_rate_limit_error(e) for e in errors):
                 self._sleep(self._rate_limit_wait(r, attempt))
                 continue
             if body.get("data") is None:
@@ -142,7 +148,7 @@ class GitHub:
             return float(r.headers["retry-after"]) + 1
         if r.headers.get("x-ratelimit-remaining") == "0" and "x-ratelimit-reset" in r.headers:
             return max(1.0, float(r.headers["x-ratelimit-reset"]) - self._wall_clock()) + 1
-        return self._backoff(attempt)
+        return max(SECONDARY_WAIT, self._backoff(attempt))
 
     @staticmethod
     def _backoff(attempt: int) -> float:

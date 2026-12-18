@@ -92,9 +92,10 @@ def record_candidate(store: Store, item: dict, seed_id: str, seen_at: str) -> No
         store.update(repo.id, discovered_by=sorted([*repo.discovered_by, seed_id]))
 
 
-def discover(store: Store, gh: GitHub, seeds: dict[str, str], first: str, last: str, now: dt.datetime) -> None:
-    """Search every seed over each month, one checkpointed slice per seed and month."""
+def discover(store: Store, gh: GitHub, seeds: dict[str, str], first: str, last: str, now: dt.datetime) -> int:
+    """Search every seed over each month, one checkpointed slice per seed and month; returns the slices searched."""
     seen_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    searched = 0
     for start, end in month_range(first, last):
         for seed_id, q in seeds.items():
             done = store.db.execute(
@@ -113,8 +114,10 @@ def discover(store: Store, gh: GitHub, seeds: dict[str, str], first: str, last: 
                     (seed_id, start.isoformat(), end.isoformat(), len(items),
                      json.dumps(meta.incomplete), json.dumps(meta.truncated), seen_at),
                 )
+            searched += 1
         if end < now.date():
             record_baseline(store, gh, start, end, seen_at)
+    return searched
 
 
 def record_baseline(store: Store, gh: GitHub, start: dt.date, end: dt.date, fetched_at: str) -> None:

@@ -283,7 +283,9 @@ class _Pending:
     runs: list[Verdict]
 
 
-def classify_store(store: Store, tax: Taxonomy, run: Runner | None, limit: int | None = None) -> Tally:
+def classify_store(
+    store: Store, tax: Taxonomy, run: Runner | None, limit: int | None = None, where: str = "1"
+) -> Tally:
     """Classify repos whose files are fetched, skipping those already done with the same rules and inputs.
 
     A repo that passes the gate is sent to the classifier `runs` times and labelled from the majority answer. Its
@@ -294,23 +296,26 @@ def classify_store(store: Store, tax: Taxonomy, run: Runner | None, limit: int |
     """
     tally = Tally()
     pending: dict[str, _Pending] = {}
+    complete: list[tuple[str, Inputs, str, list[Verdict], str | None]] = []
+    for repo in store.select(f"gone_at IS NULL AND blobs_at IS NOT NULL AND ({where})"):
+        if repo.readme_path and not store.has_blob(repo.id, repo.readme_path):
+            continue
+        inputs = inputs_for(store, repo)
+        digest = inputs.digest()
+        params = tax.classifier.request(inputs) if passes(gate(inputs, tax)) else None
+        key = request_hash(params) if params else None
+        runs = [Verdict(**v) for v in repo.llm_runs or []] if key and repo.llm_hash == key else []
+        answered = params is None or len(runs) >= tax.classifier.runs
+        if repo.rules_version == tax.version and repo.inputs_hash == digest and repo.llm_hash == key and answered:
+            tally.unchanged += 1
+        elif answered:
+            complete.append((repo.id, inputs, digest, runs[:tax.classifier.runs], key))
+        else:
+            pending[repo.id] = _Pending(inputs, digest, params, key, runs)
     with store.transaction():
-        for repo in store.select("gone_at IS NULL AND blobs_at IS NOT NULL"):
-            if repo.readme_path and not store.has_blob(repo.id, repo.readme_path):
-                continue
-            inputs = inputs_for(store, repo)
-            digest = inputs.digest()
-            params = tax.classifier.request(inputs) if passes(gate(inputs, tax)) else None
-            key = request_hash(params) if params else None
-            runs = [Verdict(**v) for v in repo.llm_runs or []] if key and repo.llm_hash == key else []
-            complete = params is None or len(runs) >= tax.classifier.runs
-            if repo.rules_version == tax.version and repo.inputs_hash == digest and repo.llm_hash == key and complete:
-                tally.unchanged += 1
-            elif complete:
-                _save(store, tax, repo.id, inputs, digest, runs[:tax.classifier.runs], key)
-                tally.classified += 1
-            else:
-                pending[repo.id] = _Pending(inputs, digest, params, key, runs)
+        for repo_id, inputs, digest, runs, key in complete:
+            _save(store, tax, repo_id, inputs, digest, runs, key)
+    tally.classified += len(complete)
     to_send = dict(list(pending.items())[:limit])
     tally.waiting = len(pending) - (len(to_send) if run else 0)
     if not run or not to_send:

@@ -11,7 +11,7 @@ import httpx
 import pytest
 
 from audio_insight import enrich
-from audio_insight.store import Repo, Store
+from audio_insight.store import IN_DATASET, Repo, Store
 from conftest import FIXTURES, FakeGitHub, Replay
 
 RECORDED = json.loads((FIXTURES / "enrich.json").read_text())
@@ -194,3 +194,28 @@ def test_star_pages_found_from_link_when_guess_is_short():
     got = enrich.fetch_early_weeks(FakeGitHub(handler).gh, repo, enrich.at_age(repo, 365), now)
     assert asked[-2:] == [20, 19]
     assert enrich.stars_by_window(got, repo, enrich.STAR_WINDOWS) == {"stars_at_90d": 13, "stars_at_365d": 53}
+
+
+def test_star_history_error_skips_the_repo_and_leaves_it_pending():
+    store = recorded_store()
+    for stage in STAGES[:2]:
+        stage(store, FakeGitHub(Replay(RECORDED["exchanges"])).gh, NOW)
+    fake = FakeGitHub(lambda req: httpx.Response(451, json={"message": "Repository access blocked"}))
+    stats = enrich.stars(store, fake.gh, NOW)
+    starred = store.select("stars_now > 0")
+    assert len(stats.errors) == len(starred) == len(fake.calls)
+    assert "HTTP 451" in stats.errors[0]
+    assert all(r.stars_at_90d is None for r in starred)
+
+
+def test_stars_and_forks_take_only_repos_matching_the_filter():
+    store = recorded_store()
+    gh = FakeGitHub(Replay(RECORDED["exchanges"])).gh
+    for stage in STAGES[:2]:
+        stage(store, gh, NOW)
+    store.update(by_name(store)[TECHBOT].id, labels=[{"type": "plugin", "class": None, "rule_id": "llm"}])
+    nothing = FakeGitHub(lambda req: pytest.fail(f"unexpected request {req.url}")).gh
+    assert enrich.stars(store, nothing, NOW, where=IN_DATASET).processed == 1
+    assert enrich.forks(store, nothing, NOW, where=IN_DATASET).processed == 1
+    got = {n: (r.stars_at_90d, r.forks_at_90d) for n, r in by_name(store).items()}
+    assert got[TECHBOT] == (0, 0) and got[FLOWEQ] == (None, None)

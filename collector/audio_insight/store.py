@@ -16,6 +16,8 @@ from pathlib import Path
 from pydantic import BaseModel
 
 SCHEMA_VERSION = 3
+BUSY_TIMEOUT = 120.0
+IN_DATASET = "labels IS NOT NULL AND labels != '[]'"
 
 
 class Repo(BaseModel):
@@ -149,7 +151,7 @@ def _from_sql(column: str, value: object) -> object:
 
 class Store:
     def __init__(self, path: Path | str):
-        self.db = sqlite3.connect(path, isolation_level=None)
+        self.db = sqlite3.connect(path, isolation_level=None, timeout=BUSY_TIMEOUT)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode = WAL")
         self.db.executescript(_SCHEMA)
@@ -175,7 +177,9 @@ class Store:
 
     @contextmanager
     def transaction(self) -> Iterator[None]:
-        self.db.execute("BEGIN")
+        # A deferred transaction that reads first fails at once if another connection writes in between;
+        # IMMEDIATE waits up to the busy timeout for the write lock.
+        self.db.execute("BEGIN IMMEDIATE")
         try:
             yield
         except BaseException:

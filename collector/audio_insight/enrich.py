@@ -11,6 +11,8 @@ from collections import deque
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 
+import httpx
+
 from .github import GitHub, GraphQLTimeout
 from .store import Repo, Store
 
@@ -250,7 +252,9 @@ def parse_heavy(gh: GitHub, repo: Repo, node: dict, now: dt.datetime) -> dict:
 
 def heavy(store: Store, gh: GitHub, now: dt.datetime, *, batch: int = HEAVY_BATCH) -> StageStats:
     stats = StageStats()
-    pending = [r for r in store.select("gone_at IS NULL") if needs_heavy(r, now)]
+    unfinished = ("gone_at IS NULL AND (heavy_at IS NULL OR commits_by_90d IS NULL OR active_at_6m IS NULL "
+                  "OR active_at_12m IS NULL)")
+    pending = [r for r in store.select(unfinished) if needs_heavy(r, now)]
 
     def apply(chunk: list[Repo], body: dict) -> None:
         data, errors = body["data"], _alias_errors(body)
@@ -359,16 +363,20 @@ def fetch_early_weeks(gh: GitHub, repo: Repo, until: dt.datetime, now: dt.dateti
     return weeks
 
 
-def stars(store: Store, gh: GitHub, now: dt.datetime, *, only: Callable[[Repo], bool] = lambda r: True) -> StageStats:
+def stars(store: Store, gh: GitHub, now: dt.datetime, *, where: str = "1") -> StageStats:
     stats = StageStats()
-    for repo in store.select("gone_at IS NULL AND heavy_at IS NOT NULL"):
+    for repo in store.select(f"gone_at IS NULL AND heavy_at IS NOT NULL AND stars_at_365d IS NULL AND ({where})"):
         windows = _pending_windows(repo, STAR_WINDOWS, now)
-        if not windows or not only(repo):
+        if not windows:
             continue
         if repo.stars_now == 0:
             values = dict.fromkeys(windows, 0)
         else:
-            weeks = fetch_early_weeks(gh, repo, max(at_age(repo, d) for d in windows.values()), now)
+            try:
+                weeks = fetch_early_weeks(gh, repo, max(at_age(repo, d) for d in windows.values()), now)
+            except httpx.HTTPStatusError as e:
+                stats.errors.append(f"{repo.full_name}: star history HTTP {e.response.status_code}")
+                continue
             values = stars_by_window(weeks, repo, windows)
         with store.transaction():
             store.update(repo.id, **values)
@@ -402,14 +410,14 @@ def forks_by_window(gh: GitHub, repo: Repo, conn: dict, windows: dict[str, int])
     return {f: sum(t < at_age(repo, d) for t in created) for f, d in windows.items()}
 
 
-def forks(store: Store, gh: GitHub, now: dt.datetime, *, only: Callable[[Repo], bool] = lambda r: True,
-          batch: int = FORK_BATCH) -> StageStats:
+def forks(store: Store, gh: GitHub, now: dt.datetime, *, where: str = "1", batch: int = FORK_BATCH) -> StageStats:
     stats = StageStats()
     pending = []
+    candidates = store.select(f"gone_at IS NULL AND heavy_at IS NOT NULL AND forks_at_365d IS NULL AND ({where})")
     with store.transaction():
-        for repo in store.select("gone_at IS NULL AND heavy_at IS NOT NULL"):
+        for repo in candidates:
             windows = _pending_windows(repo, FORK_WINDOWS, now)
-            if not windows or not only(repo):
+            if not windows:
                 continue
             if repo.forks_now == 0:
                 store.update(repo.id, **dict.fromkeys(windows, 0))

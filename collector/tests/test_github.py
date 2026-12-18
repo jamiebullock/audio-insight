@@ -6,7 +6,8 @@
 import httpx
 import pytest
 
-from audio_insight.github import SEARCH_INTERVAL, STAR_HISTORY_VERSION, GitHubError, GraphQLTimeout
+from audio_insight.github import (SEARCH_INTERVAL, SECONDARY_WAIT, STAR_HISTORY_VERSION, GitHubError,
+                                 GraphQLTimeout)
 from conftest import FakeGitHub, page
 
 
@@ -26,6 +27,14 @@ def test_secondary_rate_limit_honours_retry_after():
     assert fake.gh.search_repositories("a")["total_count"] == 0
     assert 31 in fake.sleeps
     assert fake.gh.requests == 2
+
+
+def test_secondary_rate_limit_without_headers_waits_a_minute():
+    responses = iter([httpx.Response(403, text="You have exceeded a secondary rate limit"),
+                      httpx.Response(200, json=page([]))])
+    fake = FakeGitHub(lambda req: next(responses))
+    fake.gh.search_repositories("a")
+    assert fake.sleeps[-1] == SECONDARY_WAIT
 
 
 def test_primary_rate_limit_waits_for_reset():
@@ -74,6 +83,16 @@ def test_graphql_rate_limited_error_waits_and_retries():
     fake = FakeGitHub(lambda req: next(responses))
     assert fake.gh.graphql("query { x }")["data"] == {"ok": True}
     assert fake.sleeps == [pytest.approx(101)]
+
+
+def test_graphql_secondary_rate_limit_message_waits_and_retries():
+    responses = iter([
+        httpx.Response(200, json={"data": None, "errors": [{"message": "You have exceeded a secondary rate limit."}]}),
+        httpx.Response(200, json={"data": {"ok": True}}),
+    ])
+    fake = FakeGitHub(lambda req: next(responses))
+    assert fake.gh.graphql("query { x }")["data"] == {"ok": True}
+    assert fake.sleeps == [SECONDARY_WAIT]
 
 
 def test_graphql_without_data_fails():
