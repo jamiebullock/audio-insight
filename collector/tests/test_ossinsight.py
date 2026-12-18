@@ -23,15 +23,19 @@ NOW = dt.datetime(2026, 12, 18, tzinfo=dt.UTC)
 GATED = RECORDED["presence"]["ids"]
 FORK, UNDATED, OUTSIDE = 189703529, 188353472, 189678610
 GONE = [189928310, 189911432]
+# Recorded with a date and description; made to look like a repo deleted before OSSInsight refreshed it.
+UNDATED_AUDIO = 189911432
 
 
 @pytest.fixture
 def data(tmp_path: Path) -> Path:
-    """The recorded rows as a release directory; one more row is moved to 2017, outside the months scanned."""
+    """The recorded rows as a release directory, with one row moved to 2017 and one left without date or description."""
     repos = [dict(r) for r in RECORDED["repos"]]
     for r in repos:
         if r["repo_id"] == OUTSIDE:
             r["created_at"] = "2017-12-31 23:59:59"
+        if r["repo_id"] == UNDATED_AUDIO:
+            r.update(created_at=None, description=None)
     for name in ("github_repos", "github_repo_topics"):
         (tmp_path / name).mkdir()
     con = duckdb.connect()
@@ -52,6 +56,10 @@ def scanned(data: Path) -> Store:
     return store
 
 
+def bounds(data: Path) -> ossinsight.Bounds:
+    return ossinsight.month_bounds(data, "2018-01", "2026-10")
+
+
 def recorded_presence(request: httpx.Request) -> httpx.Response:
     """Answer each id in the query as the recorded response answered it, whatever the order."""
     body = RECORDED["presence"]["body"]
@@ -66,23 +74,38 @@ def recorded_presence(request: httpx.Request) -> httpx.Response:
     return httpx.Response(200, json={"data": data, "errors": errs})
 
 
-def test_scan_keeps_non_forks_created_in_range_that_pass_the_gate(data):
-    result = ossinsight.scan_file(data / "github_repos" / "github_repos-0.parquet",
-                                  ossinsight.topics_file(data), "2018-01", "2026-10", RULES)
-    assert sorted(c.database_id for c in result.candidates) == sorted(GATED)
-    assert result.rows == len(RECORDED["repos"]) - 3 and result.undated == 1
-    go_vst = next(c for c in result.candidates if c.full_name == "janne808/GoVST")
+def test_months_start_at_the_ids_ranked_by_creation_date(data):
+    b = dict(bounds(data))
+    dated_ids = sorted(r["repo_id"] for r in RECORDED["repos"] if r["created_at"] and r["repo_id"] != UNDATED_AUDIO)
+    assert b["2018-01"] == b["2019-06"] == dated_ids[1]
+    assert b["2019-07"] is None and b["2026-11"] is None
+    assert ossinsight.month_of(UNDATED_AUDIO, bounds(data)) == "2019-06"
+    assert ossinsight.month_of(UNDATED, bounds(data)) is None
+
+
+def test_scan_gates_dated_rows_both_ways_and_undated_rows_on_their_name(data):
+    result = ossinsight.scan_file(data / "github_repos" / "github_repos-0.parquet", ossinsight.topics_file(data),
+                                  bounds(data), RULES)
+    got = {c.database_id: c for c in result.candidates}
+    assert sorted(got) == sorted(GATED)
+    assert (result.dated, result.undated_in_range, result.undated) == (6, 1, 2)
+    undated = got[UNDATED_AUDIO]
+    assert (undated.month, undated.created_at, undated.evidence, undated.name_evidence) == (
+        "2019-06", None, None, ["g-core-terms"])
+    go_vst = got[189754052]
     assert go_vst.topics == ["golang", "vst-plugin", "vst2"] and go_vst.created_at == "2019-06-01T16:22:25Z"
-    assert {FORK, UNDATED, OUTSIDE}.isdisjoint(c.database_id for c in result.candidates)
+    assert go_vst.name_evidence == ["g-name-format"] and go_vst.evidence == ["g-name-format", "g-topic"]
+    assert got[189978486].name_evidence == [] and got[189978486].evidence == ["g-topic"]
+    assert {FORK, UNDATED, OUTSIDE}.isdisjoint(got)
 
 
 def test_scanned_files_are_not_scanned_again(data):
     store = scanned(data)
-    store.db.execute("DELETE FROM ossinsight_repos")
+    store.db.execute("DELETE FROM ossinsight_candidates")
     ossinsight.scan(store, data, "2018-01", "2026-10", RULES, 1, lambda line: None)
-    assert store.db.execute("SELECT count(*) FROM ossinsight_repos").fetchone()[0] == 0
+    assert store.db.execute("SELECT count(*) FROM ossinsight_candidates").fetchone()[0] == 0
     ossinsight.scan(store, data, "2019-06", "2019-06", RULES, 1, lambda line: None)
-    assert store.db.execute("SELECT count(*) FROM ossinsight_repos").fetchone()[0] == len(GATED)
+    assert store.db.execute("SELECT count(*) FROM ossinsight_candidates").fetchone()[0] == len(GATED)
 
 
 def test_legacy_id_is_the_one_the_api_reports():
@@ -93,7 +116,7 @@ def test_legacy_id_is_the_one_the_api_reports():
 def test_check_records_present_and_gone(data):
     store = scanned(data)
     assert ossinsight.check(store, FakeGitHub(recorded_presence).gh, NOW) == (len(GATED), 0)
-    present = dict(store.db.execute("SELECT database_id, present FROM ossinsight_repos"))
+    present = dict(store.db.execute("SELECT database_id, present FROM ossinsight_candidates"))
     assert present == {d: int(d not in GONE) for d in GATED}
     nothing = FakeGitHub(lambda req: pytest.fail("all checked"))
     assert ossinsight.check(store, nothing.gh, NOW) == (0, 0)
@@ -104,7 +127,7 @@ def test_other_errors_leave_the_repo_unchecked(data):
     body = {"data": {f"r{i}": None for i in range(len(GATED))},
             "errors": [{"type": "FORBIDDEN", "path": [f"r{i}"]} for i in range(len(GATED))]}
     assert ossinsight.check(store, FakeGitHub(lambda req: httpx.Response(200, json=body)).gh, NOW) == (0, len(GATED))
-    unchecked = store.db.execute("SELECT count(*) FROM ossinsight_repos WHERE checked_at IS NULL").fetchone()[0]
+    unchecked = store.db.execute("SELECT count(*) FROM ossinsight_candidates WHERE checked_at IS NULL").fetchone()[0]
     assert unchecked == len(GATED)
 
 
@@ -115,7 +138,8 @@ def test_cohorts_count_gone_and_found_repos(data):
         store.put(Repo(id=f"R_{database_id}", database_id=database_id, full_name=f"a/{database_id}", html_url="",
                        created_at="2019-06-01T00:00:00Z", first_seen_at="2026-12-08T00:00:00Z"))
     [june] = ossinsight.cohorts(store, "2018-01", "2026-10")
-    assert (june.month, june.gated, june.gone, june.present, june.found, june.found_gone, june.unchecked) == (
-        "2019-06", 5, 2, 3, 1, 1, 0)
-    assert (june.gone_low, june.gone_high) == wilson(2, 5)
+    assert (june.month, june.name_gated, june.by_id, june.name_gone) == ("2019-06", 3, 1, 1)
+    assert (june.gated, june.gone, june.present, june.found, june.found_gone, june.unchecked) == (4, 1, 3, 1, 1, 0)
+    assert (june.name_low, june.name_high) == wilson(1, 3)
+    assert (june.gone_low, june.gone_high) == wilson(1, 4)
     assert (june.found_low, june.found_high) == wilson(1, 3)

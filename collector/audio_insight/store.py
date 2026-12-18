@@ -119,22 +119,31 @@ CREATE TABLE IF NOT EXISTS daylog_sightings (
   seeds TEXT NOT NULL,
   PRIMARY KEY (repo_id, log_date)
 );
-CREATE TABLE IF NOT EXISTS ossinsight_files (
+CREATE TABLE IF NOT EXISTS ossinsight_months (
+  month TEXT PRIMARY KEY,
+  first_id INTEGER
+);
+CREATE TABLE IF NOT EXISTS ossinsight_scanned (
   name TEXT NOT NULL,
   months TEXT NOT NULL,
-  rows INTEGER NOT NULL,
+  dated INTEGER NOT NULL,
+  undated_in_range INTEGER NOT NULL,
   undated INTEGER NOT NULL,
-  gated INTEGER NOT NULL,
+  candidates INTEGER NOT NULL,
   done_at TEXT NOT NULL,
   PRIMARY KEY (name, months)
 );
-CREATE TABLE IF NOT EXISTS ossinsight_repos (
+CREATE TABLE IF NOT EXISTS ossinsight_candidates (
   database_id INTEGER PRIMARY KEY,
   full_name TEXT NOT NULL,
-  created_at TEXT NOT NULL,
+  month TEXT NOT NULL,
+  created_at TEXT,
   description TEXT,
   topics TEXT NOT NULL,
-  evidence TEXT NOT NULL,
+  name_evidence TEXT NOT NULL,
+  name_gated INTEGER NOT NULL,
+  evidence TEXT,
+  gated INTEGER NOT NULL,
   present INTEGER,
   checked_at TEXT
 );

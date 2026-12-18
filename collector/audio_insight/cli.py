@@ -213,10 +213,13 @@ def cmd_ossinsight(args: argparse.Namespace) -> int:
     _log(f"checked {checked} repos by legacy id ({gh.requests} GraphQL requests), {unclear} left unchecked after "
          f"errors; {time.monotonic() - started:.0f} s")
     table = ossinsight.cohorts(store, args.first, args.last)
-    print(f"{'month':<9}{'gated':>7}{'gone':>6}  gone 95% interval{'found':>8}{'present':>9}{'found gone':>12}")
+    print(f"{'':<9}{'gated on name':^37}{'gated on name, description and topics':^54}")
+    print(f"{'month':<9}{'n':>7}{'by id':>7}{'gone':>6}  95% interval    {'n':>7}{'gone':>6}  95% interval    "
+          f"{'present':>8}{'found':>7}{'found gone':>11}")
     for c in table:
-        print(f"{c.month:<9}{c.gated:>7}{c.gone:>6}  {c.gone_low:6.1%} to {c.gone_high:6.1%}{c.found:>8}{c.present:>9}"
-              f"{c.found_gone:>12}")
+        print(f"{c.month:<9}{c.name_gated:>7}{c.by_id:>7}{c.name_gone:>6}  {c.name_low:5.1%} to {c.name_high:5.1%}  "
+              f"{c.gated:>7}{c.gone:>6}  {c.gone_low:5.1%} to {c.gone_high:5.1%}  {c.present:>8}{c.found:>7}"
+              f"{c.found_gone:>11}")
     if args.out:
         args.out.write_text(json.dumps([c.model_dump() for c in table], indent=1) + "\n")
         _log(f"wrote {args.out}")
