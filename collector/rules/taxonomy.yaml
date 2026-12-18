@@ -1,4 +1,4 @@
-version: 7
+version: 8
 
 # Discovery seeds. Ids are recorded per repo in discovered_by, so never reuse an id for a different query.
 seeds:
@@ -164,7 +164,7 @@ classifier:
 
       types (only when audio is "y"; every type the repository really is, usually one):
       - plugin: loaded by a host: VST/VST3, AU, LV2, CLAP, LADSPA/DSSI, JSFX, VCV Rack modules, Max for Live devices, MPC and Akai Force plugins. A plugin that also builds standalone is still a plugin, and a plugin that hosts other plugins is still only a plugin. Firmware that runs on hardware is not a plugin, even when a matching plugin exists as a test harness.
-      - daw: multitrack recording, arranging and mixing application.
+      - daw: application built around recording, arranging and mixing music on a multitrack timeline. Judge by what it does, not by what it calls itself: a groovebox, step or pattern sequencer, looper, DJ set planner or single-instrument app (a virtual piano that records) is other-app even when it says DAW or workstation. An arrangement or creator mode inside a plugin does not make it a daw. A waveform editor with multitrack views, such as Audacity and its forks, is an audio-editor and not a daw.
       - audio-editor: waveform or sample editing application.
       - plugin-host: application whose main job is loading and running plugins.
       - library: code for other developers: DSP library, SDK, bindings, framework. Not finished instruments or effects.
