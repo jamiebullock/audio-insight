@@ -1,0 +1,294 @@
+{
+ "source": "OSSInsight (PingCAP) github-repos revision 63ca9ae, ODC-BY 1.0",
+ "repos": [
+  {
+   "repo_id": 190520199,
+   "repo_name": "uchiiii/SoundFieldSynthesizer",
+   "description": "",
+   "is_fork": false,
+   "created_at": "2019-06-06 05:33:00"
+  },
+  {
+   "repo_id": 189754052,
+   "repo_name": "janne808/GoVST",
+   "description": "Build VST2.4 plugins in Golang",
+   "is_fork": false,
+   "created_at": "2019-06-01 16:22:25"
+  },
+  {
+   "repo_id": 189978486,
+   "repo_name": "jerzyjamroz/seqtestst",
+   "description": "Epics standalone sequencer test",
+   "is_fork": false,
+   "created_at": "2019-06-03 09:49:00"
+  },
+  {
+   "repo_id": 189928310,
+   "repo_name": "victorhfsilva/Digital-Stethoscope-Using-Matlab",
+   "description": "Software de Análise e Processamento da Ausculta Cardíaca para Estetoscópios Digitais, utilizando Matlab.",
+   "is_fork": false,
+   "created_at": "2019-06-03 03:25:39"
+  },
+  {
+   "repo_id": 189911432,
+   "repo_name": "CarlosSV923/ProyectoDawHeroku",
+   "description": "",
+   "is_fork": false,
+   "created_at": "2019-06-03 00:55:24"
+  },
+  {
+   "repo_id": 189715345,
+   "repo_name": "ivanvorobei/awesome-ios",
+   "description": "A collaborative list of awesome for iOS developers. Include quick preview.",
+   "is_fork": false,
+   "created_at": "2019-06-01 09:39:24"
+  },
+  {
+   "repo_id": 189703529,
+   "repo_name": "dottyjunkie/OTTO",
+   "description": "Sampler, Sequencer, Multi-engine synth and effects - in a box!",
+   "is_fork": true,
+   "created_at": "2019-06-01 07:25:30"
+  },
+  {
+   "repo_id": 189678610,
+   "repo_name": "WestleyR/clint",
+   "description": "Clint - Simple source code linter writen in C",
+   "is_fork": false,
+   "created_at": "2019-06-01 01:49:08"
+  },
+  {
+   "repo_id": 189679518,
+   "repo_name": "RyanCross/mini-jam-29-ninjas",
+   "description": "Lights Out Ninja | Theme: Ninjas, Restriction: No combat - A sneaky ninja dodge'em up made in 72 hours for mini jam 29",
+   "is_fork": false,
+   "created_at": "2019-06-01 02:03:24"
+  },
+  {
+   "repo_id": 188353472,
+   "repo_name": "aws-risk-analysis/ddrepo-prod",
+   "description": "",
+   "is_fork": false,
+   "created_at": null
+  }
+ ],
+ "topics": [
+  [
+   190520199,
+   "sound-synthesis"
+  ],
+  [
+   189754052,
+   "golang"
+  ],
+  [
+   189754052,
+   "vst-plugin"
+  ],
+  [
+   189754052,
+   "vst2"
+  ],
+  [
+   189978486,
+   "epics"
+  ],
+  [
+   189978486,
+   "example"
+  ],
+  [
+   189978486,
+   "sequencer"
+  ],
+  [
+   189978486,
+   "standalone"
+  ],
+  [
+   189978486,
+   "test"
+  ],
+  [
+   189928310,
+   "audio-processing"
+  ],
+  [
+   189928310,
+   "digital-stethoscope"
+  ],
+  [
+   189928310,
+   "guide"
+  ],
+  [
+   189928310,
+   "matlab"
+  ],
+  [
+   189928310,
+   "signal-processing"
+  ],
+  [
+   189715345,
+   "animation"
+  ],
+  [
+   189715345,
+   "awesome"
+  ],
+  [
+   189715345,
+   "awesome-ios-ui"
+  ],
+  [
+   189715345,
+   "awesome-list"
+  ],
+  [
+   189715345,
+   "cocoapods"
+  ],
+  [
+   189715345,
+   "frameworks"
+  ],
+  [
+   189715345,
+   "ios"
+  ],
+  [
+   189715345,
+   "spm"
+  ],
+  [
+   189715345,
+   "swift"
+  ],
+  [
+   189715345,
+   "swift5"
+  ],
+  [
+   189715345,
+   "ui"
+  ],
+  [
+   189715345,
+   "ui-components"
+  ],
+  [
+   189715345,
+   "uikit"
+  ],
+  [
+   189715345,
+   "xcode"
+  ],
+  [
+   189678610,
+   "c"
+  ],
+  [
+   189678610,
+   "lint"
+  ],
+  [
+   189678610,
+   "linter"
+  ],
+  [
+   189678610,
+   "source"
+  ],
+  [
+   189678610,
+   "source-code"
+  ],
+  [
+   189678610,
+   "spaces"
+  ],
+  [
+   189678610,
+   "tab"
+  ],
+  [
+   189678610,
+   "tabs"
+  ],
+  [
+   189679518,
+   "game-development"
+  ],
+  [
+   189679518,
+   "game-jam"
+  ]
+ ],
+ "presence": {
+  "ids": [
+   190520199,
+   189754052,
+   189978486,
+   189928310,
+   189911432
+  ],
+  "body": {
+   "data": {
+    "r0": {
+     "id": "MDEwOlJlcG9zaXRvcnkxOTA1MjAxOTk="
+    },
+    "r1": {
+     "id": "MDEwOlJlcG9zaXRvcnkxODk3NTQwNTI="
+    },
+    "r2": {
+     "id": "MDEwOlJlcG9zaXRvcnkxODk5Nzg0ODY="
+    },
+    "r3": null,
+    "r4": null
+   },
+   "errors": [
+    {
+     "type": "NOT_FOUND",
+     "path": [
+      "r3"
+     ],
+     "locations": [
+      {
+       "line": 5,
+       "column": 1
+      }
+     ],
+     "message": "Could not resolve to a node with the global id of 'MDEwOlJlcG9zaXRvcnkxODk5MjgzMTA='."
+    },
+    {
+     "type": "NOT_FOUND",
+     "path": [
+      "r4"
+     ],
+     "locations": [
+      {
+       "line": 6,
+       "column": 1
+      }
+     ],
+     "message": "Could not resolve to a node with the global id of 'MDEwOlJlcG9zaXRvcnkxODk5MTE0MzI='."
+    }
+   ],
+   "extensions": {
+    "warnings": [
+     {
+      "type": "DEPRECATION",
+      "message": "The id MDEwOlJlcG9zaXRvcnkxOTA1MjAxOTk= is deprecated. Update your cache to use the next_global_id from the data payload.",
+      "data": {
+       "legacy_global_id": "MDEwOlJlcG9zaXRvcnkxOTA1MjAxOTk=",
+       "next_global_id": "R_kgDOC1sbhw"
+      },
+      "link": "https://docs.github.com"
+     }
+    ]
+   }
+  }
+ }
+}

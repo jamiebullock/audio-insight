@@ -14,7 +14,7 @@ from pathlib import Path
 
 import anthropic
 
-from . import daylog, enrich
+from . import daylog, enrich, ossinsight
 from .backfill import backfill_workers, run_workers
 from .classify import Runner, classify_store, load_taxonomy
 from .sample import draw_sample, read_urls, write_sample
@@ -189,6 +189,28 @@ def cmd_reference(args: argparse.Namespace) -> int:
     return 1 if tally.failed else 0
 
 
+def cmd_ossinsight(args: argparse.Namespace) -> int:
+    store = Store(args.db)
+    started = time.monotonic()
+    ossinsight.scan(store, args.data, args.first, args.last, load_rules(args.rules), args.workers, _log)
+    if not os.environ.get("GH_TOKEN"):
+        _log("GH_TOKEN is not set: candidates wait for the lookup by legacy id")
+        return 0
+    gh = _github()
+    checked, unclear = ossinsight.check(store, gh, _now())
+    _log(f"checked {checked} repos by legacy id ({gh.requests} GraphQL requests), {unclear} left unchecked after "
+         f"errors; {time.monotonic() - started:.0f} s")
+    table = ossinsight.cohorts(store, args.first, args.last)
+    print(f"{'month':<9}{'gated':>7}{'gone':>6}  gone 95% interval{'found':>8}{'present':>9}{'found gone':>12}")
+    for c in table:
+        print(f"{c.month:<9}{c.gated:>7}{c.gone:>6}  {c.gone_low:6.1%} to {c.gone_high:6.1%}{c.found:>8}{c.present:>9}"
+              f"{c.found_gone:>12}")
+    if args.out:
+        args.out.write_text(json.dumps([c.model_dump() for c in table], indent=1) + "\n")
+        _log(f"wrote {args.out}")
+    return 1 if unclear else 0
+
+
 def cmd_import_daylog(args: argparse.Namespace) -> int:
     files, added = daylog.import_logs(Store(args.db), args.dir)
     print(f"imported {files} files; {added} new repos")
@@ -282,6 +304,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--reviewer", type=Path, default=DEFAULT_REVIEWER)
     p.add_argument("--workers", type=int, default=4, help="requests to the reviewer model at once")
     p.set_defaults(func=cmd_reference)
+
+    p = sub.add_parser("ossinsight", help="estimate deleted repos per creation month from the OSSInsight repos "
+                                          "release: gate on name, description and topics, then look each up by "
+                                          "legacy id (the lookup needs GH_TOKEN)")
+    p.add_argument("--db", type=Path, required=True)
+    p.add_argument("--data", type=Path, required=True, help="directory holding github_repos/ and github_repo_topics/")
+    p.add_argument("--from", dest="first", default=ossinsight.FIRST_MONTH, help="first creation month, YYYY-MM")
+    p.add_argument("--to", dest="last", default=ossinsight.LAST_MONTH, help="last creation month, YYYY-MM")
+    p.add_argument("--workers", type=int, default=6, help="files scanned at once")
+    p.add_argument("--out", type=Path, help="also write the table per creation month as JSON")
+    p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
+    p.set_defaults(func=cmd_ossinsight)
 
     p = sub.add_parser("import-daylog", help="read a discovery-log checkout into the database")
     p.add_argument("--db", type=Path, required=True)
