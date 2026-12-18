@@ -120,6 +120,18 @@ def test_star_history_on_last_page_has_no_last_link():
     assert fake.gh.star_history_page("a/b", 14) == ([], None)
 
 
+def test_star_history_of_a_renamed_repo_follows_the_redirect():
+    def handler(req: httpx.Request) -> httpx.Response:
+        if req.url.path == "/repos/old/name/stargazers/history":
+            return httpx.Response(301, headers={"location": "https://api.github.com/repositories/7/stargazers/history"
+                                                            "?per_page=30&page=1"})
+        return httpx.Response(200, json=[])
+    fake = FakeGitHub(handler)
+    assert fake.gh.star_history_page("old/name", 1) == ([], None)
+    assert fake.calls[-1].url.path == "/repositories/7/stargazers/history"
+    assert fake.calls[-1].headers["authorization"] == "Bearer test-token"
+
+
 def test_rest_502_is_retried():
     responses = iter([httpx.Response(502), httpx.Response(200, json=[])])
     fake = FakeGitHub(lambda req: next(responses))

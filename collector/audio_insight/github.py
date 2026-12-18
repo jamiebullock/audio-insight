@@ -46,6 +46,7 @@ class GitHub:
             base_url=API_URL,
             transport=transport,
             timeout=60,
+            follow_redirects=True,
             headers={
                 "Authorization": f"Bearer {token}",
                 "Accept": "application/vnd.github+json",
