@@ -13,6 +13,8 @@ from .store import Store
 
 AUDIO = "audio"
 Z_95 = 1.959964
+MIN_N = 30
+MIN_LOW = 0.70
 
 
 class Scored(BaseModel):
@@ -28,6 +30,10 @@ class Precision(BaseModel):
     correct: int
     low: float
     high: float
+
+    @property
+    def meets_bar(self) -> bool:
+        return self.n >= MIN_N and self.low >= MIN_LOW
 
 
 def wilson(correct: int, n: int, z: float = Z_95) -> tuple[float, float]:
@@ -54,6 +60,10 @@ def labelled_labels(label: Label) -> set[str]:
     return {AUDIO, *label.types, *(label.classes if PLUGIN_TYPE in label.types else ())}
 
 
+def with_merged(labels: set[str], tax: Taxonomy) -> set[str]:
+    return labels | {name for name, members in tax.merged.items() if labels & set(members)}
+
+
 def score(store: Store, tax: Taxonomy, labels: list[Label]) -> tuple[list[Scored], list[str]]:
     """Score the stored labels of every labelled repo, leaving out repos labelled unsure (?).
 
@@ -67,8 +77,8 @@ def score(store: Store, tax: Taxonomy, labels: list[Label]) -> tuple[list[Scored
         if repo.rules_version != tax.version:
             unclassified.append(label.html_url)
             continue
-        scored.append(Scored(html_url=label.html_url, predicted=predicted_labels(repo.labels),
-                             labelled=labelled_labels(label), notes=label.notes))
+        scored.append(Scored(html_url=label.html_url, predicted=with_merged(predicted_labels(repo.labels), tax),
+                             labelled=with_merged(labelled_labels(label), tax), notes=label.notes))
     return scored, unclassified
 
 
@@ -77,11 +87,22 @@ def precision(scored: list[Scored], order: list[str]) -> list[Precision]:
     for name in order:
         hits = [s for s in scored if name in s.predicted]
         correct = sum(name in s.labelled for s in hits)
-        if hits:
-            low, high = wilson(correct, len(hits))
-            table.append(Precision(label=name, n=len(hits), correct=correct, low=low, high=high))
+        low, high = wilson(correct, len(hits))
+        table.append(Precision(label=name, n=len(hits), correct=correct, low=low, high=high))
     return table
 
 
 def label_order(tax: Taxonomy) -> list[str]:
-    return [AUDIO, *tax.types, *tax.classes]
+    return [AUDIO, *tax.types, *tax.classes, *tax.merged]
+
+
+def report(table: list[Precision], tax: Taxonomy, sample: str, repos: int, unsure: int) -> dict:
+    return {
+        "rules_version": tax.version,
+        "sample": sample,
+        "labelled_repos": repos,
+        "unsure_left_out": unsure,
+        "bar": {"min_n": MIN_N, "min_low": MIN_LOW},
+        "merged": {name: list(members) for name, members in tax.merged.items()},
+        "labels": [{**p.model_dump(), "meets_bar": p.meets_bar} for p in table],
+    }

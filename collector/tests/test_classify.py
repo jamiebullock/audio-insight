@@ -212,6 +212,13 @@ def test_duplicate_rule_ids_are_refused():
         load_taxonomy(rules)
 
 
+def test_merged_labels_must_be_taxonomy_labels():
+    rules = load_rules()
+    rules["merged"] = {"daw-or-tracker": ["daw", "tracker"]}
+    with pytest.raises(ValueError, match=r"merged labels not in the taxonomy: \['tracker'\]"):
+        load_taxonomy(rules)
+
+
 def test_inputs_hash_follows_classifier_inputs():
     a = juce_plugin("Reverb", readme="# Reverb")
     assert a.digest() == juce_plugin("Reverb", readme="# Reverb").digest()

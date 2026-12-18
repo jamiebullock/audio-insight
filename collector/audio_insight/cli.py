@@ -5,6 +5,7 @@
 
 import argparse
 import datetime as dt
+import json
 import os
 import sys
 import time
@@ -19,7 +20,7 @@ from .discover import discover
 from .label import Session, make_server, read_sheet, vocabulary
 from .github import GitHub
 from .llm import Reference, Schema, Verdict, run_messages
-from .precision import label_order, precision, score
+from .precision import label_order, precision, report, score
 from .reference import DEFAULT_REVIEWER, load_reviewer, reference_sheet
 from .rules import DEFAULT_RULES, load_rules
 from .store import Store, rebuild
@@ -132,18 +133,28 @@ def cmd_label(args: argparse.Namespace) -> int:
 
 def cmd_precision(args: argparse.Namespace) -> int:
     tax = load_taxonomy(load_rules(args.rules))
-    scored, unclassified = score(Store(args.db), tax, read_sheet(args.sheet))
+    labels = read_sheet(args.sheet)
+    scored, unclassified = score(Store(args.db), tax, labels)
     print(f"rules version {tax.version}; {len(scored)} labelled repos; {len(unclassified)} not yet classified "
           "with these rules")
-    print(f"{'label':<14}{'n':>5}{'correct':>9}{'precision':>11}  95% interval")
-    for p in precision(scored, label_order(tax)):
-        print(f"{p.label:<14}{p.n:>5}{p.correct:>9}{p.correct / p.n:>11.1%}  {p.low:.1%} to {p.high:.1%}")
+    table = precision(scored, label_order(tax))
+    print(f"{'label':<20}{'n':>5}{'correct':>9}{'precision':>11}  95% interval")
+    for p in table:
+        share = f"{p.correct / p.n:.1%}" if p.n else "-"
+        print(f"{p.label:<20}{p.n:>5}{p.correct:>9}{share:>11}  {p.low:.1%} to {p.high:.1%}")
     if args.rows:
         for s in scored:
             extra, missing = s.predicted - s.labelled, s.labelled - s.predicted
             if extra or missing:
                 print(f"{s.html_url}  predicted only: {', '.join(sorted(extra)) or '-'}; "
                       f"labelled only: {', '.join(sorted(missing)) or '-'}; notes: {s.notes or '-'}")
+    if args.out:
+        if unclassified:
+            print(f"not writing {args.out}: classify every labelled repo with rules version {tax.version} first")
+            return 1
+        unsure = sum(label.audio == "?" for label in labels)
+        args.out.write_text(json.dumps(report(table, tax, args.sheet.name, len(scored), unsure), indent=2) + "\n")
+        print(f"wrote {args.out}")
     return 0
 
 
@@ -239,6 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--db", type=Path, required=True)
     p.add_argument("--sheet", type=Path, required=True, help="labelled sample CSV")
     p.add_argument("--rows", action="store_true", help="also list every repo where predictions and labels differ")
+    p.add_argument("--out", type=Path, help="also write the table as JSON for the site")
     p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     p.set_defaults(func=cmd_precision)
 

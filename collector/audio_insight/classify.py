@@ -115,6 +115,7 @@ class Taxonomy:
     classes: tuple[str, ...]
     classifier: Classifier
     tiers: dict[str, str]
+    merged: dict[str, tuple[str, ...]]
     near_miss: Rule
     commits_min: int | None
     readme_min: int | None
@@ -145,6 +146,10 @@ def load_taxonomy(rules: dict) -> Taxonomy:
     if dupes:
         raise ValueError(f"duplicate rule ids: {dupes}")
     tiers = {name: tier for tier, names in rules["tiers"].items() for name in names}
+    merged = {name: tuple(labels) for name, labels in (rules.get("merged") or {}).items()}
+    unknown = sorted({l for labels in merged.values() for l in labels} - {*rules["types"], *rules["classes"]})
+    if unknown:
+        raise ValueError(f"merged labels not in the taxonomy: {unknown}")
     substantive = rules.get("substantive") or {}
     return Taxonomy(
         version=rules["version"],
@@ -154,6 +159,7 @@ def load_taxonomy(rules: dict) -> Taxonomy:
         classes=tuple(rules["classes"]),
         classifier=Classifier(**rules["classifier"]),
         tiers=tiers,
+        merged=merged,
         near_miss=_rule({"id": "near-miss", **rules["near_miss"]}),
         commits_min=substantive.get("commits_by_90d_min"),
         readme_min=substantive.get("readme_bytes_min"),

@@ -197,6 +197,10 @@ tiers:
   medium: [synth, sampler, sequencer, looper, pitch-time, granular]
   complex: [daw, audio-editor, plugin-host]
 
+# Labels shown and scored as one category: a repo has the category when it has any of its labels.
+merged:
+  daw-or-audio-editor: [daw, audio-editor]
+
 # Sampling only: a repo that fails the gate but matches this is a near miss, drawn to show what the gate drops.
 near_miss:
   fields: [name, description, topics, readme_head]
