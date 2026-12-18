@@ -1,0 +1,186 @@
+{
+  "rules_version": 8,
+  "sample": "test_v3.csv",
+  "labelled_repos": 568,
+  "unsure_left_out": 0,
+  "bar": {
+    "min_n": 30,
+    "min_low": 0.7
+  },
+  "merged": {
+    "daw-or-audio-editor": [
+      "daw",
+      "audio-editor"
+    ]
+  },
+  "labels": [
+    {
+      "label": "audio",
+      "n": 518,
+      "correct": 509,
+      "low": 0.9673126058264779,
+      "high": 0.9908328069045863,
+      "meets_bar": true
+    },
+    {
+      "label": "plugin",
+      "n": 388,
+      "correct": 382,
+      "low": 0.9666777861678569,
+      "high": 0.9928939780693343,
+      "meets_bar": true
+    },
+    {
+      "label": "daw",
+      "n": 30,
+      "correct": 27,
+      "low": 0.7437891726682571,
+      "high": 0.9654001115225814,
+      "meets_bar": true
+    },
+    {
+      "label": "audio-editor",
+      "n": 31,
+      "correct": 26,
+      "low": 0.6736564589149602,
+      "high": 0.9290737560150889,
+      "meets_bar": false
+    },
+    {
+      "label": "plugin-host",
+      "n": 30,
+      "correct": 26,
+      "low": 0.7031867316460598,
+      "high": 0.9469034455288754,
+      "meets_bar": true
+    },
+    {
+      "label": "library",
+      "n": 31,
+      "correct": 31,
+      "low": 0.889744602991977,
+      "high": 1.0,
+      "meets_bar": true
+    },
+    {
+      "label": "other-app",
+      "n": 39,
+      "correct": 34,
+      "low": 0.7329425648904853,
+      "high": 0.9439718249848092,
+      "meets_bar": true
+    },
+    {
+      "label": "compressor",
+      "n": 30,
+      "correct": 29,
+      "low": 0.8332960885388428,
+      "high": 0.9940914096838022,
+      "meets_bar": true
+    },
+    {
+      "label": "eq",
+      "n": 30,
+      "correct": 30,
+      "low": 0.886486605238548,
+      "high": 1.0,
+      "meets_bar": true
+    },
+    {
+      "label": "distortion",
+      "n": 30,
+      "correct": 30,
+      "low": 0.886486605238548,
+      "high": 1.0,
+      "meets_bar": true
+    },
+    {
+      "label": "reverb",
+      "n": 30,
+      "correct": 29,
+      "low": 0.8332960885388428,
+      "high": 0.9940914096838022,
+      "meets_bar": true
+    },
+    {
+      "label": "delay",
+      "n": 30,
+      "correct": 28,
+      "low": 0.7867654148312584,
+      "high": 0.9815229763754831,
+      "meets_bar": true
+    },
+    {
+      "label": "modulation",
+      "n": 30,
+      "correct": 28,
+      "low": 0.7867654148312584,
+      "high": 0.9815229763754831,
+      "meets_bar": true
+    },
+    {
+      "label": "synth",
+      "n": 30,
+      "correct": 30,
+      "low": 0.886486605238548,
+      "high": 1.0,
+      "meets_bar": true
+    },
+    {
+      "label": "sampler",
+      "n": 30,
+      "correct": 29,
+      "low": 0.8332960885388428,
+      "high": 0.9940914096838022,
+      "meets_bar": true
+    },
+    {
+      "label": "pitch-time",
+      "n": 30,
+      "correct": 27,
+      "low": 0.7437891726682571,
+      "high": 0.9654001115225814,
+      "meets_bar": true
+    },
+    {
+      "label": "utility",
+      "n": 30,
+      "correct": 28,
+      "low": 0.7867654148312584,
+      "high": 0.9815229763754831,
+      "meets_bar": true
+    },
+    {
+      "label": "sequencer",
+      "n": 30,
+      "correct": 29,
+      "low": 0.8332960885388428,
+      "high": 0.9940914096838022,
+      "meets_bar": true
+    },
+    {
+      "label": "looper",
+      "n": 0,
+      "correct": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "meets_bar": false
+    },
+    {
+      "label": "granular",
+      "n": 30,
+      "correct": 28,
+      "low": 0.7867654148312584,
+      "high": 0.9815229763754831,
+      "meets_bar": true
+    },
+    {
+      "label": "daw-or-audio-editor",
+      "n": 58,
+      "correct": 53,
+      "low": 0.8135637083740384,
+      "high": 0.9626146171104151,
+      "meets_bar": true
+    }
+  ]
+}
