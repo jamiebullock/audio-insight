@@ -11,6 +11,7 @@ from pydantic import BaseModel
 from .github import GitHub
 from .store import Repo, Store
 
+FIRST_MONTH = "2018-01"
 RESULT_CAP = 1000
 PAGE_SIZE = 100
 INCOMPLETE_RETRIES = 2
@@ -92,15 +93,19 @@ def record_candidate(store: Store, item: dict, seed_id: str, seen_at: str) -> No
         store.update(repo.id, discovered_by=sorted([*repo.discovered_by, seed_id]))
 
 
-def discover(store: Store, gh: GitHub, seeds: dict[str, str], first: str, last: str, now: dt.datetime) -> int:
-    """Search every seed over each month, one checkpointed slice per seed and month; returns the slices searched."""
+def discover_ranges(store: Store, gh: GitHub, seeds: dict[str, str], ranges: list[tuple[dt.date, dt.date]],
+                    now: dt.datetime, *, done_since: str | None = None) -> int:
+    """Search every seed over each range of creation dates, one checkpointed slice per seed and range.
+
+    A slice searched before `done_since` is searched again. Returns the number of slices searched.
+    """
     seen_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     searched = 0
-    for start, end in month_range(first, last):
+    for start, end in ranges:
         for seed_id, q in seeds.items():
             done = store.db.execute(
-                "SELECT 1 FROM discovery_slices WHERE seed_id = ? AND start = ? AND end = ?",
-                (seed_id, start.isoformat(), end.isoformat()),
+                "SELECT 1 FROM discovery_slices WHERE seed_id = ? AND start = ? AND end = ? AND done_at >= ?",
+                (seed_id, start.isoformat(), end.isoformat(), done_since or ""),
             ).fetchone()
             if done:
                 continue
@@ -110,13 +115,26 @@ def discover(store: Store, gh: GitHub, seeds: dict[str, str], first: str, last: 
                 for it in items:
                     record_candidate(store, it, seed_id, seen_at)
                 store.db.execute(
-                    "INSERT INTO discovery_slices VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT OR REPLACE INTO discovery_slices VALUES (?, ?, ?, ?, ?, ?, ?)",
                     (seed_id, start.isoformat(), end.isoformat(), len(items),
                      json.dumps(meta.incomplete), json.dumps(meta.truncated), seen_at),
                 )
             searched += 1
+    return searched
+
+
+def record_baselines(store: Store, gh: GitHub, first: str, last: str, now: dt.datetime) -> None:
+    """Record the count of all new repos for each month first..last that has ended and has no count yet."""
+    for start, end in month_range(first, last):
         if end < now.date():
-            record_baseline(store, gh, start, end, seen_at)
+            record_baseline(store, gh, start, end, now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+
+
+def discover(store: Store, gh: GitHub, seeds: dict[str, str], first: str, last: str, now: dt.datetime, *,
+             done_since: str | None = None) -> int:
+    """Search every seed over each month first..last and record each ended month's baseline count."""
+    searched = discover_ranges(store, gh, seeds, month_range(first, last), now, done_since=done_since)
+    record_baselines(store, gh, first, last, now)
     return searched
 
 

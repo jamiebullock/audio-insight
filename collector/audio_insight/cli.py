@@ -10,13 +10,14 @@ import os
 import sys
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import anthropic
 
 from . import daylog, enrich, ossinsight
-from .backfill import backfill_workers, run_workers
-from .classify import Runner, classify_store, load_taxonomy
+from .collect import Worker, backfill_workers, incremental_workers, run_workers
+from .classify import Runner, Taxonomy, classify_store, load_taxonomy
 from .sample import draw_sample, read_urls, write_sample
 from .discover import discover
 from .label import Session, make_server, read_sheet, vocabulary
@@ -92,18 +93,29 @@ def _log(line: str) -> None:
         print(f"{_now():%Y-%m-%d %H:%M:%S} {line}", flush=True)
 
 
-def cmd_backfill(args: argparse.Namespace) -> int:
+def _collect(args: argparse.Namespace, label: str,
+             make: Callable[[dict, Taxonomy, Runner], list[Worker]]) -> int:
     run = _runner(args.workers)
     if run is None:
         sys.exit("ANTHROPIC_API_KEY is not set: new repos that pass the gate need the classifier")
     _github()
     rules = load_rules(args.rules)
     started = time.monotonic()
-    workers = backfill_workers(rules["seeds"], args.first, args.last, load_taxonomy(rules), run, _now)
-    outcome = run_workers(workers, lambda: Store(args.db), _github, _log)
-    _log(f"backfill {args.first} to {args.last}: " + ", ".join(f"{k} {v}" for k, v in outcome.items())
+    outcome = run_workers(make(rules, load_taxonomy(rules), run), lambda: Store(args.db), _github, _log)
+    _log(f"{label}: " + ", ".join(f"{k} {v}" for k, v in outcome.items())
          + f"; {(time.monotonic() - started) / 3600:.1f} h")
     return 0 if all(v == "done" for v in outcome.values()) else 1
+
+
+def cmd_backfill(args: argparse.Namespace) -> int:
+    return _collect(args, f"backfill {args.first} to {args.last}",
+                    lambda rules, tax, run: backfill_workers(rules["seeds"], args.first, args.last, tax, run, _now))
+
+
+def cmd_incremental(args: argparse.Namespace) -> int:
+    return _collect(args, "incremental" + (" with resweep" if args.resweep else ""),
+                    lambda rules, tax, run: incremental_workers(rules["seeds"], tax, run, _now, days=args.days,
+                                                                resweep=args.resweep))
 
 
 def _runner(workers: int, schema: Schema = Verdict) -> Runner | None:
@@ -263,6 +275,16 @@ def main(argv: list[str] | None = None) -> int:
     months(p)
     p.add_argument("--workers", type=int, default=12, help="requests to the classifier model at once")
     p.set_defaults(func=cmd_backfill)
+
+    p = sub.add_parser("incremental", help="discover repos created in the last days, refresh every known repo, fetch "
+                                           "and classify new and changed repos, then fetch forks and star history "
+                                           "for repos in the dataset (needs GH_TOKEN and ANTHROPIC_API_KEY)")
+    p.add_argument("--db", type=Path, required=True)
+    p.add_argument("--days", type=int, default=14, help="creation days searched, ending today")
+    p.add_argument("--resweep", action="store_true", help="also search every seed again over the last 12 months")
+    p.add_argument("--workers", type=int, default=12, help="requests to the classifier model at once")
+    p.add_argument("--rules", type=Path, default=DEFAULT_RULES)
+    p.set_defaults(func=cmd_incremental)
 
     p = sub.add_parser("classify", help="label repos whose files are fetched: the gate rules, then the classifier "
                                         "model for repos that pass (needs ANTHROPIC_API_KEY)")

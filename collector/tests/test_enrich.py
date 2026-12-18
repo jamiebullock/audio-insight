@@ -219,3 +219,41 @@ def test_stars_and_forks_take_only_repos_matching_the_filter():
     assert enrich.forks(store, nothing, NOW, where=IN_DATASET).processed == 1
     got = {n: (r.stars_at_90d, r.forks_at_90d) for n, r in by_name(store).items()}
     assert got[TECHBOT] == (0, 0) and got[FLOWEQ] == (None, None)
+
+
+def light_node(name: str, **changes: object) -> dict:
+    node = heavy_node(name)
+    fields = {k: node[k] for k in ("nameWithOwner", "pushedAt", "isArchived", "archivedAt", "stargazerCount",
+                                   "forkCount")}
+    return {**fields, **changes}
+
+
+def test_light_refresh_updates_counts_finds_gone_repos_and_refetches_pushed_ones():
+    store = recorded_store()
+    gh = FakeGitHub(Replay(RECORDED["exchanges"])).gh
+    for stage in STAGES:
+        stage(store, gh, NOW)
+    repos = store.select("gone_at IS NULL")
+    answers = {FLOWEQ: light_node(FLOWEQ, stargazerCount=99, pushedAt="2026-12-15T00:00:00Z"), FORMANT: None}
+    later = NOW + dt.timedelta(days=7)
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        query = json.loads(req.content)["query"]
+        data, errors = {}, []
+        for i, repo in enumerate(repos):
+            if repo.id in query:
+                data[f"r{i}"] = answers.get(repo.full_name, light_node(repo.full_name))
+                if data[f"r{i}"] is None:
+                    errors.append({"type": "NOT_FOUND", "path": [f"r{i}"]})
+        return httpx.Response(200, json={"data": data, "errors": errors})
+
+    since = enrich.iso(later)
+    stats = enrich.light(store, FakeGitHub(handler).gh, later, since=since)
+    assert (stats.processed, stats.gone) == (len(repos) - 1, 1)
+    got = by_name(store)
+    assert got[FORMANT].gone_at == since
+    assert got[FLOWEQ].stars_now == 99 and got[FLOWEQ].heavy_at is None and got[FLOWEQ].blobs_at is None
+    assert got[FLOWEQ].stars_at_365d == 23
+    assert got[FLUTTER_PI].heavy_at == enrich.iso(NOW) and got[FLUTTER_PI].last_checked_at == since
+    nothing = FakeGitHub(lambda req: pytest.fail("refreshed already"))
+    assert enrich.light(store, nothing.gh, later, since=since).processed == 0

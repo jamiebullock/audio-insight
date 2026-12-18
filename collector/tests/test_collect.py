@@ -3,14 +3,18 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
+import datetime as dt
+import json
 import time
 
-from audio_insight.backfill import RETRIES, Round, Stage, Worker, backfill_workers, run_workers
+import httpx
+
+from audio_insight.collect import RETRIES, Round, Stage, Worker, backfill_workers, incremental_workers, run_workers
 from audio_insight.classify import load_taxonomy
 from audio_insight.rules import DEFAULT_RULES, load_rules
 from audio_insight.store import Repo, Store
-from conftest import FakeClassifier, FakeGitHub, Replay, verdict
-from test_enrich import FLOWEQ, FLUTTER_PI, FORMANT, NOW, RECORDED
+from conftest import FakeClassifier, FakeGitHub, Replay, page, verdict
+from test_enrich import FLOWEQ, FLUTTER_PI, FORMANT, NOW, RECORDED, light_node
 
 TAX = load_taxonomy(load_rules(DEFAULT_RULES))
 
@@ -102,3 +106,36 @@ def test_backfill_fetches_forks_and_stars_only_for_repos_in_the_dataset(tmp_path
         assert repos[name].stars_at_90d is None and repos[name].forks_at_90d is None
     asked = " ".join(replay.served)
     assert FLOWEQ in asked and FORMANT not in asked and FLUTTER_PI not in asked
+
+
+def test_incremental_refreshes_known_repos_and_records_missing_baselines(tmp_path):
+    store = Store(tmp_path / "c.db")
+    for r in RECORDED["initial"]:
+        store.put(Repo(**r))
+    store.close()
+    answers = {r["description"]: verdict(audio="n") for r in RECORDED["initial"]}
+    backfill = backfill_workers({}, "2026-12", "2026-12", TAX, FakeClassifier(answers), lambda: NOW)
+    run(tmp_path, backfill, open_github=lambda: FakeGitHub(Replay(RECORDED["exchanges"])).gh)
+    later = NOW + dt.timedelta(days=7)
+    searched, refreshed = [], []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        if req.url.path == "/search/repositories":
+            searched.append(req.url.params["q"])
+            return httpx.Response(200, json=page([], total=1000))
+        query = json.loads(req.content)["query"]
+        assert "pushedAt" in query and "history" not in query, "only the light query is expected"
+        repos = Store(tmp_path / "c.db").select("gone_at IS NULL", order="created_at, id")
+        data = {f"r{i}": light_node(r.full_name) for i, r in enumerate(repos) if r.id in query}
+        refreshed.extend(data)
+        return httpx.Response(200, json={"data": data})
+
+    workers = incremental_workers({"t": "topic:x"}, TAX, FakeClassifier(answers), lambda: later, days=14,
+                                  resweep=False)
+    outcome, lines = run(tmp_path, workers, open_github=lambda: FakeGitHub(handler).gh)
+
+    assert set(outcome.values()) == {"done"}, lines
+    assert searched[0] == "topic:x created:2026-12-01..2026-12-15"
+    baselines = Store(tmp_path / "c.db").db.execute("SELECT min(month), max(month), count(*) FROM baseline_new_repos")
+    assert tuple(baselines.fetchone()) == ("2018-01", "2026-11", 107)
+    assert len(refreshed) == len(RECORDED["initial"]) - 1

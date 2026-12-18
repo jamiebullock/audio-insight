@@ -11,8 +11,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from .classify import Runner, Tally, Taxonomy, classify_store
-from .discover import discover, month_range
-from .enrich import StageStats, blobs, forks, heavy, stars
+from .discover import FIRST_MONTH, discover, discover_ranges, month_range, record_baselines
+from .enrich import StageStats, blobs, forks, heavy, light, stars
 from .github import GitHub
 from .store import IN_DATASET, Store
 
@@ -119,24 +119,16 @@ def _note(stats: StageStats, requests: int) -> str:
     return "; ".join([*counts, f"{requests} requests"]) + "".join(f"\n  {e}" for e in stats.errors[:5])
 
 
-def backfill_workers(
-    seeds: dict[str, str], first: str, last: str, tax: Taxonomy, run: Runner, now: Callable[[], dt.datetime],
-) -> list[Worker]:
-    """Discovery, files, classification, forks and star history for a range of creation months.
+@dataclass
+class _Steps:
+    files: Step
+    classify_new: Step
+    classify_all: Step
+    forks: Step
+    stars: Step
 
-    Search, GraphQL and star history use separate rate limits, so each has its own worker. The GraphQL stages share
-    one worker because GitHub caps GraphQL compute time per minute and estimates it from response time.
-    """
-    months = [f"{start:%Y-%m}" for start, _ in month_range(first, last)]
 
-    def search(store: Store, gh: GitHub) -> Round:
-        for month in months:
-            before = gh.requests
-            searched = discover(store, gh, seeds, month, month, now())
-            if searched:
-                return Round(searched, f"{month}, {gh.requests - before} requests")
-        return Round(0)
-
+def _steps(tax: Taxonomy, run: Runner, now: Callable[[], dt.datetime]) -> _Steps:
     def files(store: Store, gh: GitHub) -> Round:
         before = gh.requests
         h = heavy(store, gh, now())
@@ -167,9 +159,66 @@ def backfill_workers(
         s = stars(store, gh, now(), where=IN_DATASET)
         return Round(s.processed, _note(s, gh.requests - before) if s.processed or s.errors else "")
 
+    return _Steps(files, classify_new, classify_all, fork_counts, star_counts)
+
+
+def _workers(search: Step, graphql: list[Stage], steps: _Steps) -> list[Worker]:
+    """Search, GraphQL and star history use separate rate limits, so each has its own worker. The GraphQL stages share
+    one worker because GitHub caps GraphQL compute time per minute and estimates it from response time."""
     return [
         Worker("search", [Stage("search", search)]),
-        Worker("graphql", [Stage("files", files, after=("search",)), Stage("forks", fork_counts, after=("classify",))]),
-        Worker("classify", [Stage("classify", classify_new, after=("files",), last=classify_all)]),
-        Worker("stars", [Stage("stars", star_counts, after=("classify",))]),
+        Worker("graphql", [*graphql, Stage("files", steps.files, after=("search", *(s.name for s in graphql))),
+                           Stage("forks", steps.forks, after=("classify",))]),
+        Worker("classify", [Stage("classify", steps.classify_new, after=("files",), last=steps.classify_all)]),
+        Worker("stars", [Stage("stars", steps.stars, after=("classify",))]),
     ]
+
+
+def backfill_workers(
+    seeds: dict[str, str], first: str, last: str, tax: Taxonomy, run: Runner, now: Callable[[], dt.datetime],
+) -> list[Worker]:
+    """Discovery, files, classification, forks and star history for a range of creation months."""
+    months = [f"{start:%Y-%m}" for start, _ in month_range(first, last)]
+
+    def search(store: Store, gh: GitHub) -> Round:
+        for month in months:
+            before = gh.requests
+            searched = discover(store, gh, seeds, month, month, now())
+            if searched:
+                return Round(searched, f"{month}, {gh.requests - before} requests")
+        return Round(0)
+
+    return _workers(search, [], _steps(tax, run, now))
+
+
+def incremental_workers(
+    seeds: dict[str, str], tax: Taxonomy, run: Runner, now: Callable[[], dt.datetime], *, days: int, resweep: bool,
+) -> list[Worker]:
+    """Collection for repos created in the last `days` days, and upkeep of every known repo.
+
+    Every known repo is refreshed once and gone repos are found; a repo pushed to since its files were fetched is
+    fetched and classified again. With `resweep`, every seed is searched again over the last 12 months as well.
+    """
+    started = now()
+    since = started.strftime("%Y-%m-%dT%H:%M:%SZ")
+    today = started.date()
+    current = f"{today:%Y-%m}"
+    ranges = [(today - dt.timedelta(days=days), today)]
+    year_ago = f"{today.year - 1}-{today.month:02d}"
+
+    def search(store: Store, gh: GitHub) -> Round:
+        before = gh.requests
+        searched = discover_ranges(store, gh, seeds, ranges, now(), done_since=since)
+        if resweep:
+            searched += discover(store, gh, seeds, year_ago, current, now(), done_since=since)
+        record_baselines(store, gh, FIRST_MONTH, current, now())
+        requests = gh.requests - before
+        return Round(searched, f"{requests} requests" if requests else "")
+
+    def refresh(store: Store, gh: GitHub) -> Round:
+        before = gh.requests
+        stats = light(store, gh, now(), since=since)
+        requests = gh.requests - before
+        return Round(stats.processed + stats.gone, _note(stats, requests) if requests else "")
+
+    return _workers(search, [Stage("light", refresh)], _steps(tax, run, now))

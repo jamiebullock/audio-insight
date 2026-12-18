@@ -96,3 +96,15 @@ def test_incomplete_slice_is_recorded(search_page):
     incomplete = json.loads(store.db.execute("SELECT incomplete FROM discovery_slices").fetchone()[0])
     assert incomplete == ["a created:2025-06-01..2025-06-30 page 1"]
     assert store.db.execute("SELECT incomplete FROM baseline_new_repos").fetchone()[0] == 1
+
+
+def test_slices_searched_before_done_since_are_searched_again(search_page):
+    store = Store(":memory:")
+    fake = FakeGitHub(router(search_page))
+    discover(store, fake.gh, {"a": "a x"}, "2025-06", "2025-06", NOW)
+    searched = len(fake.calls)
+    assert discover(store, fake.gh, {"a": "a x"}, "2025-06", "2025-06", NOW) == 0
+    later = NOW + dt.timedelta(days=30)
+    assert discover(store, fake.gh, {"a": "a x"}, "2025-06", "2025-06", later, done_since="2026-12-20T00:00:00Z") == 1
+    assert len(fake.calls) == searched + 1
+    assert discover(store, fake.gh, {"a": "a x"}, "2025-06", "2025-06", later, done_since="2026-12-20T00:00:00Z") == 0

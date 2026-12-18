@@ -1,0 +1,95 @@
+name: Collect
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "incremental, or resweep to also search every seed again over the last 12 months"
+        type: choice
+        options: [incremental, resweep]
+        default: incremental
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+env:
+  DB: db/collector.db
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: discovery-log
+          path: log
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --no-dev
+        working-directory: collector
+
+      - name: Restore database
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: db
+          key: db-${{ github.run_id }}
+          restore-keys: db-
+      - name: Rebuild database from the latest data release
+        if: steps.cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list --limit 100 --json tagName \
+                --jq '[.[] | select(.tagName | startswith("data-"))][0].tagName')
+          if [ -z "$tag" ]; then
+            echo "No data release to rebuild from"
+            exit 1
+          fi
+          gh release download "$tag" --pattern repos.jsonl.gz --dir "$RUNNER_TEMP/release"
+          mkdir -p db
+          uv run --project collector --no-sync collector rebuild-db --export "$RUNNER_TEMP/release/repos.jsonl.gz" --db "$DB"
+
+      - name: Import the discovery log
+        run: uv run --project collector --no-sync collector import-daylog --db "$DB" --dir log
+      - name: Collect
+        env:
+          GH_TOKEN: ${{ secrets.GH_COLLECTOR_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          args=()
+          if [ "$MODE" = resweep ]; then
+            args+=(--resweep)
+          fi
+          uv run --project collector --no-sync collector incremental --db "$DB" "${args[@]}"
+
+      - name: Save database
+        if: always() && hashFiles('db/collector.db') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: db
+          key: db-${{ github.run_id }}
+
+      - name: Publish the export as a data release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run --project collector --no-sync collector export --db "$DB" --out "$RUNNER_TEMP/repos.jsonl.gz"
+          day=$(date -u +%F)
+          if gh release view "data-$day" > /dev/null 2>&1; then
+            gh release upload "data-$day" "$RUNNER_TEMP/repos.jsonl.gz" --clobber
+          else
+            gh release create "data-$day" "$RUNNER_TEMP/repos.jsonl.gz" --title "Data $day" \
+              --notes "Every collected repository as gzipped JSON lines, as of $day."
+          fi

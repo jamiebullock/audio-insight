@@ -21,12 +21,11 @@ import duckdb
 from pydantic import BaseModel
 
 from .classify import Inputs, gate, load_taxonomy, passes
-from .discover import month_range
+from .discover import FIRST_MONTH, month_range
 from .github import GitHub
 from .precision import wilson
 from .store import Store
 
-FIRST_MONTH = "2018-01"
 # The release's newest created_at is 2026-10-22.
 LAST_MONTH = "2026-10"
 CHECK_BATCH = 100

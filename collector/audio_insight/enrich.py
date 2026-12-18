@@ -19,6 +19,7 @@ from .store import Repo, Store
 HEAVY_BATCH = 20
 HEAVY_BATCH_CAP = 25
 BLOB_BATCH = 50
+LIGHT_BATCH = 100
 FORK_BATCH = 20
 FORK_PAGE = 100
 HISTORY_FIRST = 20
@@ -276,6 +277,49 @@ def heavy(store: Store, gh: GitHub, now: dt.datetime, *, batch: int = HEAVY_BATC
         stats.processed += len(updates)
 
     _run_batches(gh, pending, min(batch, HEAVY_BATCH_CAP), lambda c: heavy_query(c, now), apply, stats)
+    return stats
+
+
+LIGHT_FIELDS = "nameWithOwner pushedAt isArchived archivedAt stargazerCount forkCount"
+
+
+def light_query(repos: list[Repo]) -> str:
+    parts = [f"r{i}: node(id: {_quote(r.id)}) {{ ... on Repository {{ {LIGHT_FIELDS} }} }}"
+             for i, r in enumerate(repos)]
+    return "query {\n" + "\n".join(parts) + "\n}"
+
+
+def light(store: Store, gh: GitHub, now: dt.datetime, *, since: str, batch: int = LIGHT_BATCH) -> StageStats:
+    """Refresh state and counts of every repo not checked since `since`, and find repos that are gone.
+
+    A repo pushed to since its files were fetched has its metadata and files fetched again.
+    """
+    stats = StageStats()
+    pending = store.select(
+        "gone_at IS NULL AND heavy_at IS NOT NULL AND (last_checked_at IS NULL OR last_checked_at < ?)", (since,))
+
+    def apply(chunk: list[Repo], body: dict) -> None:
+        data, errors = body["data"], _alias_errors(body)
+        with store.transaction():
+            for i, repo in enumerate(chunk):
+                node = data.get(f"r{i}")
+                if node is None:
+                    err = errors.get(f"r{i}", {})
+                    if err.get("type") == "NOT_FOUND":
+                        store.update(repo.id, gone_at=iso(now), last_checked_at=iso(now))
+                        stats.gone += 1
+                    else:
+                        stats.errors.append(f"{repo.full_name}: {err.get('type')} {err.get('message')}")
+                    continue
+                fields: dict = dict(full_name=node["nameWithOwner"], archived=node["isArchived"],
+                                    archived_at=node["archivedAt"], stars_now=node["stargazerCount"],
+                                    forks_now=node["forkCount"], pushed_at=node["pushedAt"], last_checked_at=iso(now))
+                if node["pushedAt"] != repo.pushed_at:
+                    fields.update(heavy_at=None, blobs_at=None)
+                store.update(repo.id, **fields)
+                stats.processed += 1
+
+    _run_batches(gh, pending, batch, light_query, apply, stats)
     return stats
 
 
