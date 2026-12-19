@@ -9,7 +9,7 @@ from audio_insight.classify import (CLASSIFIER_RULE_ID, Inputs, classify, classi
                                     labels_of, load_taxonomy, passes, readme_head, split_name)
 from audio_insight.llm import request_hash
 from audio_insight.rules import load_rules
-from audio_insight.store import Repo, Store
+from audio_insight.store import Repo, Store, rebuild
 
 from conftest import FakeClassifier, verdict
 
@@ -373,6 +373,24 @@ def test_classify_store_waits_for_files():
     store.update("R_1", blobs_at=None)
     assert classify_store(store, TAX, FakeClassifier(ANSWERS)).classified == 0
     assert store.get("R_1").labels == []
+
+
+def test_classify_store_keeps_labels_from_build_files_after_a_rebuild(tmp_path):
+    store = Store(tmp_path / "before.db")
+    repo = Repo(id="R_1", full_name="someone/plugin1", html_url="https://github.com/someone/plugin1",
+                created_at="2025-06-01T00:00:00Z", first_seen_at="2025-06-02T00:00:00Z", description="Spring reverb",
+                build_files=["CMakeLists.txt"], blobs_at="2025-06-03T00:00:00Z")
+    store.put(repo)
+    store.put_blob(repo.id, "CMakeLists.txt", len(JUCE_CMAKE), JUCE_CMAKE)
+    classify_store(store, TAX, FakeClassifier(ANSWERS))
+    before = store.get("R_1")
+    assert before.audio_evidence
+    store.export(tmp_path / "repos.jsonl.gz")
+    rebuild(tmp_path / "repos.jsonl.gz", tmp_path / "after.db")
+    rebuilt = Store(tmp_path / "after.db")
+    run = FakeClassifier(ANSWERS)
+    assert classify_store(rebuilt, TAX, run).classified == 0
+    assert run.sent == [] and rebuilt.get("R_1") == before
 
 
 def test_classify_store_waits_for_readme_text_after_a_rebuild():

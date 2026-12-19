@@ -291,14 +291,14 @@ def classify_store(
     A repo that passes the gate is sent to the classifier `runs` times and labelled from the majority answer. Its
     answers are kept while its request is unchanged, so a new rules version sends only the requests that differ, and
     a repo with fewer answers than `runs` is sent only the missing ones. Without `run`, repos that need answers wait.
-    Each answer is saved as it arrives, so a stopped run loses none. A database rebuilt from an export has no README
-    text; those repos wait until their files are fetched again.
+    Each answer is saved as it arrives, so a stopped run loses none. A database rebuilt from an export has no README or
+    build file text; those repos wait until their files are fetched again.
     """
     tally = Tally()
     pending: dict[str, _Pending] = {}
     complete: list[tuple[str, Inputs, str, list[Verdict], str | None]] = []
     for repo in store.select(f"gone_at IS NULL AND blobs_at IS NOT NULL AND ({where})"):
-        if repo.readme_path and not store.has_blob(repo.id, repo.readme_path):
+        if not all(store.has_blob(repo.id, path) for path in [*filter(None, [repo.readme_path]), *repo.build_files]):
             continue
         inputs = inputs_for(store, repo)
         digest = inputs.digest()
