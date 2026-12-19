@@ -37,6 +37,8 @@ FETCH_ROWS = 50_000
 SCAN_THREADS = 2
 SCAN_MEMORY = "1GB"
 NON_FORK = "NOT coalesce(is_fork, false)"
+# Three undated rows in the release have an empty repo_name.
+NAMED = "contains(repo_name, '/')"
 
 
 class Candidate(BaseModel):
@@ -154,14 +156,14 @@ def scan_file(path: Path, topics: Path, bounds: Bounds, rules: dict) -> FileScan
     id_args = [first_id, first_id, end_id, end_id]
     undated, undated_in_range = con.execute(
         f"SELECT count(*), count(*) FILTER (WHERE {in_range}) FROM read_parquet(?) "
-        f"WHERE created_at IS NULL AND {NON_FORK} AND repo_name IS NOT NULL", [*id_args, str(path)]).fetchone()
+        f"WHERE created_at IS NULL AND {NON_FORK} AND {NAMED}", [*id_args, str(path)]).fetchone()
     lo, hi = con.execute("SELECT min(repo_id), max(repo_id) FROM read_parquet(?)", [str(path)]).fetchone()
     con.execute(f"""
         WITH t AS (SELECT repo_id, list(topic ORDER BY topic) AS topics FROM read_parquet(?)
                    WHERE repo_id BETWEEN ? AND ? AND topic IS NOT NULL GROUP BY repo_id)
         SELECT repo_id, r.repo_name, r.created_at, r.description, coalesce(t.topics, [])
         FROM read_parquet(?) r LEFT JOIN t USING (repo_id)
-        WHERE {NON_FORK} AND r.repo_name IS NOT NULL
+        WHERE {NON_FORK} AND {NAMED}
           AND ((r.created_at >= ? AND r.created_at < ?) OR (r.created_at IS NULL AND {in_range}))
     """, [str(topics), lo, hi, str(path), starts[0], starts[-1], *id_args])
     dated, found = 0, []

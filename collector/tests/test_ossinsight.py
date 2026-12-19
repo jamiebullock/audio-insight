@@ -29,8 +29,11 @@ UNDATED_AUDIO = 189911432
 
 @pytest.fixture
 def data(tmp_path: Path) -> Path:
-    """The recorded rows as a release directory, with one row moved to 2017 and one left without date or description."""
+    """The recorded rows as a release directory, with one row moved to 2017, one left without date or description, and
+    one more undated row with an empty name."""
     repos = [dict(r) for r in RECORDED["repos"]]
+    nameless = next(dict(r) for r in repos if r["repo_id"] == UNDATED_AUDIO)
+    repos.append(nameless | {"repo_id": UNDATED_AUDIO + 1, "repo_name": "", "created_at": None, "description": None})
     for r in repos:
         if r["repo_id"] == OUTSIDE:
             r["created_at"] = "2017-12-31 23:59:59"
